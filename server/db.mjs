@@ -120,6 +120,57 @@ const SEED_WEDDINGS = [
       },
     ],
   },
+  {
+    slug: 'haziq-hana',
+    themeName: 'Burgundy Velvet Editorial',
+    themeStyle: 'Luxury Classic • Crimson & Ivory',
+    themeAccent: '#7c0a21',
+    badge: 'New Arrival',
+    featuredOnHome: true,
+    eventTitle: 'Walimatul Urus',
+    groomShort: 'Haziq',
+    brideShort: 'Hana',
+    groomFull: 'Muhammad Haziq Danial bin Azman',
+    brideFull: 'Hana Sofia binti Datuk Roslan',
+    hosts: 'Encik Azman bin Hashim & Puan Salmah binti Karim',
+    greeting:
+      'Dengan penuh rasa kesyukuran dan hormat, kami mempersilakan Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis persandingan anakanda kami.',
+    isoDate: '2027-10-23T11:30:00+08:00',
+    dateText: 'Sabtu, 23 Oktober 2027',
+    hijriText: '22 Jamadilawal 1449H',
+    timeText: '11:30 Pagi – 4:00 Petang',
+    venueName: 'The Majestic Hotel, Kuala Lumpur',
+    venueAddress: '5 Jalan Sultan Hishamuddin, Tasik Perdana, 50000 Kuala Lumpur',
+    googleMapsUrl: 'https://maps.google.com/?q=The+Majestic+Hotel+Kuala+Lumpur',
+    wazeUrl: 'https://waze.com/ul?q=The+Majestic+Hotel+Kuala+Lumpur',
+    schedule: [
+      { time: '11:30 Pagi', title: 'Ketibaan Tetamu & Jamuan Makan' },
+      { time: '12:45 Tengah Hari', title: 'Perarakan Masuk Pengantin & Doa' },
+      { time: '2:00 Petang', title: 'Sesi Fotografi Keluarga & Tetamu' },
+      { time: '4:00 Petang', title: 'Majlis Bersurai' },
+    ],
+    contacts: [
+      { name: 'En. Azman (Bapa)', phone: '+60123456789' },
+      { name: 'Haziq (Pengantin)', phone: '+60198765432' },
+    ],
+    giftBank: {
+      bank: 'Maybank Islamic',
+      accountName: 'Muhammad Haziq Danial',
+      accountNumber: '5621 4409 8821',
+    },
+    createdAt: '2026-12-07T00:00:00.000Z',
+    wishes: [
+      {
+        id: 'w4',
+        name: 'Syafiq & Liyana',
+        attendance: 'Hadir',
+        guests: 2,
+        message:
+          'Selamat pengantin baru Haziq & Hana! Semoga sentiasa dilimpahi rahmat dan kebahagiaan.',
+        createdAt: '2026-12-07T01:00:00.000Z',
+      },
+    ],
+  },
 ];
 
 let writeQueue = Promise.resolve();
