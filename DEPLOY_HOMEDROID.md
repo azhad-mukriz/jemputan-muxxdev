@@ -28,9 +28,12 @@ git push -u origin main
 | **Branch** | `main` |
 | **Port** | `4173` *(elak konflik dengan Jellyfin `8096`)* |
 | **Build Command** | `npm install && npm run build` |
-| **Start Command** | `npm start` *(atau `npm run start:prod`)* |
+| **Start Command** | `npm start` *(menjalankan pelayan API + SPA di port 4173)* |
+| **Environment Variables** | `PORT=4173` dan `ADMIN_PASSWORD=<kata-laluan-rahsia-anda>` |
 
-> **Kelebihan `npm start`:** Skrip `scripts/start-server.mjs` membaca pemboleh ubah `PORT` daripada Homedroid secara automatik (lalai `4173`) dan menjalankan `serve -s dist` supaya laluan SPA seperti `/w/aiman-nurul` tidak mengeluarkan ralat **404** apabila di-refresh.
+> **Admin Dashboard (`/admin`):**
+> - Layari **`https://jemputan.muxxdev.com/admin`** untuk mencipta/mengedit kad pelanggan baru, menukar tema warna, menyemak senarai RSVP secara langsung, dan mengeksport CSV untuk Excel.
+> - Data kad dan RSVP tetamu disimpan secara automatik dalam fail JSON (`data/db.json`) terus di Homedroid anda. Anda juga boleh menetapkan `DATA_DIR` dalam Environment Variables jika mahu menyimpan fail pangkalan data di luar folder repo.
 
 ### Langkah C: Sambungkan ke Cloudflare Tunnel
 Rujuk bahagian **Tetapan Cloudflare Zero Trust Dashboard** di bawah untuk memetakan **`jemputan.muxxdev.com`** → **`http://localhost:4173`** (atau gunakan tunnel Cloudflare sedia ada yang anda guna untuk Jellyfin — hanya tambah satu lagi **Public Hostname** dalam tunnel yang sama!).

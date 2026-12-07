@@ -103,7 +103,7 @@ if tmux has-session -t "$WEB_SESSION" 2>/dev/null; then
 fi
 
 tmux new-session -d -s "$WEB_SESSION" -c "$SCRIPT_DIR" \
-  "npx serve -s dist -l ${PORT}"
+  "set -a && . $(printf '%q' "$ENV_FILE") && set +a && PORT=${PORT} exec node scripts/start-server.mjs"
 
 if tmux has-session -t "$TUNNEL_SESSION" 2>/dev/null; then
   echo "  - Memulakan semula sesi '$TUNNEL_SESSION'..."

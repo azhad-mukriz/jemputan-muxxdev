@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import HomePage from './pages/HomePage.jsx';
 import WeddingCardPage from './pages/WeddingCardPage.jsx';
+import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
 
 function NotFoundPage() {
   return (
@@ -36,6 +37,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/w/:slug" element={<WeddingCardPage />} />
+      <Route path="/admin" element={<AdminDashboardPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -9,10 +9,41 @@ import {
   Smartphone,
   ArrowRight,
   ExternalLink,
+  ShieldCheck,
 } from 'lucide-react';
 import { PACKAGES, THEMES } from '../data/weddings.js';
 
 export default function HomePage() {
+  const [themes, setThemes] = useState(THEMES);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/weddings')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.weddings?.length) return;
+        setThemes(
+          data.weddings.map((w) => ({
+            slug: w.slug,
+            title: `${w.groomShort} & ${w.brideShort}`,
+            themeName: w.themeName || 'Kad Digital Eksklusif',
+            style: w.themeStyle || w.venueName,
+            dateLabel: w.dateText,
+            accent: w.themeAccent || '#1f4e43',
+            badge: w.badge || 'Kad Aktif',
+          }))
+        );
+      })
+      .catch(() => {
+        // Fallback to static sample themes if API is unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const primarySlug = themes[0]?.slug || 'aiman-nurul';
+
   return (
     <div>
       <header className="navbar">
@@ -28,9 +59,10 @@ export default function HomePage() {
             <a href="#tema">Tema Demo</a>
             <a href="#kelebihan">Kelebihan</a>
             <a href="#pakej">Pakej Harga</a>
+            <Link to="/admin">Dashboard Admin</Link>
           </nav>
 
-          <Link to="/w/aiman-nurul" className="btn btn-primary">
+          <Link to={`/w/${primarySlug}`} className="btn btn-primary">
             Lihat Demo <ArrowRight size={16} />
           </Link>
         </div>
@@ -51,8 +83,8 @@ export default function HomePage() {
             </p>
 
             <div className="hero-actions">
-              <Link to="/w/aiman-nurul" className="btn btn-primary">
-                Buka Demo /w/aiman-nurul <ArrowRight size={16} />
+              <Link to={`/w/${primarySlug}`} className="btn btn-primary">
+                Buka Demo /w/{primarySlug} <ArrowRight size={16} />
               </Link>
               <a href="#pakej" className="btn btn-outline">
                 Lihat Pakej Harga
@@ -69,8 +101,8 @@ export default function HomePage() {
                 <div className="stat-label">Siap Dihantar</div>
               </div>
               <div>
-                <div className="stat-value">SPA Pantas</div>
-                <div className="stat-label">Pautan Mesra WhatsApp</div>
+                <div className="stat-value">RSVP Live</div>
+                <div className="stat-label">Disegerakkan Automatik</div>
               </div>
             </div>
           </div>
@@ -105,7 +137,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid-2">
-            {THEMES.map((theme) => (
+            {themes.map((theme) => (
               <div key={theme.slug} className="card">
                 <div className="theme-banner" style={{ background: theme.accent }}>
                   <span className="badge">{theme.badge}</span>
@@ -149,7 +181,10 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header">
             <h2 className="font-serif">Semua Keperluan Majlis Dalam Satu Pautan</h2>
-            <p>Direka khusus untuk keselesaan tetamu di telefon pintar tanpa perlu muat turun aplikasi.</p>
+            <p>
+              Direka khusus untuk keselesaan tetamu di telefon pintar tanpa perlu muat turun
+              aplikasi.
+            </p>
           </div>
 
           <div className="grid-3">
@@ -185,7 +220,7 @@ export default function HomePage() {
                 RSVP &amp; Ucapan Tetamu
               </h3>
               <p style={{ color: 'var(--muted)', fontSize: '0.94rem' }}>
-                Urus jumlah kehadiran tetamu dengan mudah sambil membaca doa dan ucapan indah
+                Urus jumlah kehadiran tetamu secara langsung sambil membaca doa dan ucapan indah
                 sebelum hari bahagia.
               </p>
             </div>
@@ -197,7 +232,10 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header">
             <h2 className="font-serif">Pakej Harga Telus &amp; Berbaloi</h2>
-            <p>Bayaran sekali sahaja tanpa caj tersembunyi. Pilih pakej yang sesuai untuk majlis anda.</p>
+            <p>
+              Bayaran sekali sahaja tanpa caj tersembunyi. Pilih pakej yang sesuai untuk majlis
+              anda.
+            </p>
           </div>
 
           <div className="grid-3">
@@ -220,7 +258,11 @@ export default function HomePage() {
                   <ul className="feature-list">
                     {pkg.features.map((feat) => (
                       <li key={feat}>
-                        <Check size={16} color="var(--primary)" style={{ flexShrink: 0, marginTop: '3px' }} />
+                        <Check
+                          size={16}
+                          color="var(--primary)"
+                          style={{ flexShrink: 0, marginTop: '3px' }}
+                        />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -245,11 +287,14 @@ export default function HomePage() {
       </section>
 
       <footer className="footer">
-        <div className="container">
+        <div className="container footer-inner">
           <p>
             &copy; {new Date().getFullYear()} <strong>jemputan.muxxdev.com</strong> — Kad Kahwin
-            Digital Marketplace. Dihoskan dengan ringan di Android Homeserver.
+            Digital Marketplace.
           </p>
+          <Link to="/admin" className="admin-footer-link">
+            <ShieldCheck size={15} /> Admin Dashboard
+          </Link>
         </div>
       </footer>
     </div>

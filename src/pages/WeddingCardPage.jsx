@@ -17,6 +17,7 @@ import { WEDDINGS } from '../data/weddings.js';
 
 function getTimeLeft(isoDate) {
   const target = new Date(isoDate).getTime();
+  if (Number.isNaN(target)) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
   const diff = Math.max(0, target - Date.now());
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -25,17 +26,28 @@ function getTimeLeft(isoDate) {
   return { days, hours, minutes, seconds };
 }
 
+function formatWishTime(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('ms-MY', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
 export default function WeddingCardPage() {
   const { slug } = useParams();
-  const wedding = WEDDINGS[slug];
-
-  const storageKey = `jemputan_wishes_${slug}`;
+  const [wedding, setWedding] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [opened, setOpened] = useState(false);
-  const [countdown, setCountdown] = useState(() =>
-    wedding ? getTimeLeft(wedding.isoDate) : { days: 0, hours: 0, minutes: 0, seconds: 0 }
-  );
+  const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [copied, setCopied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [wishes, setWishes] = useState([]);
 
   const [form, setForm] = useState({
     name: '',
@@ -44,16 +56,42 @@ export default function WeddingCardPage() {
     message: '',
   });
 
-  const [wishes, setWishes] = useState(() => {
-    if (!wedding) return [];
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) return JSON.parse(saved);
-    } catch {
-      // Ignore storage read errors
-    }
-    return wedding.initialWishes;
-  });
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setOpened(false);
+
+    fetch(`/api/weddings/${encodeURIComponent(slug)}`)
+      .then(async (res) => {
+        if (res.ok) {
+          const data = await res.json();
+          if (active && data?.wedding) {
+            setWedding(data.wedding);
+            setWishes(data.wedding.wishes || []);
+          }
+        } else if (res.status === 404) {
+          if (active) {
+            setWedding(null);
+            setWishes([]);
+          }
+        } else {
+          throw new Error('API fallback');
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        const fallback = WEDDINGS[slug] || null;
+        setWedding(fallback);
+        setWishes(fallback?.initialWishes || []);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
 
   useEffect(() => {
     if (!wedding) return undefined;
@@ -71,6 +109,18 @@ export default function WeddingCardPage() {
         .reduce((sum, w) => sum + Number(w.guests || 1), 0),
     [wishes]
   );
+
+  if (loading) {
+    return (
+      <main className="wedding-shell">
+        <div className="wedding-container" style={{ textAlign: 'center', paddingTop: '72px' }}>
+          <div className="card">
+            <p style={{ color: 'var(--muted)' }}>Memuatkan kad jemputan digital...</p>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   if (!wedding) {
     return (
@@ -99,7 +149,9 @@ export default function WeddingCardPage() {
 
   const handleCopyAccount = async () => {
     try {
-      await navigator.clipboard.writeText(wedding.giftBank.accountNumber.replace(/\s+/g, ''));
+      await navigator.clipboard.writeText(
+        (wedding.giftBank?.accountNumber || '').replace(/\s+/g, '')
+      );
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -107,35 +159,46 @@ export default function WeddingCardPage() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.message.trim()) return;
+    if (!form.name.trim() || !form.message.trim() || submitting) return;
 
-    const newWish = {
-      id: `wish-${Date.now()}`,
-      name: form.name.trim(),
-      attendance: form.attendance,
-      guests: form.attendance === 'Hadir' ? Number(form.guests) : 0,
-      message: form.message.trim(),
-      createdAt: 'Baru sebentar tadi',
-    };
+    setSubmitting(true);
+    setSubmitError('');
 
-    const updated = [newWish, ...wishes];
-    setWishes(updated);
     try {
-      localStorage.setItem(storageKey, JSON.stringify(updated));
-    } catch {
-      // Ignore storage write errors
+      const res = await fetch(`/api/weddings/${encodeURIComponent(wedding.slug)}/wishes`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          attendance: form.attendance,
+          guests: form.attendance === 'Hadir' ? Number(form.guests) : 0,
+          message: form.message.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || 'Gagal menghantar RSVP.');
+      }
+      setWishes(data.wishes || []);
+      setForm({ name: '', attendance: 'Hadir', guests: '2', message: '' });
+      setSubmitted(true);
+      setTimeout(() => setSubmitted(false), 3500);
+    } catch (err) {
+      setSubmitError(err?.message || 'Tidak dapat menghantar RSVP. Sila cuba sebentar lagi.');
+    } finally {
+      setSubmitting(false);
     }
-
-    setForm({ name: '', attendance: 'Hadir', guests: '2', message: '' });
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
   };
 
   const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     `${wedding.eventTitle} ${wedding.groomShort} & ${wedding.brideShort}`
-  )}&location=${encodeURIComponent(`${wedding.venueName}, ${wedding.venueAddress}`)}`;
+  )}&location=${encodeURIComponent(`${wedding.venueName}, ${wedding.venueAddress || ''}`)}`;
+
+  const hasGiftBank =
+    wedding.giftBank &&
+    (wedding.giftBank.bank || wedding.giftBank.accountNumber || wedding.giftBank.accountName);
 
   return (
     <main className="wedding-shell">
@@ -150,7 +213,7 @@ export default function WeddingCardPage() {
         <section
           className="wedding-hero-card"
           style={{
-            background: `linear-gradient(155deg, ${wedding.themeAccent} 0%, #122822 100%)`,
+            background: `linear-gradient(155deg, ${wedding.themeAccent || '#1f4e43'} 0%, #122822 100%)`,
           }}
         >
           <div className="wedding-hero-frame">
@@ -161,12 +224,19 @@ export default function WeddingCardPage() {
             <p style={{ marginTop: '12px', opacity: 0.92, fontSize: '0.95rem' }}>
               {wedding.dateText}
             </p>
-            <p style={{ opacity: 0.78, fontSize: '0.84rem', marginBottom: '22px' }}>
-              {wedding.hijriText}
-            </p>
+            {wedding.hijriText && (
+              <p style={{ opacity: 0.78, fontSize: '0.84rem', marginBottom: '22px' }}>
+                {wedding.hijriText}
+              </p>
+            )}
 
             {!opened ? (
-              <button type="button" className="btn btn-gold" onClick={() => setOpened(true)}>
+              <button
+                type="button"
+                className="btn btn-gold"
+                style={{ marginTop: wedding.hijriText ? 0 : '18px' }}
+                onClick={() => setOpened(true)}
+              >
                 <Heart size={16} /> Buka Jemputan
               </button>
             ) : (
@@ -176,13 +246,20 @@ export default function WeddingCardPage() {
         </section>
 
         <section className="card" style={{ textAlign: 'center' }}>
-          <p style={{ fontSize: '0.82rem', letterSpacing: '0.16em', color: 'var(--gold)', fontWeight: 700 }}>
+          <p
+            style={{
+              fontSize: '0.82rem',
+              letterSpacing: '0.16em',
+              color: 'var(--gold)',
+              fontWeight: 700,
+            }}
+          >
             BISMILLAHIRRAHMANIRRAHIM
           </p>
           <p style={{ color: 'var(--muted)', margin: '12px 0 18px', fontSize: '0.94rem' }}>
             {wedding.greeting}
           </p>
-          <p style={{ fontWeight: 700, marginBottom: '16px' }}>{wedding.hosts}</p>
+          {wedding.hosts && <p style={{ fontWeight: 700, marginBottom: '16px' }}>{wedding.hosts}</p>}
 
           <div
             style={{
@@ -232,7 +309,11 @@ export default function WeddingCardPage() {
               <Calendar size={18} color="var(--primary)" style={{ marginTop: '3px' }} />
               <div>
                 <strong>{wedding.dateText}</strong>
-                <div style={{ fontSize: '0.86rem', color: 'var(--muted)' }}>{wedding.hijriText}</div>
+                {wedding.hijriText && (
+                  <div style={{ fontSize: '0.86rem', color: 'var(--muted)' }}>
+                    {wedding.hijriText}
+                  </div>
+                )}
               </div>
             </div>
             <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
@@ -245,13 +326,22 @@ export default function WeddingCardPage() {
               <MapPin size={18} color="var(--primary)" style={{ marginTop: '3px' }} />
               <div>
                 <strong>{wedding.venueName}</strong>
-                <div style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>{wedding.venueAddress}</div>
+                {wedding.venueAddress && (
+                  <div style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>
+                    {wedding.venueAddress}
+                  </div>
+                )}
               </div>
             </div>
           </div>
 
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <a href={wedding.googleMapsUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+            <a
+              href={wedding.googleMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary"
+            >
               <Navigation size={15} /> Google Maps
             </a>
             <a href={wedding.wazeUrl} target="_blank" rel="noreferrer" className="btn btn-outline">
@@ -263,49 +353,55 @@ export default function WeddingCardPage() {
           </div>
         </section>
 
-        <section className="card">
-          <h2 className="font-serif" style={{ fontSize: '1.35rem' }}>
-            Atur Cara Majlis
-          </h2>
-          <div className="timeline">
-            {wedding.schedule.map((item) => (
-              <div key={item.time} className="timeline-item">
-                <span className="timeline-time">{item.time}</span>
-                <span>{item.title}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="hadiah" className="card">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-            <Gift size={20} color="var(--primary)" />
+        {wedding.schedule?.length > 0 && (
+          <section className="card">
             <h2 className="font-serif" style={{ fontSize: '1.35rem' }}>
-              Salam Kaut Digital
+              Atur Cara Majlis
             </h2>
-          </div>
-          <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginBottom: '14px' }}>
-            Kehadiran dan doa restu anda sudah memadai. Bagi yang ingin menitipkan tanda ingatan:
-          </p>
-          <div
-            style={{
-              background: 'var(--surface-alt)',
-              borderRadius: '14px',
-              padding: '16px',
-              marginBottom: '12px',
-            }}
-          >
-            <div style={{ fontSize: '0.84rem', color: 'var(--muted)' }}>{wedding.giftBank.bank}</div>
-            <div style={{ fontWeight: 700, fontSize: '1.1rem', letterSpacing: '0.04em' }}>
-              {wedding.giftBank.accountNumber}
+            <div className="timeline">
+              {wedding.schedule.map((item, idx) => (
+                <div key={`${item.time}-${idx}`} className="timeline-item">
+                  <span className="timeline-time">{item.time}</span>
+                  <span>{item.title}</span>
+                </div>
+              ))}
             </div>
-            <div style={{ fontSize: '0.9rem' }}>{wedding.giftBank.accountName}</div>
-          </div>
-          <button type="button" className="btn btn-outline" onClick={handleCopyAccount}>
-            {copied ? <Check size={15} /> : <Copy size={15} />}
-            {copied ? 'Nombor Akaun Disalin' : 'Salin Nombor Akaun'}
-          </button>
-        </section>
+          </section>
+        )}
+
+        {hasGiftBank && (
+          <section id="hadiah" className="card">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+              <Gift size={20} color="var(--primary)" />
+              <h2 className="font-serif" style={{ fontSize: '1.35rem' }}>
+                Salam Kaut Digital
+              </h2>
+            </div>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginBottom: '14px' }}>
+              Kehadiran dan doa restu anda sudah memadai. Bagi yang ingin menitipkan tanda ingatan:
+            </p>
+            <div
+              style={{
+                background: 'var(--surface-alt)',
+                borderRadius: '14px',
+                padding: '16px',
+                marginBottom: '12px',
+              }}
+            >
+              <div style={{ fontSize: '0.84rem', color: 'var(--muted)' }}>
+                {wedding.giftBank.bank}
+              </div>
+              <div style={{ fontWeight: 700, fontSize: '1.1rem', letterSpacing: '0.04em' }}>
+                {wedding.giftBank.accountNumber}
+              </div>
+              <div style={{ fontSize: '0.9rem' }}>{wedding.giftBank.accountName}</div>
+            </div>
+            <button type="button" className="btn btn-outline" onClick={handleCopyAccount}>
+              {copied ? <Check size={15} /> : <Copy size={15} />}
+              {copied ? 'Nombor Akaun Disalin' : 'Salin Nombor Akaun'}
+            </button>
+          </section>
+        )}
 
         <section id="rsvp" className="card">
           <h2 className="font-serif" style={{ fontSize: '1.35rem', marginBottom: '6px' }}>
@@ -356,7 +452,8 @@ export default function WeddingCardPage() {
                   <option value="2">2 orang</option>
                   <option value="3">3 orang</option>
                   <option value="4">4 orang</option>
-                  <option value="5">5+ orang</option>
+                  <option value="5">5 orang</option>
+                  <option value="6">6+ orang</option>
                 </select>
               </div>
             </div>
@@ -374,59 +471,90 @@ export default function WeddingCardPage() {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-              <Send size={15} /> Hantar RSVP &amp; Ucapan
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+              disabled={submitting}
+            >
+              <Send size={15} /> {submitting ? 'Menghantar...' : 'Hantar RSVP & Ucapan'}
             </button>
 
             {submitted && (
-              <p style={{ color: 'var(--primary)', fontSize: '0.88rem', marginTop: '10px', textAlign: 'center' }}>
+              <p
+                style={{
+                  color: 'var(--primary)',
+                  fontSize: '0.88rem',
+                  marginTop: '10px',
+                  textAlign: 'center',
+                }}
+              >
                 Terima kasih! RSVP dan ucapan anda telah direkodkan.
+              </p>
+            )}
+
+            {submitError && (
+              <p style={{ color: '#b42318', fontSize: '0.88rem', marginTop: '10px', textAlign: 'center' }}>
+                {submitError}
               </p>
             )}
           </form>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '22px' }}>
-            {wishes.map((wish) => (
-              <div key={wish.id} className="wish-item">
-                <div className="wish-head">
-                  <strong>{wish.name}</strong>
-                  <span style={{ color: 'var(--muted)', fontSize: '0.8rem' }}>
-                    {wish.attendance}
-                    {wish.attendance === 'Hadir' ? ` (${wish.guests})` : ''} • {wish.createdAt}
-                  </span>
+            {wishes.length === 0 ? (
+              <p style={{ color: 'var(--muted)', fontSize: '0.9rem', textAlign: 'center' }}>
+                Jadilah yang pertama menitipkan ucapan buat pasangan mempelai.
+              </p>
+            ) : (
+              wishes.map((wish) => (
+                <div key={wish.id} className="wish-item">
+                  <div className="wish-head">
+                    <strong>{wish.name}</strong>
+                    <span style={{ color: 'var(--muted)', fontSize: '0.8rem' }}>
+                      {wish.attendance}
+                      {wish.attendance === 'Hadir' ? ` (${wish.guests})` : ''} •{' '}
+                      {formatWishTime(wish.createdAt)}
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '0.92rem', color: 'var(--text)' }}>{wish.message}</p>
                 </div>
-                <p style={{ fontSize: '0.92rem', color: 'var(--text)' }}>{wish.message}</p>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </section>
 
-        <section id="hubungi" className="card">
-          <h2 className="font-serif" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>
-            Hubungi Wakil Keluarga
-          </h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {wedding.contacts.map((contact) => (
-              <div
-                key={contact.phone}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '10px',
-                  padding: '10px 14px',
-                  borderRadius: '12px',
-                  background: 'var(--surface-alt)',
-                }}
-              >
-                <span style={{ fontWeight: 600, fontSize: '0.94rem' }}>{contact.name}</span>
-                <a href={`tel:${contact.phone}`} className="btn btn-outline" style={{ padding: '7px 14px' }}>
-                  <Phone size={14} /> Hubungi
-                </a>
-              </div>
-            ))}
-          </div>
-        </section>
+        {wedding.contacts?.length > 0 && (
+          <section id="hubungi" className="card">
+            <h2 className="font-serif" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>
+              Hubungi Wakil Keluarga
+            </h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {wedding.contacts.map((contact, idx) => (
+                <div
+                  key={`${contact.phone}-${idx}`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    padding: '10px 14px',
+                    borderRadius: '12px',
+                    background: 'var(--surface-alt)',
+                  }}
+                >
+                  <span style={{ fontWeight: 600, fontSize: '0.94rem' }}>{contact.name}</span>
+                  <a
+                    href={`tel:${contact.phone}`}
+                    className="btn btn-outline"
+                    style={{ padding: '7px 14px' }}
+                  >
+                    <Phone size={14} /> Hubungi
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       <nav className="action-bar" aria-label="Navigasi pantas kad kahwin">
@@ -434,18 +562,22 @@ export default function WeddingCardPage() {
           <MapPin size={17} />
           <span>Lokasi</span>
         </a>
-        <a href="#hadiah" className="action-btn">
-          <Gift size={17} />
-          <span>Hadiah</span>
-        </a>
+        {hasGiftBank && (
+          <a href="#hadiah" className="action-btn">
+            <Gift size={17} />
+            <span>Hadiah</span>
+          </a>
+        )}
         <a href="#rsvp" className="action-btn">
           <Heart size={17} />
           <span>RSVP</span>
         </a>
-        <a href="#hubungi" className="action-btn">
-          <Phone size={17} />
-          <span>Hubungi</span>
-        </a>
+        {wedding.contacts?.length > 0 && (
+          <a href="#hubungi" className="action-btn">
+            <Phone size={17} />
+            <span>Hubungi</span>
+          </a>
+        )}
       </nav>
     </main>
   );

@@ -11,6 +11,9 @@ dist-ssr/
 .env.*.local
 .env.homedroid
 
+# Runtime self-hosted database (stored on Homedroid, never commit)
+data/
+
 # Logs
 logs/
 *.log

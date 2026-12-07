@@ -1,0 +1,1184 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowLeft,
+  Check,
+  Copy,
+  Download,
+  Edit3,
+  ExternalLink,
+  Heart,
+  Lock,
+  LogOut,
+  Plus,
+  RefreshCw,
+  Search,
+  Trash2,
+  Users,
+  X,
+  AlertTriangle,
+} from 'lucide-react';
+
+const TOKEN_STORAGE_KEY = 'jemputan_admin_token';
+
+const THEME_PRESETS = [
+  { name: 'Emerald Ivory Classic', style: 'Klasik Moden • Hijau Zamrud & Emas', accent: '#1f4e43' },
+  { name: 'Rosewood Minimalist', style: 'Minimalis • Krim Hangat & Gangsa', accent: '#7a3e48' },
+  { name: 'Royal Navy Elegance', style: 'Elegan • Biru Diraja & Emas', accent: '#1e3a5f' },
+  { name: 'Champagne Gold', style: 'Mewah • Emas Antik & Ivory', accent: '#7c5e34' },
+  { name: 'Sage Garden', style: 'Botani • Hijau Sage Lembut', accent: '#4a5d4e' },
+  { name: 'Dusty Mauve', style: 'Romantik • Ungu Lembut & Krim', accent: '#6b4c5e' },
+];
+
+function createEmptyForm() {
+  return {
+    slug: '',
+    themeName: THEME_PRESETS[0].name,
+    themeStyle: THEME_PRESETS[0].style,
+    themeAccent: THEME_PRESETS[0].accent,
+    badge: 'Kad Pelanggan',
+    featuredOnHome: false,
+    eventTitle: 'Walimatulurus',
+    groomShort: '',
+    brideShort: '',
+    groomFull: '',
+    brideFull: '',
+    hosts: '',
+    greeting:
+      'Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Tuan/Puan/Encik/Cik sekeluarga ke majlis perkahwinan kami.',
+    isoDate: '2027-08-21T11:30:00+08:00',
+    dateText: 'Sabtu, 21 Ogos 2027',
+    hijriText: '',
+    timeText: '11:30 Pagi – 4:00 Petang',
+    venueName: '',
+    venueAddress: '',
+    googleMapsUrl: '',
+    wazeUrl: '',
+    schedule: [
+      { time: '11:30 Pagi', title: 'Ketibaan Tetamu & Jamuan Makan' },
+      { time: '1:00 Petang', title: 'Ketibaan Pengantin & Bersanding' },
+      { time: '4:00 Petang', title: 'Majlis Bersurai' },
+    ],
+    contacts: [{ name: '', phone: '' }],
+    giftBank: {
+      bank: '',
+      accountName: '',
+      accountNumber: '',
+    },
+  };
+}
+
+function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 64);
+}
+
+function formatDateTime(value) {
+  if (!value) return '-';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleString('ms-MY', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+export default function AdminDashboardPage() {
+  const [token, setToken] = useState(() => localStorage.getItem(TOKEN_STORAGE_KEY) || '');
+  const [authChecked, setAuthChecked] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [usingDefaultPassword, setUsingDefaultPassword] = useState(false);
+
+  const [passwordInput, setPasswordInput] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  const [weddings, setWeddings] = useState([]);
+  const [loadingData, setLoadingData] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [toast, setToast] = useState('');
+
+  const [activeTab, setActiveTab] = useState('cards'); // 'cards' | 'rsvp'
+  const [selectedRsvpSlug, setSelectedRsvpSlug] = useState('');
+  const [rsvpFilter, setRsvpFilter] = useState('all'); // 'all' | 'Hadir' | 'Tidak Dapat Hadir'
+  const [rsvpSearch, setRsvpSearch] = useState('');
+  const [copiedSlug, setCopiedSlug] = useState('');
+
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingSlug, setEditingSlug] = useState(null);
+  const [cardForm, setCardForm] = useState(createEmptyForm);
+  const [slugTouched, setSlugTouched] = useState(false);
+  const [savingCard, setSavingCard] = useState(false);
+
+  const showToast = useCallback((message) => {
+    setToast(message);
+    setTimeout(() => setToast(''), 3200);
+  }, []);
+
+  const authFetch = useCallback(
+    async (url, options = {}) => {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+          ...(options.headers || {}),
+        },
+      });
+      if (res.status === 401) {
+        localStorage.removeItem(TOKEN_STORAGE_KEY);
+        setToken('');
+        setAuthenticated(false);
+        throw new Error('Sesi admin tamat. Sila log masuk semula.');
+      }
+      return res;
+    },
+    [token]
+  );
+
+  const loadWeddings = useCallback(async () => {
+    if (!token) return;
+    setLoadingData(true);
+    setErrorMsg('');
+    try {
+      const res = await authFetch('/api/admin/weddings');
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'Gagal memuatkan data.');
+      const list = data.weddings || [];
+      setWeddings(list);
+      setUsingDefaultPassword(Boolean(data.usingDefaultPassword));
+      setSelectedRsvpSlug((prev) =>
+        prev && list.some((w) => w.slug === prev) ? prev : list[0]?.slug || ''
+      );
+    } catch (err) {
+      setErrorMsg(err?.message || 'Gagal memuatkan data admin.');
+    } finally {
+      setLoadingData(false);
+    }
+  }, [authFetch, token]);
+
+  useEffect(() => {
+    let active = true;
+    if (!token) {
+      setAuthenticated(false);
+      setAuthChecked(true);
+      return undefined;
+    }
+
+    fetch('/api/admin/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active) return;
+        if (data?.authenticated) {
+          setAuthenticated(true);
+          setUsingDefaultPassword(Boolean(data.usingDefaultPassword));
+        } else {
+          localStorage.removeItem(TOKEN_STORAGE_KEY);
+          setToken('');
+          setAuthenticated(false);
+        }
+      })
+      .catch(() => {
+        if (active) setAuthenticated(false);
+      })
+      .finally(() => {
+        if (active) setAuthChecked(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  useEffect(() => {
+    if (authenticated) {
+      loadWeddings();
+    }
+  }, [authenticated, loadWeddings]);
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    if (!passwordInput.trim() || loggingIn) return;
+    setLoggingIn(true);
+    setLoginError('');
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: passwordInput }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || 'Log masuk gagal.');
+      }
+      localStorage.setItem(TOKEN_STORAGE_KEY, data.token);
+      setToken(data.token);
+      setUsingDefaultPassword(Boolean(data.usingDefaultPassword));
+      setAuthenticated(true);
+      setPasswordInput('');
+    } catch (err) {
+      setLoginError(err?.message || 'Tidak dapat menyambung ke pelayan.');
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    setToken('');
+    setAuthenticated(false);
+    setWeddings([]);
+  };
+
+  const stats = useMemo(() => {
+    let totalRsvps = 0;
+    let totalGuests = 0;
+    let totalDeclined = 0;
+    for (const w of weddings) {
+      const list = w.wishes || [];
+      totalRsvps += list.length;
+      for (const item of list) {
+        if (item.attendance === 'Hadir') {
+          totalGuests += Number(item.guests || 1);
+        } else {
+          totalDeclined += 1;
+        }
+      }
+    }
+    return {
+      totalCards: weddings.length,
+      totalRsvps,
+      totalGuests,
+      totalDeclined,
+    };
+  }, [weddings]);
+
+  const selectedWedding = useMemo(
+    () => weddings.find((w) => w.slug === selectedRsvpSlug) || weddings[0] || null,
+    [weddings, selectedRsvpSlug]
+  );
+
+  const filteredWishes = useMemo(() => {
+    const list = selectedWedding?.wishes || [];
+    return list.filter((w) => {
+      if (rsvpFilter !== 'all' && w.attendance !== rsvpFilter) return false;
+      if (rsvpSearch.trim()) {
+        const q = rsvpSearch.trim().toLowerCase();
+        const hay = `${w.name || ''} ${w.message || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [selectedWedding, rsvpFilter, rsvpSearch]);
+
+  const openCreateModal = () => {
+    setEditingSlug(null);
+    setCardForm(createEmptyForm());
+    setSlugTouched(false);
+    setModalOpen(true);
+  };
+
+  const openEditModal = (wedding) => {
+    setEditingSlug(wedding.slug);
+    setSlugTouched(true);
+    setCardForm({
+      slug: wedding.slug,
+      themeName: wedding.themeName || THEME_PRESETS[0].name,
+      themeStyle: wedding.themeStyle || THEME_PRESETS[0].style,
+      themeAccent: wedding.themeAccent || '#1f4e43',
+      badge: wedding.badge || 'Kad Pelanggan',
+      featuredOnHome: Boolean(wedding.featuredOnHome),
+      eventTitle: wedding.eventTitle || 'Walimatulurus',
+      groomShort: wedding.groomShort || '',
+      brideShort: wedding.brideShort || '',
+      groomFull: wedding.groomFull || '',
+      brideFull: wedding.brideFull || '',
+      hosts: wedding.hosts || '',
+      greeting: wedding.greeting || '',
+      isoDate: wedding.isoDate || '2027-08-21T11:30:00+08:00',
+      dateText: wedding.dateText || '',
+      hijriText: wedding.hijriText || '',
+      timeText: wedding.timeText || '',
+      venueName: wedding.venueName || '',
+      venueAddress: wedding.venueAddress || '',
+      googleMapsUrl: wedding.googleMapsUrl || '',
+      wazeUrl: wedding.wazeUrl || '',
+      schedule:
+        wedding.schedule?.length > 0
+          ? wedding.schedule.map((s) => ({ ...s }))
+          : [{ time: '', title: '' }],
+      contacts:
+        wedding.contacts?.length > 0
+          ? wedding.contacts.map((c) => ({ ...c }))
+          : [{ name: '', phone: '' }],
+      giftBank: {
+        bank: wedding.giftBank?.bank || '',
+        accountName: wedding.giftBank?.accountName || '',
+        accountNumber: wedding.giftBank?.accountNumber || '',
+      },
+    });
+    setModalOpen(true);
+  };
+
+  const handleCoupleChange = (field, value) => {
+    setCardForm((prev) => {
+      const next = { ...prev, [field]: value };
+      if (!editingSlug && !slugTouched) {
+        next.slug = slugify(`${next.groomShort}-${next.brideShort}`);
+      }
+      return next;
+    });
+  };
+
+  const handleSaveCard = async (e) => {
+    e.preventDefault();
+    if (savingCard) return;
+    setSavingCard(true);
+    setErrorMsg('');
+
+    try {
+      const url = editingSlug
+        ? `/api/admin/weddings/${encodeURIComponent(editingSlug)}`
+        : '/api/admin/weddings';
+      const method = editingSlug ? 'PUT' : 'POST';
+      const res = await authFetch(url, {
+        method,
+        body: JSON.stringify(cardForm),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'Gagal menyimpan kad.');
+
+      setModalOpen(false);
+      await loadWeddings();
+      showToast(
+        editingSlug
+          ? `Kad /w/${editingSlug} berjaya dikemas kini.`
+          : `Kad baru /w/${data.wedding.slug} berjaya dicipta!`
+      );
+    } catch (err) {
+      setErrorMsg(err?.message || 'Gagal menyimpan kad.');
+    } finally {
+      setSavingCard(false);
+    }
+  };
+
+  const handleDeleteCard = async (slug) => {
+    if (!window.confirm(`Padam kad "/w/${slug}" bersama semua rekod RSVP?`)) return;
+    try {
+      const res = await authFetch(`/api/admin/weddings/${encodeURIComponent(slug)}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'Gagal memadam kad.');
+      await loadWeddings();
+      showToast(`Kad /w/${slug} telah dipadam.`);
+    } catch (err) {
+      setErrorMsg(err?.message || 'Gagal memadam kad.');
+    }
+  };
+
+  const handleDeleteWish = async (slug, wishId) => {
+    if (!window.confirm('Padam rekod RSVP / ucapan ini?')) return;
+    try {
+      const res = await authFetch(
+        `/api/admin/weddings/${encodeURIComponent(slug)}/wishes/${encodeURIComponent(wishId)}`,
+        { method: 'DELETE' }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'Gagal memadam ucapan.');
+      setWeddings((prev) =>
+        prev.map((w) => (w.slug === slug ? { ...w, wishes: data.wishes || [] } : w))
+      );
+      showToast('Rekod RSVP telah dipadam.');
+    } catch (err) {
+      setErrorMsg(err?.message || 'Gagal memadam rekod RSVP.');
+    }
+  };
+
+  const handleCopyLink = async (slug) => {
+    const fullUrl = `${window.location.origin}/w/${slug}`;
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopiedSlug(slug);
+      showToast(`Pautan ${fullUrl} disalin.`);
+      setTimeout(() => setCopiedSlug(''), 2000);
+    } catch {
+      showToast(fullUrl);
+    }
+  };
+
+  const handleExportCsv = (slug) => {
+    const url = `/api/admin/weddings/${encodeURIComponent(slug)}/export.csv?token=${encodeURIComponent(token)}`;
+    window.open(url, '_blank');
+  };
+
+  if (!authChecked) {
+    return (
+      <main className="wedding-shell">
+        <div className="wedding-container" style={{ textAlign: 'center', paddingTop: '80px' }}>
+          <div className="card">Menyemak sesi admin...</div>
+        </div>
+      </main>
+    );
+  }
+
+  if (!authenticated) {
+    return (
+      <main className="wedding-shell">
+        <div className="wedding-container" style={{ paddingTop: '56px' }}>
+          <div className="card" style={{ maxWidth: '420px', margin: '0 auto', width: '100%' }}>
+            <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+              <div
+                className="brand-mark"
+                style={{ width: '48px', height: '48px', margin: '0 auto 12px', borderRadius: '16px' }}
+              >
+                <Lock size={22} />
+              </div>
+              <h1 className="font-serif" style={{ fontSize: '1.6rem', marginBottom: '6px' }}>
+                Admin Dashboard
+              </h1>
+              <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
+                jemputan.muxxdev.com — Pengurusan Kad &amp; RSVP
+              </p>
+            </div>
+
+            <form onSubmit={handleLogin}>
+              <div className="form-group">
+                <label htmlFor="admin-password">Kata Laluan Admin</label>
+                <input
+                  id="admin-password"
+                  className="input"
+                  type="password"
+                  placeholder="Masukkan kata laluan admin"
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  autoFocus
+                  required
+                />
+              </div>
+
+              {loginError && (
+                <p style={{ color: '#b42318', fontSize: '0.88rem', marginBottom: '12px' }}>
+                  {loginError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="btn btn-primary"
+                style={{ width: '100%' }}
+                disabled={loggingIn}
+              >
+                {loggingIn ? 'Mengesahkan...' : 'Log Masuk Dashboard'}
+              </button>
+            </form>
+
+            <div style={{ textAlign: 'center', marginTop: '18px' }}>
+              <Link to="/" style={{ fontSize: '0.86rem', color: 'var(--muted)' }}>
+                &larr; Kembali ke Halaman Utama
+              </Link>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <div className="admin-page">
+      <header className="navbar">
+        <div className="container navbar-inner">
+          <div className="brand">
+            <span className="brand-mark">
+              <Heart size={18} />
+            </span>
+            <div>
+              <div>Admin Dashboard</div>
+              <div style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--muted)' }}>
+                jemputan.muxxdev.com
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <Link to="/" className="btn btn-outline btn-sm">
+              <ArrowLeft size={15} /> Laman Utama
+            </Link>
+            <button type="button" className="btn btn-primary btn-sm" onClick={openCreateModal}>
+              <Plus size={15} /> Cipta Kad Baru
+            </button>
+            <button type="button" className="btn btn-outline btn-sm" onClick={handleLogout}>
+              <LogOut size={15} /> Keluar
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container" style={{ padding: '28px 20px 64px' }}>
+        {usingDefaultPassword && (
+          <div className="admin-alert">
+            <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
+            <div>
+              <strong>Peringatan Keselamatan:</strong> Anda sedang menggunakan kata laluan lalai
+              (<code>muxxdev2026</code>). Sila tambah <code>ADMIN_PASSWORD=kata_laluan_rahsia</code>{' '}
+              dalam <strong>Environment Variables</strong> di Homedroid dan tekan Redeploy.
+            </div>
+          </div>
+        )}
+
+        {toast && <div className="admin-toast">{toast}</div>}
+        {errorMsg && <div className="admin-error">{errorMsg}</div>}
+
+        <section className="admin-stats-grid">
+          <div className="card admin-stat-card">
+            <span className="stat-label">Jumlah Kad Aktif</span>
+            <strong className="stat-value">{stats.totalCards}</strong>
+          </div>
+          <div className="card admin-stat-card">
+            <span className="stat-label">Jumlah Rekod RSVP</span>
+            <strong className="stat-value">{stats.totalRsvps}</strong>
+          </div>
+          <div className="card admin-stat-card">
+            <span className="stat-label">Tetamu Disahkan Hadir</span>
+            <strong className="stat-value">{stats.totalGuests} orang</strong>
+          </div>
+          <div className="card admin-stat-card">
+            <span className="stat-label">Tidak Dapat Hadir</span>
+            <strong className="stat-value">{stats.totalDeclined}</strong>
+          </div>
+        </section>
+
+        <div className="admin-toolbar">
+          <div className="admin-tabs">
+            <button
+              type="button"
+              className={`admin-tab ${activeTab === 'cards' ? 'active' : ''}`}
+              onClick={() => setActiveTab('cards')}
+            >
+              Senarai Kad Pelanggan ({weddings.length})
+            </button>
+            <button
+              type="button"
+              className={`admin-tab ${activeTab === 'rsvp' ? 'active' : ''}`}
+              onClick={() => setActiveTab('rsvp')}
+            >
+              RSVP &amp; Eksport CSV ({stats.totalRsvps})
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={loadWeddings}
+            disabled={loadingData}
+          >
+            <RefreshCw size={14} /> {loadingData ? 'Memuat...' : 'Segar Semula'}
+          </button>
+        </div>
+
+        {activeTab === 'cards' && (
+          <section className="admin-cards-list">
+            {weddings.length === 0 ? (
+              <div className="card" style={{ textAlign: 'center', padding: '44px 20px' }}>
+                <p style={{ color: 'var(--muted)', marginBottom: '16px' }}>
+                  Belum ada kad kahwin dicipta.
+                </p>
+                <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+                  <Plus size={16} /> Cipta Kad Pelanggan Pertama
+                </button>
+              </div>
+            ) : (
+              weddings.map((w) => {
+                const wishes = w.wishes || [];
+                const attending = wishes
+                  .filter((item) => item.attendance === 'Hadir')
+                  .reduce((sum, item) => sum + Number(item.guests || 1), 0);
+
+                return (
+                  <article key={w.slug} className="card admin-wedding-row">
+                    <div className="admin-wedding-info">
+                      <span
+                        className="theme-swatch"
+                        style={{ background: w.themeAccent || '#1f4e43' }}
+                        title={w.themeName}
+                      />
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                          <h2 className="font-serif" style={{ fontSize: '1.25rem' }}>
+                            {w.groomShort} &amp; {w.brideShort}
+                          </h2>
+                          <span className="slug-chip">/w/{w.slug}</span>
+                          {w.featuredOnHome && <span className="pill-mini">Demo Utama</span>}
+                        </div>
+                        <p style={{ color: 'var(--muted)', fontSize: '0.88rem', marginTop: '4px' }}>
+                          {w.dateText} • {w.venueName}
+                        </p>
+                        <p style={{ color: 'var(--primary)', fontSize: '0.84rem', marginTop: '4px', fontWeight: 600 }}>
+                          <Users size={13} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+                          {attending} tetamu hadir ({wishes.length} rekod RSVP) • Tema: {w.themeName}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="admin-row-actions">
+                      <a
+                        href={`/w/${w.slug}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn-outline btn-sm"
+                      >
+                        <ExternalLink size={14} /> Buka
+                      </a>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => handleCopyLink(w.slug)}
+                      >
+                        {copiedSlug === w.slug ? <Check size={14} /> : <Copy size={14} />}
+                        {copiedSlug === w.slug ? 'Disalin' : 'Salin Link'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => {
+                          setSelectedRsvpSlug(w.slug);
+                          setActiveTab('rsvp');
+                        }}
+                      >
+                        RSVP ({wishes.length})
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => openEditModal(w)}
+                      >
+                        <Edit3 size={14} /> Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm"
+                        onClick={() => handleDeleteCard(w.slug)}
+                        title="Padam Kad"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </article>
+                );
+              })
+            )}
+          </section>
+        )}
+
+        {activeTab === 'rsvp' && (
+          <section className="card">
+            {!selectedWedding ? (
+              <p style={{ color: 'var(--muted)' }}>Tiada kad dipilih.</p>
+            ) : (
+              <>
+                <div className="admin-rsvp-controls">
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <select
+                      className="select"
+                      style={{ width: 'auto', minWidth: '220px' }}
+                      value={selectedWedding.slug}
+                      onChange={(e) => setSelectedRsvpSlug(e.target.value)}
+                    >
+                      {weddings.map((w) => (
+                        <option key={w.slug} value={w.slug}>
+                          {w.groomShort} &amp; {w.brideShort} (/w/{w.slug})
+                        </option>
+                      ))}
+                    </select>
+
+                    <select
+                      className="select"
+                      style={{ width: 'auto' }}
+                      value={rsvpFilter}
+                      onChange={(e) => setRsvpFilter(e.target.value)}
+                    >
+                      <option value="all">Semua Status</option>
+                      <option value="Hadir">Hadir Sahaja</option>
+                      <option value="Tidak Dapat Hadir">Tidak Dapat Hadir</option>
+                    </select>
+
+                    <div className="search-box">
+                      <Search size={15} color="var(--muted)" />
+                      <input
+                        type="text"
+                        placeholder="Cari nama atau ucapan..."
+                        value={rsvpSearch}
+                        onChange={(e) => setRsvpSearch(e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => handleExportCsv(selectedWedding.slug)}
+                  >
+                    <Download size={15} /> Eksport CSV (Excel)
+                  </button>
+                </div>
+
+                <div className="table-wrap">
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Nama Tetamu</th>
+                        <th>Status</th>
+                        <th>Bil.</th>
+                        <th>Ucapan &amp; Doa</th>
+                        <th>Tarikh</th>
+                        <th style={{ width: '64px' }}>Tindakan</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredWishes.length === 0 ? (
+                        <tr>
+                          <td colSpan="6" style={{ textAlign: 'center', color: 'var(--muted)', padding: '28px' }}>
+                            Tiada rekod RSVP ditemui untuk penapis ini.
+                          </td>
+                        </tr>
+                      ) : (
+                        filteredWishes.map((item) => (
+                          <tr key={item.id}>
+                            <td>
+                              <strong>{item.name}</strong>
+                            </td>
+                            <td>
+                              <span
+                                className={`status-pill ${
+                                  item.attendance === 'Hadir' ? 'status-yes' : 'status-no'
+                                }`}
+                              >
+                                {item.attendance}
+                              </span>
+                            </td>
+                            <td>{item.attendance === 'Hadir' ? item.guests : 0}</td>
+                            <td style={{ maxWidth: '340px' }}>{item.message}</td>
+                            <td style={{ whiteSpace: 'nowrap', fontSize: '0.82rem', color: 'var(--muted)' }}>
+                              {formatDateTime(item.createdAt)}
+                            </td>
+                            <td>
+                              <button
+                                type="button"
+                                className="btn btn-danger btn-sm"
+                                onClick={() => handleDeleteWish(selectedWedding.slug, item.id)}
+                                title="Padam RSVP"
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </section>
+        )}
+      </main>
+
+      {modalOpen && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true">
+          <div className="modal-card">
+            <div className="modal-header">
+              <h2 className="font-serif" style={{ fontSize: '1.35rem' }}>
+                {editingSlug ? `Edit Kad /w/${editingSlug}` : 'Cipta Kad Pelanggan Baru'}
+              </h2>
+              <button type="button" className="icon-close" onClick={() => setModalOpen(false)}>
+                <X size={20} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveCard} className="modal-body">
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Nama Ringkas Pengantin Lelaki *</label>
+                  <input
+                    className="input"
+                    value={cardForm.groomShort}
+                    onChange={(e) => handleCoupleChange('groomShort', e.target.value)}
+                    placeholder="Contoh: Hakim"
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Nama Ringkas Pengantin Perempuan *</label>
+                  <input
+                    className="input"
+                    value={cardForm.brideShort}
+                    onChange={(e) => handleCoupleChange('brideShort', e.target.value)}
+                    placeholder="Contoh: Sara"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Slug URL (/w/...) *</label>
+                  <input
+                    className="input"
+                    value={cardForm.slug}
+                    disabled={Boolean(editingSlug)}
+                    onChange={(e) => {
+                      setSlugTouched(true);
+                      setCardForm({ ...cardForm, slug: slugify(e.target.value) });
+                    }}
+                    placeholder="contoh: hakim-sara"
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Tajuk Majlis</label>
+                  <input
+                    className="input"
+                    value={cardForm.eventTitle}
+                    onChange={(e) => setCardForm({ ...cardForm, eventTitle: e.target.value })}
+                    placeholder="Walimatulurus / Majlis Resepsi"
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Pilih Tema Warna</label>
+                <div className="preset-grid">
+                  {THEME_PRESETS.map((preset) => (
+                    <button
+                      key={preset.name}
+                      type="button"
+                      className={`preset-btn ${
+                        cardForm.themeAccent === preset.accent ? 'selected' : ''
+                      }`}
+                      onClick={() =>
+                        setCardForm({
+                          ...cardForm,
+                          themeName: preset.name,
+                          themeStyle: preset.style,
+                          themeAccent: preset.accent,
+                        })
+                      }
+                    >
+                      <span className="preset-dot" style={{ background: preset.accent }} />
+                      <span>{preset.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Nama Penuh Pengantin Lelaki</label>
+                  <input
+                    className="input"
+                    value={cardForm.groomFull}
+                    onChange={(e) => setCardForm({ ...cardForm, groomFull: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Nama Penuh Pengantin Perempuan</label>
+                  <input
+                    className="input"
+                    value={cardForm.brideFull}
+                    onChange={(e) => setCardForm({ ...cardForm, brideFull: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Nama Tuan Rumah (Ibu Bapa)</label>
+                <input
+                  className="input"
+                  value={cardForm.hosts}
+                  onChange={(e) => setCardForm({ ...cardForm, hosts: e.target.value })}
+                  placeholder="Contoh: En. Ahmad & Pn. Salmah"
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Ayat Jemputan</label>
+                <textarea
+                  className="textarea"
+                  rows="2"
+                  value={cardForm.greeting}
+                  onChange={(e) => setCardForm({ ...cardForm, greeting: e.target.value })}
+                />
+              </div>
+
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Paparan Tarikh Majlis</label>
+                  <input
+                    className="input"
+                    value={cardForm.dateText}
+                    onChange={(e) => setCardForm({ ...cardForm, dateText: e.target.value })}
+                    placeholder="Sabtu, 21 Ogos 2027"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Tarikh Hijri (Pilihan)</label>
+                  <input
+                    className="input"
+                    value={cardForm.hijriText}
+                    onChange={(e) => setCardForm({ ...cardForm, hijriText: e.target.value })}
+                    placeholder="18 Rabiulawal 1449H"
+                  />
+                </div>
+              </div>
+
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Masa Majlis</label>
+                  <input
+                    className="input"
+                    value={cardForm.timeText}
+                    onChange={(e) => setCardForm({ ...cardForm, timeText: e.target.value })}
+                    placeholder="11:30 Pagi – 4:00 Petang"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Tarikh Countdown (ISO)</label>
+                  <input
+                    className="input"
+                    value={cardForm.isoDate}
+                    onChange={(e) => setCardForm({ ...cardForm, isoDate: e.target.value })}
+                    placeholder="2027-08-21T11:30:00+08:00"
+                  />
+                </div>
+              </div>
+
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Nama Dewan / Lokasi *</label>
+                  <input
+                    className="input"
+                    value={cardForm.venueName}
+                    onChange={(e) => setCardForm({ ...cardForm, venueName: e.target.value })}
+                    placeholder="Dewan Seri Astana, Putrajaya"
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Alamat Penuh</label>
+                  <input
+                    className="input"
+                    value={cardForm.venueAddress}
+                    onChange={(e) => setCardForm({ ...cardForm, venueAddress: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Link Google Maps (Kosong = Auto)</label>
+                  <input
+                    className="input"
+                    value={cardForm.googleMapsUrl}
+                    onChange={(e) => setCardForm({ ...cardForm, googleMapsUrl: e.target.value })}
+                    placeholder="https://maps.google.com/..."
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Link Waze (Kosong = Auto)</label>
+                  <input
+                    className="input"
+                    value={cardForm.wazeUrl}
+                    onChange={(e) => setCardForm({ ...cardForm, wazeUrl: e.target.value })}
+                    placeholder="https://waze.com/ul?..."
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Salam Kaut / Akaun Bank (Pilihan)</label>
+                <div className="grid-3" style={{ gap: '10px' }}>
+                  <input
+                    className="input"
+                    placeholder="Nama Bank"
+                    value={cardForm.giftBank.bank}
+                    onChange={(e) =>
+                      setCardForm({
+                        ...cardForm,
+                        giftBank: { ...cardForm.giftBank, bank: e.target.value },
+                      })
+                    }
+                  />
+                  <input
+                    className="input"
+                    placeholder="Nama Pemegang Akaun"
+                    value={cardForm.giftBank.accountName}
+                    onChange={(e) =>
+                      setCardForm({
+                        ...cardForm,
+                        giftBank: { ...cardForm.giftBank, accountName: e.target.value },
+                      })
+                    }
+                  />
+                  <input
+                    className="input"
+                    placeholder="Nombor Akaun"
+                    value={cardForm.giftBank.accountNumber}
+                    onChange={(e) =>
+                      setCardForm({
+                        ...cardForm,
+                        giftBank: { ...cardForm.giftBank, accountNumber: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <label>Atur Cara Majlis</label>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() =>
+                      setCardForm({
+                        ...cardForm,
+                        schedule: [...cardForm.schedule, { time: '', title: '' }],
+                      })
+                    }
+                  >
+                    + Tambah Baris
+                  </button>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '6px' }}>
+                  {cardForm.schedule.map((item, idx) => (
+                    <div key={idx} className="inline-pair">
+                      <input
+                        className="input"
+                        placeholder="Masa (cth: 12:30 Tgh)"
+                        value={item.time}
+                        onChange={(e) => {
+                          const next = [...cardForm.schedule];
+                          next[idx] = { ...next[idx], time: e.target.value };
+                          setCardForm({ ...cardForm, schedule: next });
+                        }}
+                      />
+                      <input
+                        className="input"
+                        placeholder="Aktiviti"
+                        value={item.title}
+                        onChange={(e) => {
+                          const next = [...cardForm.schedule];
+                          next[idx] = { ...next[idx], title: e.target.value };
+                          setCardForm({ ...cardForm, schedule: next });
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm"
+                        onClick={() =>
+                          setCardForm({
+                            ...cardForm,
+                            schedule: cardForm.schedule.filter((_, i) => i !== idx),
+                          })
+                        }
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="form-group">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <label>Wakil Keluarga (Hubungi)</label>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() =>
+                      setCardForm({
+                        ...cardForm,
+                        contacts: [...cardForm.contacts, { name: '', phone: '' }],
+                      })
+                    }
+                  >
+                    + Tambah Kenalan
+                  </button>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '6px' }}>
+                  {cardForm.contacts.map((item, idx) => (
+                    <div key={idx} className="inline-pair">
+                      <input
+                        className="input"
+                        placeholder="Nama (cth: En. Ahmad - Bapa)"
+                        value={item.name}
+                        onChange={(e) => {
+                          const next = [...cardForm.contacts];
+                          next[idx] = { ...next[idx], name: e.target.value };
+                          setCardForm({ ...cardForm, contacts: next });
+                        }}
+                      />
+                      <input
+                        className="input"
+                        placeholder="No. Telefon (+6012...)"
+                        value={item.phone}
+                        onChange={(e) => {
+                          const next = [...cardForm.contacts];
+                          next[idx] = { ...next[idx], phone: e.target.value };
+                          setCardForm({ ...cardForm, contacts: next });
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm"
+                        onClick={() =>
+                          setCardForm({
+                            ...cardForm,
+                            contacts: cardForm.contacts.filter((_, i) => i !== idx),
+                          })
+                        }
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={cardForm.featuredOnHome}
+                  onChange={(e) => setCardForm({ ...cardForm, featuredOnHome: e.target.checked })}
+                />
+                <span>Paparkan kad ini dalam senarai Demo di Halaman Utama</span>
+              </label>
+
+              <div className="modal-footer">
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setModalOpen(false)}
+                >
+                  Batal
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={savingCard}>
+                  {savingCard ? 'Menyimpan...' : editingSlug ? 'Simpan Perubahan' : 'Cipta Kad'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
