@@ -14,35 +14,34 @@ export const DB_PATH = path.join(DATA_DIR, 'db.json');
 const SEED_WEDDINGS = [
   {
     slug: 'aiman-nurul',
-    themeName: 'Emerald Ivory Classic',
-    themeStyle: 'Klasik Moden • Hijau Zamrud & Emas',
-    themeAccent: '#1f4e43',
+    themeName: 'Botanical Garden Arch',
+    themeStyle: 'Floral Watercolor • Hijau Zaitun & Krim',
+    themeAccent: '#5b6231',
     badge: 'Demo Utama',
     featuredOnHome: true,
-    eventTitle: 'Walimatulurus',
+    eventTitle: 'Walimatul Urus',
     groomShort: 'Aiman',
     brideShort: 'Nurul',
     groomFull: 'Muhammad Aiman Hakim bin Razak',
     brideFull: 'Nurul Syafiqah binti Mohd Salleh',
-    hosts: 'Hj. Razak bin Abdullah & Hjh. Aminah binti Ismail',
+    hosts: 'Hj. Razak Bin Abdullah & Hjh. Aminah Binti Ismail',
     greeting:
-      'Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Tuan/Puan/Encik/Cik sekeluarga ke majlis perkahwinan putera kami yang dikasihi.',
+      "Dengan penuh kesyukuran, kami menjemput Dato' | Datin | Tuan | Puan | Encik | Cik ke majlis perkahwinan anakanda kami",
     isoDate: '2027-08-21T11:30:00+08:00',
     dateText: 'Sabtu, 21 Ogos 2027',
     hijriText: '18 Rabiulawal 1449H',
     timeText: '11:30 Pagi – 4:00 Petang',
-    venueName: 'Dewan Seri Astana, Putrajaya',
+    venueName: 'Dewan Seri Astana',
     venueAddress: 'Presint 3, 62100 Wilayah Persekutuan Putrajaya',
     googleMapsUrl: 'https://maps.google.com/?q=Putrajaya+Malaysia',
     wazeUrl: 'https://waze.com/ul?q=Putrajaya+Malaysia',
     schedule: [
-      { time: '11:30 Pagi', title: 'Ketibaan Tetamu & Jamuan Makan' },
-      { time: '12:45 Tengah Hari', title: 'Ketibaan Pengantin & Bacaan Doa' },
-      { time: '1:30 Petang', title: 'Sesi Bersanding & Bergambar' },
-      { time: '4:00 Petang', title: 'Majlis Bersurai' },
+      { time: '11:30 pagi - 4:00 petang', title: 'Jamuan Makan' },
+      { time: '12:30 tengah hari', title: 'Ketibaan Pengantin' },
     ],
     contacts: [
-      { name: 'Hj. Razak (Bapa)', phone: '+60123456789' },
+      { name: 'Hj. Razak (Ayah)', phone: '+60123456789' },
+      { name: 'Hjh. Aminah (Mak)', phone: '+60123456780' },
       { name: 'Aiman (Pengantin)', phone: '+60198765432' },
     ],
     giftBank: {
@@ -256,12 +255,20 @@ export function buildRsvpCsv(wedding) {
     const str = String(value ?? '').replace(/"/g, '""');
     return `"${str}"`;
   };
-  const header = ['Nama Tetamu', 'Status Kehadiran', 'Bilangan Tetamu', 'Ucapan & Doa', 'Tarikh Hantar'];
+  const header = [
+    'Nama Tetamu',
+    'Nombor Telefon',
+    'Status Kehadiran',
+    'Bilangan Tetamu',
+    'Ucapan & Doa',
+    'Tarikh Hantar',
+  ];
   const rows = (wedding.wishes || []).map((w) => [
     w.name,
+    w.phone || '',
     w.attendance,
     w.attendance === 'Hadir' ? Number(w.guests || 1) : 0,
-    w.message,
+    w.message || '',
     w.createdAt || '',
   ]);
   const csvLines = [header, ...rows].map((row) => row.map(escapeCsv).join(','));

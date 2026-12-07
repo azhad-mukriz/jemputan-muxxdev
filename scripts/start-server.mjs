@@ -143,13 +143,14 @@ async function handleApi(req, res, url) {
     const slug = normalizeSlug(wishPostMatch[1]);
     const body = await readJsonBody(req);
     const name = String(body.name || '').trim().slice(0, 80);
+    const phone = String(body.phone || '').trim().slice(0, 30);
     const message = String(body.message || '').trim().slice(0, 500);
     const attendance = body.attendance === 'Tidak Dapat Hadir' ? 'Tidak Dapat Hadir' : 'Hadir';
     const guestsRaw = Number(body.guests || 1);
     const guests = attendance === 'Hadir' ? Math.min(20, Math.max(1, Math.round(guestsRaw))) : 0;
 
-    if (!name || !message) {
-      return sendJson(res, 400, { error: 'Nama dan ucapan diperlukan.' });
+    if (!name) {
+      return sendJson(res, 400, { error: 'Nama tetamu diperlukan.' });
     }
 
     const result = await mutateDb((db) => {
@@ -158,6 +159,7 @@ async function handleApi(req, res, url) {
       const newWish = {
         id: `wish-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         name,
+        phone,
         attendance,
         guests,
         message,

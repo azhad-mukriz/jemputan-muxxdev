@@ -900,3 +900,891 @@ a {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   Botanical Garden Arch Digital Wedding Card (Kad Kahwin Style #467)
+   ========================================================================== */
+
+.kk-viewport {
+  min-height: 100vh;
+  background: #d8d8d8;
+  display: flex;
+  justify-content: center;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  color: #262626;
+}
+
+.kk-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  min-height: 100vh;
+  background: #ffffff;
+  overflow-x: hidden;
+  padding-bottom: 84px;
+}
+
+.kk-card.kk-locked {
+  height: 100vh;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .kk-card {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  }
+}
+
+.kk-center-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+}
+
+.kk-serif-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Opening Split Frosted-Glass Double Door */
+.kk-opening {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  z-index: 50;
+  display: flex;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.kk-gate {
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.95s ease;
+}
+
+.kk-gate-left {
+  transform-origin: left center;
+}
+
+.kk-gate-right {
+  transform-origin: right center;
+}
+
+.kk-opening.is-opening .kk-gate-left {
+  transform: rotateY(-92deg) scale(1.25);
+  opacity: 0;
+}
+
+.kk-opening.is-opening .kk-gate-right {
+  transform: rotateY(92deg) scale(1.25);
+  opacity: 0;
+}
+
+.kk-gate-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.08) 46%,
+    rgba(0, 0, 0, 0.16) 50%,
+    rgba(0, 0, 0, 0.06) 56%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.kk-opening.is-opening .kk-gate-seam,
+.kk-opening.is-opening .kk-seal-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kk-seal-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease, transform 0.5s ease;
+}
+
+.kk-opening.is-opening .kk-seal-wrap {
+  transform: scale(1.18);
+}
+
+.kk-wax-seal {
+  position: relative;
+  width: 158px;
+  height: 158px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(3px 5px 10px rgba(0, 0, 0, 0.28));
+  animation: kkWaxPulse 2.1s ease-in-out infinite;
+}
+
+.kk-wax-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kk-wax-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 118px;
+  height: 118px;
+}
+
+.kk-wax-amp {
+  position: absolute;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 3.3rem;
+  opacity: 0.24;
+  line-height: 1;
+  top: 22px;
+  pointer-events: none;
+}
+
+.kk-wax-names {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+  font-size: 1.85rem;
+  line-height: 0.96;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.kk-wax-open {
+  margin-top: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #1a1a1a;
+}
+
+@keyframes kkWaxPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+/* Hero Cover */
+.kk-hero {
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  height: 100svh;
+  max-height: 820px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.kk-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.kk-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 36px;
+  margin-top: -20px;
+  opacity: 0.25;
+  transform: translateY(8px);
+  transition: opacity 0.95s ease, transform 0.95s ease;
+}
+
+.kk-hero-content.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kk-hero-kicker {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: #a48d81;
+  margin-bottom: 14px;
+}
+
+.kk-hero-names {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: 3.35rem;
+  line-height: 0.95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 24px;
+}
+
+.kk-hero-amp {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.55rem;
+  color: #a48d81;
+  line-height: 1.1;
+}
+
+.kk-hero-date {
+  color: #a48d81;
+  margin-bottom: 18px;
+}
+
+.kk-hero-day {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  font-weight: 400;
+}
+
+.kk-hero-piped {
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.kk-hero-venue {
+  color: #a48d81;
+}
+
+.kk-hero-venue-script {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.kk-hero-venue-city {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  margin-top: 3px;
+}
+
+/* Invitation Body */
+.kk-body {
+  position: relative;
+  width: 100%;
+  background: #fcfaf6;
+  text-align: center;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+.kk-body.is-visible {
+  opacity: 1;
+}
+
+.kk-body-floral-svg {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  margin-bottom: -100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kk-body-inner {
+  position: relative;
+  z-index: 2;
+  padding: 54px 30px 44px;
+}
+
+.kk-script-heading {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.25;
+  color: #262626;
+  margin-bottom: 20px;
+}
+
+.kk-salam {
+  font-size: 0.9rem;
+  color: #3a3a3a;
+  margin-bottom: 22px;
+}
+
+.kk-parents {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #262626;
+  margin-bottom: 22px;
+}
+
+.kk-parents-amp {
+  font-style: italic;
+  font-size: 1.1rem;
+  margin: 2px 0;
+}
+
+.kk-greeting-text {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #3d3d3d;
+  max-width: 310px;
+  margin: 0 auto 22px;
+}
+
+.kk-couple-full {
+  font-family: 'Satisfy', 'Great Vibes', cursive;
+  font-size: 1.26rem;
+  line-height: 1.5;
+  color: #222222;
+  margin-bottom: 10px;
+}
+
+.kk-couple-full-amp {
+  font-size: 1rem;
+  margin: 2px 0;
+}
+
+/* Ornamental Divider */
+.kk-divider {
+  width: 146px;
+  margin: 24px auto;
+  color: #5b5b5b;
+}
+
+.kk-divider-up svg {
+  transform: rotate(180deg);
+}
+
+.kk-date-block {
+  margin: 6px 0;
+}
+
+.kk-date-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #262626;
+  line-height: 1.35;
+}
+
+.kk-hijri {
+  font-size: 0.84rem;
+  color: #555555;
+  margin-top: 5px;
+}
+
+.kk-section-block {
+  margin: 28px 0;
+}
+
+.kk-sec-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #262626;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.kk-venue-script {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+  font-size: 1.65rem;
+  color: #262626;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.kk-venue-addr {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #3b3b3b;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.kk-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kk-schedule-line {
+  font-size: 0.88rem;
+  color: #363636;
+}
+
+.kk-schedule-line strong {
+  font-weight: 500;
+}
+
+.kk-rsvp-note {
+  font-size: 0.84rem;
+  color: #5a5a5a;
+  max-width: 280px;
+  margin: 22px auto 0;
+}
+
+/* Countdown (airy editorial numbers) */
+.kk-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 300px;
+  margin: 14px auto 0;
+}
+
+.kk-cd-num {
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: #262626;
+  line-height: 1.15;
+}
+
+.kk-cd-lbl {
+  font-size: 0.82rem;
+  color: #555555;
+  margin-top: 4px;
+}
+
+/* Wishes Feed */
+.kk-wishes-feed {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kk-wish-entry {
+  text-align: center;
+}
+
+.kk-wish-quote {
+  font-size: 0.88rem;
+  color: #3a3a3a;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.kk-wish-author {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #262626;
+}
+
+.kk-empty-wish {
+  font-size: 0.86rem;
+  color: #777777;
+}
+
+/* Attendance Tally */
+.kk-attendance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 240px;
+  margin: 12px auto 0;
+  gap: 16px;
+}
+
+.kk-att-num {
+  font-size: 1.85rem;
+  font-weight: 300;
+  color: #262626;
+  line-height: 1.15;
+}
+
+.kk-att-lbl {
+  font-size: 0.84rem;
+  color: #555555;
+  margin-top: 4px;
+}
+
+/* Credit Footer */
+.kk-credit {
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: #666666;
+}
+
+.kk-credit-brand {
+  display: inline-block;
+  margin-top: 3px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #262626;
+}
+
+/* Fixed Sage-Olive Bottom Dock */
+.kk-footer {
+  position: fixed;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 400px;
+  height: 76px;
+  background: #8c916c;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 45;
+  transition: bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.12);
+}
+
+.kk-footer.is-visible {
+  bottom: 0;
+}
+
+.kk-footer-btn {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  transition: background 0.2s ease;
+}
+
+.kk-footer-btn:hover,
+.kk-footer-btn.active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Slide-up Bottom Sheets */
+.kk-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.24);
+  z-index: 35;
+}
+
+.kk-sheet {
+  position: fixed;
+  left: 50%;
+  bottom: -100%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  z-index: 40;
+  padding: 22px 24px 26px;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.16);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  transition: bottom 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  text-align: center;
+}
+
+.kk-sheet.is-open {
+  bottom: 76px;
+}
+
+.kk-sheet-subtitle {
+  font-size: 0.84rem;
+  color: #555555;
+  margin-bottom: 16px;
+}
+
+.kk-sheet-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.kk-sheet-icon-action {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #262626;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.86rem;
+  padding: 10px 8px;
+  border-radius: 12px;
+}
+
+.kk-sheet-icon-action:hover {
+  background: #f6f6f3;
+}
+
+.kk-sheet-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid #262626;
+  display: grid;
+  place-items: center;
+}
+
+/* Contacts Sheet */
+.kk-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.kk-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kk-contact-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.kk-contact-name {
+  font-weight: 500;
+  font-size: 0.94rem;
+  color: #262626;
+}
+
+.kk-contact-role {
+  color: #aaaaaa;
+  font-size: 0.78rem;
+}
+
+.kk-contact-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.kk-round-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #d9d9d9;
+  color: #262626;
+  display: grid;
+  place-items: center;
+}
+
+.kk-round-btn:hover {
+  background: #8c916c;
+  border-color: #8c916c;
+  color: #ffffff;
+}
+
+/* RSVP Sheet */
+.kk-rsvp-circles {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+}
+
+.kk-rsvp-circle-btn {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  color: #262626;
+}
+
+.kk-rsvp-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1.5px solid #8c916c;
+  color: #5b6231;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.kk-rsvp-circle-btn:hover .kk-rsvp-circle {
+  background: #8c916c;
+  color: #ffffff;
+}
+
+.kk-rsvp-form {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kk-field label {
+  font-size: 0.84rem;
+  color: #333333;
+  font-weight: 400;
+}
+
+.kk-req {
+  color: #d92d20;
+}
+
+.kk-field input,
+.kk-field select,
+.kk-field textarea {
+  width: 100%;
+  border: 1px solid #d5dbe1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  color: #262626;
+  background: #ffffff;
+}
+
+.kk-field input:focus,
+.kk-field select:focus,
+.kk-field textarea:focus {
+  outline: none;
+  border-color: #8c916c;
+}
+
+.kk-form-err {
+  color: #b42318;
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.kk-form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.kk-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #6c757d;
+  color: #ffffff;
+  border: 1px solid #6c757d;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.kk-btn-dark:hover {
+  background: #5b6231;
+  border-color: #5b6231;
+}
+
+.kk-btn-light {
+  background: #ffffff;
+  color: #495057;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.kk-gift-box {
+  background: #f7f5f0;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.kk-gift-bank {
+  font-size: 0.82rem;
+  color: #666666;
+}
+
+.kk-gift-num {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin: 4px 0;
+}
+
+.kk-gift-owner {
+  font-size: 0.88rem;
+}
+
+.kk-done-check {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ecfdf3;
+  color: #067647;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+}

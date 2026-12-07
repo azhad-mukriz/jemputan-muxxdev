@@ -22,11 +22,11 @@ import {
 const TOKEN_STORAGE_KEY = 'jemputan_admin_token';
 
 const THEME_PRESETS = [
+  { name: 'Botanical Garden Arch', style: 'Floral Watercolor • Hijau Zaitun & Krim', accent: '#5b6231' },
   { name: 'Emerald Ivory Classic', style: 'Klasik Moden • Hijau Zamrud & Emas', accent: '#1f4e43' },
   { name: 'Rosewood Minimalist', style: 'Minimalis • Krim Hangat & Gangsa', accent: '#7a3e48' },
   { name: 'Royal Navy Elegance', style: 'Elegan • Biru Diraja & Emas', accent: '#1e3a5f' },
   { name: 'Champagne Gold', style: 'Mewah • Emas Antik & Ivory', accent: '#7c5e34' },
-  { name: 'Sage Garden', style: 'Botani • Hijau Sage Lembut', accent: '#4a5d4e' },
   { name: 'Dusty Mauve', style: 'Romantik • Ungu Lembut & Krim', accent: '#6b4c5e' },
 ];
 
@@ -755,6 +755,11 @@ export default function AdminDashboardPage() {
                           <tr key={item.id}>
                             <td>
                               <strong>{item.name}</strong>
+                              {item.phone && (
+                                <div style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
+                                  {item.phone}
+                                </div>
+                              )}
                             </td>
                             <td>
                               <span
