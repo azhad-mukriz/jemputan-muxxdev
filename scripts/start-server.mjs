@@ -368,7 +368,7 @@ const server = http.createServer(async (req, res) => {
 readDb()
   .then(() => {
     server.listen(PORT, HOST, () => {
-      console.log(`Jemputan MuxxDev server berjalan di http://${HOST}:${PORT}`);
+      console.log(`JomKahwin MuxxDev server berjalan di http://${HOST}:${PORT}`);
       console.log(`Pangkalan data JSON: ${DB_PATH}`);
       if (isUsingDefaultPassword()) {
         console.log(

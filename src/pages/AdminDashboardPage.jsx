@@ -447,7 +447,7 @@ export default function AdminDashboardPage() {
                 Admin Dashboard
               </h1>
               <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
-                jemputan.muxxdev.com — Pengurusan Kad &amp; RSVP
+                jomkahwin.muxxdev.com — Pengurusan Kad &amp; RSVP
               </p>
             </div>
 
@@ -504,7 +504,7 @@ export default function AdminDashboardPage() {
             <div>
               <div>Admin Dashboard</div>
               <div style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--muted)' }}>
-                jemputan.muxxdev.com
+                jomkahwin.muxxdev.com
               </div>
             </div>
           </div>

@@ -52,7 +52,7 @@ export default function HomePage() {
             <span className="brand-mark">
               <Heart size={18} />
             </span>
-            <span>jemputan.muxxdev.com</span>
+            <span>jomkahwin.muxxdev.com</span>
           </Link>
 
           <nav className="nav-links">
@@ -271,7 +271,7 @@ export default function HomePage() {
 
                 <a
                   href={`https://wa.me/60123456789?text=${encodeURIComponent(
-                    `Hai MuxxDev, saya berminat dengan ${pkg.name} (${pkg.price}) di jemputan.muxxdev.com.`
+                    `Hai MuxxDev, saya berminat dengan ${pkg.name} (${pkg.price}) di jomkahwin.muxxdev.com.`
                   )}`}
                   target="_blank"
                   rel="noreferrer"
@@ -289,7 +289,7 @@ export default function HomePage() {
       <footer className="footer">
         <div className="container footer-inner">
           <p>
-            &copy; {new Date().getFullYear()} <strong>jemputan.muxxdev.com</strong> — Kad Kahwin
+            &copy; {new Date().getFullYear()} <strong>jomkahwin.muxxdev.com</strong> — Kad Kahwin
             Digital Marketplace.
           </p>
           <Link to="/admin" className="admin-footer-link">

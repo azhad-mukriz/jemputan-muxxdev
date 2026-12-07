@@ -3,7 +3,7 @@ set -euo pipefail
 
 # ==============================================================================
 # Homedroid / Termux One-Command Deployment Script
-# Project : jemputan.muxxdev.com (Digital Wedding Card Marketplace)
+# Project : jomkahwin.muxxdev.com (Digital Wedding Card Marketplace)
 # Sessions: kadkahwin-web (static SPA on PORT 4173) & kadkahwin-tunnel
 # ==============================================================================
 
@@ -15,7 +15,7 @@ WEB_SESSION="kadkahwin-web"
 TUNNEL_SESSION="kadkahwin-tunnel"
 
 echo "=============================================="
-echo "  Jemputan MuxxDev — Homedroid Deploy Script"
+echo "  JomKahwin MuxxDev — Homedroid Deploy Script"
 echo "=============================================="
 
 # 1. Check required packages (tmux, cloudflared, git, node/npm)

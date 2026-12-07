@@ -87,7 +87,7 @@ function downloadAppleCalendar(wedding) {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Jemputan MuxxDev//Kad Kahwin Digital//MS',
+    'PRODID:-//JomKahwin MuxxDev//Kad Kahwin Digital//MS',
     'BEGIN:VEVENT',
     `DTSTART:${fmt(validStart)}`,
     `DTEND:${fmt(end)}`,
@@ -497,7 +497,7 @@ export default function WeddingCardPage() {
             <footer className="kk-credit">
               <div>Dapatkan kad digital anda di</div>
               <Link to="/" className="kk-credit-brand">
-                JEMPUTAN.MUXXDEV.COM
+                JOMKAHWIN.MUXXDEV.COM
               </Link>
             </footer>
           </div>

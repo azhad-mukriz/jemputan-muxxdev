@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Digital Wedding Card Marketplace (jemputan.muxxdev.com)",
+  "description": "Digital Wedding Card Marketplace (jomkahwin.muxxdev.com)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -1,6 +1,6 @@
-# Panduan Deployment Homedroid + Cloudflare Tunnel (`jemputan.muxxdev.com`)
+# Panduan Deployment Homedroid + Cloudflare Tunnel (`jomkahwin.muxxdev.com`)
 
-Panduan ringkas langkah demi langkah untuk menjalankan aplikasi **Kad Kahwin Digital (`jemputan.muxxdev.com`)** di **Android Homeserver (Homedroid / Termux)** tanpa bertindih dengan port **Jellyfin** (`8096`).
+Panduan ringkas langkah demi langkah untuk menjalankan aplikasi **Kad Kahwin Digital (`jomkahwin.muxxdev.com`)** di **Android Homeserver (Homedroid / Termux)** tanpa bertindih dengan port **Jellyfin** (`8096`).
 
 ---
 
@@ -13,7 +13,7 @@ Dari terminal di PC anda (`d:\jemputan-muxxdev`):
 ```powershell
 git init
 git add .
-git commit -m "Initial jemputan.muxxdev.com"
+git commit -m "Initial jomkahwin.muxxdev.com"
 git branch -M main
 git remote add origin https://github.com/azhad-mukriz/jemputan-muxxdev.git
 git push -u origin main
@@ -32,11 +32,11 @@ git push -u origin main
 | **Environment Variables** | `PORT=4173` dan `ADMIN_PASSWORD=<kata-laluan-rahsia-anda>` |
 
 > **Admin Dashboard (`/admin`):**
-> - Layari **`https://jemputan.muxxdev.com/admin`** untuk mencipta/mengedit kad pelanggan baru, menukar tema warna, menyemak senarai RSVP secara langsung, dan mengeksport CSV untuk Excel.
+> - Layari **`https://jomkahwin.muxxdev.com/admin`** untuk mencipta/mengedit kad pelanggan baru, menukar tema warna, menyemak senarai RSVP secara langsung, dan mengeksport CSV untuk Excel.
 > - Data kad dan RSVP tetamu disimpan secara automatik dalam fail JSON (`data/db.json`) terus di Homedroid anda. Anda juga boleh menetapkan `DATA_DIR` dalam Environment Variables jika mahu menyimpan fail pangkalan data di luar folder repo.
 
 ### Langkah C: Sambungkan ke Cloudflare Tunnel
-Rujuk bahagian **Tetapan Cloudflare Zero Trust Dashboard** di bawah untuk memetakan **`jemputan.muxxdev.com`** → **`http://localhost:4173`** (atau gunakan tunnel Cloudflare sedia ada yang anda guna untuk Jellyfin — hanya tambah satu lagi **Public Hostname** dalam tunnel yang sama!).
+Rujuk bahagian **Tetapan Cloudflare Zero Trust Dashboard** di bawah untuk memetakan **`jomkahwin.muxxdev.com`** → **`http://localhost:4173`** (atau gunakan tunnel Cloudflare sedia ada yang anda guna untuk Jellyfin — hanya tambah satu lagi **Public Hostname** dalam tunnel yang sama!).
 
 ---
 
@@ -108,7 +108,7 @@ pkg install -y git nodejs tmux cloudflared
 
 ## 4. Tetapan Cloudflare Zero Trust Dashboard
 
-Untuk menyambungkan domain **`jemputan.muxxdev.com`** terus ke pelayan pada port `4173`:
+Untuk menyambungkan domain **`jomkahwin.muxxdev.com`** terus ke pelayan pada port `4173`:
 
 1. Log masuk ke [Cloudflare Zero Trust Dashboard](https://one.dash.cloudflare.com/).
 2. Pergi ke **Networks** → **Tunnels** → klik **Create a tunnel** (atau pilih tunnel sedia ada).
@@ -118,15 +118,15 @@ Untuk menyambungkan domain **`jemputan.muxxdev.com`** terus ke pelayan pada port
 
 | Medan (Field) | Nilai (Value) |
 | :--- | :--- |
-| **Subdomain** | `jemputan` |
+| **Subdomain** | `jomkahwin` |
 | **Domain** | `muxxdev.com` |
 | **Path** | *(biarkan kosong)* |
 | **Service Type** | `HTTP` |
 | **URL** | `localhost:4173` |
 
 6. Klik **Save hostname**. Dalam beberapa saat, layari:
-   - `https://jemputan.muxxdev.com`
-   - `https://jemputan.muxxdev.com/w/aiman-nurul` *(cuba refresh halaman untuk sahkan SPA routing berjalan lancar tanpa 404)*.
+   - `https://jomkahwin.muxxdev.com`
+   - `https://jomkahwin.muxxdev.com/w/aiman-nurul` *(cuba refresh halaman untuk sahkan SPA routing berjalan lancar tanpa 404)*.
 
 > **Kenapa Port `4173`?** Jellyfin menggunakan port `8096` secara lalai, jadi port `4173` mengelakkan sebarang konflik port di Homedroid anda.
 

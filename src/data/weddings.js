@@ -6,7 +6,7 @@ export const PACKAGES = [
     tag: 'Ringkas & Elegan',
     description: 'Sesuai untuk majlis pertunangan atau akad nikah intim.',
     features: [
-      'Pautan khas jemputan.muxxdev.com/w/nama-anda',
+      'Pautan khas jomkahwin.muxxdev.com/w/nama-anda',
       'Countdown hari bahagia automatik',
       'Navigasi terus ke Google Maps & Waze',
       'Butang simpan tarikh ke Kalendar',
