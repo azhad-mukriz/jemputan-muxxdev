@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview --port 4173",
     "start": "node scripts/start-server.mjs",
-    "start:prod": "npx serve -s dist -l 4173"
+    "start:prod": "node scripts/start-server.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
