@@ -1,0 +1,2 @@
+*.sh text eol=lf
+.env.homedroid.example text eol=lf
