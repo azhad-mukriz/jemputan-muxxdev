@@ -553,7 +553,7 @@ function ModernIslamicOrnament({ color, softColor }) {
 /**
  * Reusable Animated Section Divider that adapts to each template
  */
-export function CardDivider({ templateId = 'WD001', palette, viewport }) {
+export function CardDivider({ templateId = 'WD001', palette, viewport, immediate = false }) {
   const accent = palette?.accent || '#9f7b4b';
   const accentLight = palette?.accentLight || '#d8c2a0';
 
@@ -563,9 +563,10 @@ export function CardDivider({ templateId = 'WD001', palette, viewport }) {
         <motion.div
           className="orn-divider-line-full"
           style={{ background: accent }}
-          initial={{ scaleX: 0, opacity: 0 }}
-          whileInView={{ scaleX: 1, opacity: 0.7 }}
-          viewport={viewport || { once: true, amount: 0.5 }}
+          initial={immediate ? false : { scaleX: 0, opacity: 0 }}
+          animate={immediate ? { scaleX: 1, opacity: 0.7 } : undefined}
+          whileInView={immediate ? undefined : { scaleX: 1, opacity: 0.7 }}
+          viewport={immediate ? undefined : viewport || { once: true, amount: 0.5 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         />
       </div>
@@ -575,9 +576,10 @@ export function CardDivider({ templateId = 'WD001', palette, viewport }) {
   return (
     <motion.div
       className="orn-divider-wrap"
-      initial={{ opacity: 0, scaleX: 0.7 }}
-      whileInView={{ opacity: 1, scaleX: 1 }}
-      viewport={viewport || { once: true, amount: 0.4 }}
+      initial={immediate ? false : { opacity: 0, scaleX: 0.7 }}
+      animate={immediate ? { opacity: 1, scaleX: 1 } : undefined}
+      whileInView={immediate ? undefined : { opacity: 1, scaleX: 1 }}
+      viewport={immediate ? undefined : viewport || { once: true, amount: 0.4 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       aria-hidden="true"
     >

@@ -167,8 +167,9 @@ export default function WeddingCardPage() {
           }
         } else if (res.status === 404) {
           if (active) {
-            setWedding(null);
-            setWishes([]);
+            const fallback = WEDDINGS[slug] || null;
+            setWedding(fallback);
+            setWishes(fallback?.initialWishes || []);
           }
         } else {
           throw new Error('API fallback');
@@ -732,7 +733,7 @@ export default function WeddingCardPage() {
         {/* Sheet: Salam Kaut / Hadiah */}
         {hasGiftBank && (
           <div className={`kk-sheet ${activeSheet === 'gift' ? 'is-open' : ''}`}>
-            <OrnamentDivider direction="down" />
+            <CardDivider templateId={template.id} palette={palette} immediate />
             <h3 className="kk-sec-title" style={{ marginBottom: '12px' }}>
               SALAM KASIH
             </h3>
@@ -757,7 +758,7 @@ export default function WeddingCardPage() {
         <div className={`kk-sheet ${activeSheet === 'rsvp' ? 'is-open' : ''}`}>
           {rsvpStep === 'choice' && (
             <div style={{ textAlign: 'center', padding: '6px 0 8px' }}>
-              <OrnamentDivider direction="down" />
+              <CardDivider templateId={template.id} palette={palette} immediate />
               <h3 className="kk-sec-title" style={{ marginBottom: '18px' }}>
                 RSVP &amp; UCAPAN
               </h3>
@@ -884,9 +885,10 @@ export default function WeddingCardPage() {
           )}
         </div>
 
-        {/* 5. Fixed Sage-Olive Bottom Dock (#8c916c) */}
+        {/* 5. Fixed Template-Matched Bottom Dock */}
         <nav
           className={`kk-footer ${gateState !== 'closed' ? 'is-visible' : ''}`}
+          style={{ backgroundColor: palette.sealBg || accent }}
           aria-label="Menu kad kahwin"
         >
           <button
