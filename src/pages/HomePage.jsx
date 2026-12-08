@@ -12,7 +12,8 @@ import {
   Smartphone,
   X,
 } from 'lucide-react';
-import { FAQS, PACKAGES, THEMES } from '../data/weddings.js';
+import { CARD_TEMPLATES, FAQS, PACKAGES, THEMES } from '../data/weddings.js';
+import PreviewModal from '../components/PreviewModal.jsx';
 
 const WHATSAPP_NUMBER = '60123456789';
 
@@ -27,11 +28,77 @@ function buildWaLink(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * Pure SVG Miniature Ornament Accent inside each HomePage iPhone thumbnail (zero external images)
+ */
+function MiniCardAccentSvg({ templateId, accent, accentLight }) {
+  if (templateId === 'WD006') {
+    return (
+      <svg viewBox="0 0 60 20" className="jk-mini-orn-svg" aria-hidden="true">
+        <g transform="translate(30, 10)">
+          <rect x="-5" y="-5" width="10" height="10" fill="none" stroke={accent} strokeWidth="0.9" />
+          <rect
+            x="-5"
+            y="-5"
+            width="10"
+            height="10"
+            fill="none"
+            stroke={accentLight}
+            strokeWidth="0.9"
+            transform="rotate(45)"
+          />
+        </g>
+      </svg>
+    );
+  }
+  if (templateId === 'WD002') {
+    return (
+      <svg viewBox="0 0 60 20" className="jk-mini-orn-svg" aria-hidden="true">
+        <path d="M 10 12 Q 30 4 50 12" fill="none" stroke={accent} strokeWidth="0.9" />
+        <ellipse cx="22" cy="9" rx="4.5" ry="2.2" transform="rotate(-20 22 9)" fill={accentLight} />
+        <ellipse cx="38" cy="9" rx="4.5" ry="2.2" transform="rotate(20 38 9)" fill={accentLight} />
+      </svg>
+    );
+  }
+  if (templateId === 'WD003') {
+    return (
+      <svg viewBox="0 0 60 20" className="jk-mini-orn-svg" aria-hidden="true">
+        <path d="M 12 16 Q 30 2 48 16" fill="none" stroke={accent} strokeWidth="1.1" />
+        <path d="M 30 3 L 33 7 L 30 11 L 27 7 Z" fill={accentLight} stroke={accent} strokeWidth="0.6" />
+      </svg>
+    );
+  }
+  if (templateId === 'WD004') {
+    return (
+      <svg viewBox="0 0 60 20" className="jk-mini-orn-svg" aria-hidden="true">
+        <circle cx="30" cy="10" r="3.5" fill={accentLight} stroke={accent} strokeWidth="0.7" />
+        <circle cx="22" cy="11" r="2" fill={accentLight} opacity="0.75" />
+        <circle cx="38" cy="11" r="2" fill={accentLight} opacity="0.75" />
+      </svg>
+    );
+  }
+  if (templateId === 'WD005') {
+    return (
+      <svg viewBox="0 0 60 12" className="jk-mini-orn-svg" aria-hidden="true">
+        <line x1="12" y1="6" x2="48" y2="6" stroke={accent} strokeWidth="1" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 60 16" className="jk-mini-orn-svg" aria-hidden="true">
+      <line x1="8" y1="8" x2="24" y2="8" stroke={accentLight} strokeWidth="0.9" />
+      <path d="M 30 4 L 34 8 L 30 12 L 26 8 Z" fill="none" stroke={accent} strokeWidth="0.9" />
+      <line x1="36" y1="8" x2="52" y2="8" stroke={accentLight} strokeWidth="0.9" />
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const [collections, setCollections] = useState(THEMES);
   const [activeNav, setActiveNav] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [previewTemplateId, setPreviewTemplateId] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -39,32 +106,25 @@ export default function HomePage() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!active || !data?.weddings?.length) return;
-        const apiItems = data.weddings.map((w) => ({
-          slug: w.slug,
-          title: `${w.groomShort} & ${w.brideShort}`,
-          groomShort: w.groomShort,
-          brideShort: w.brideShort,
-          eventTitle: w.eventTitle || 'Walimatul Urus',
-          themeName: w.themeName || 'Digital Invitation',
-          style: w.themeStyle || w.venueName,
-          dateLabel: w.dateText,
-          accent: w.themeAccent || '#7c0a21',
-          badge: w.badge || 'Active',
-        }));
+        const apiBySlug = new Map(data.weddings.map((w) => [w.slug, w]));
 
-        // Ensure at least 3 collections appear in the 3-column showcase grid
-        const existingSlugs = new Set(apiItems.map((item) => item.slug));
-        const merged = [...apiItems];
-        for (const fallbackItem of THEMES) {
-          if (merged.length >= 3) break;
-          if (!existingSlugs.has(fallbackItem.slug)) {
-            merged.push(fallbackItem);
-          }
-        }
-        setCollections(merged);
+        // Keep all 6 WD001-WD006 showcase templates in order, enriched with live API data if present
+        const enriched = THEMES.map((tpl) => {
+          const live = apiBySlug.get(tpl.slug);
+          if (!live) return tpl;
+          return {
+            ...tpl,
+            title: `${live.groomShort} & ${live.brideShort}`,
+            groomShort: live.groomShort,
+            brideShort: live.brideShort,
+            eventTitle: live.eventTitle || tpl.eventTitle,
+            dateLabel: live.dateText || tpl.dateLabel,
+          };
+        });
+        setCollections(enriched);
       })
       .catch(() => {
-        // Fallback to static sample themes if API is unreachable
+        // Fallback to static WD001-WD006 themes if API is unreachable
       });
     return () => {
       active = false;
@@ -183,60 +243,94 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Latest Collections Section */}
+        {/* Latest Collections Section (All 6 Animated Templates: WD001 - WD006) */}
         <section id="collections" className="jk-section jk-collections">
           <div className="jk-container">
             <p className="jk-eyebrow">WEDDING INVITATIONS</p>
             <h2 className="jk-section-title">LATEST COLLECTIONS</h2>
 
             <div className="jk-col-grid">
-              {collections.map((item) => (
-                <article key={item.slug} className="jk-col-card">
-                  <Link
-                    to={`/w/${item.slug}`}
-                    className="jk-phone-link"
-                    aria-label={`Pratonton koleksi ${item.themeName} (${item.title})`}
-                  >
-                    <div className="jk-phone-shell">
-                      <div className="jk-phone-island" aria-hidden="true" />
-                      <div
-                        className="jk-phone-screen"
-                        style={{ '--card-accent': item.accent || '#7c0a21' }}
-                      >
-                        <div className="jk-mini-arch">
-                          <span className="jk-mini-eyebrow">{item.eventTitle || 'Walimatul Urus'}</span>
-                          <span className="jk-mini-names font-script">
-                            {item.groomShort || item.title.split('&')[0]?.trim()}
-                            <span className="jk-mini-amp">&amp;</span>
-                            {item.brideShort || item.title.split('&')[1]?.trim()}
-                          </span>
-                          <span className="jk-mini-divider" />
-                          <span className="jk-mini-date">{item.dateLabel}</span>
-                          <span className="jk-mini-theme">{item.themeName}</span>
+              {collections.map((item) => {
+                const tpl = CARD_TEMPLATES[item.templateId] || CARD_TEMPLATES.WD001;
+                const pal = tpl.palette;
+                return (
+                  <article key={item.templateId} className="jk-col-card">
+                    <span className="jk-col-code">{item.templateId}</span>
+
+                    <button
+                      type="button"
+                      className="jk-phone-link jk-phone-trigger"
+                      onClick={() => setPreviewTemplateId(item.templateId)}
+                      aria-label={`Pratonton interaktif ${item.templateId} ${item.themeName}`}
+                    >
+                      <div className="jk-phone-shell">
+                        <div className="jk-phone-island" aria-hidden="true" />
+                        <div
+                          className="jk-phone-screen jk-paper-grain"
+                          style={{
+                            '--card-accent': pal.accent,
+                            background: pal.bg,
+                            color: pal.text,
+                          }}
+                        >
+                          <div
+                            className="jk-mini-arch"
+                            style={{
+                              borderColor: pal.border,
+                              background: pal.surface,
+                            }}
+                          >
+                            <MiniCardAccentSvg
+                              templateId={item.templateId}
+                              accent={pal.accent}
+                              accentLight={pal.accentLight}
+                            />
+                            <span className="jk-mini-eyebrow" style={{ color: pal.accent }}>
+                              {item.eventTitle || 'Walimatul Urus'}
+                            </span>
+                            <span className="jk-mini-names font-script" style={{ color: pal.text }}>
+                              {item.groomShort || item.title.split('&')[0]?.trim()}
+                              <span className="jk-mini-amp" style={{ color: pal.accent }}>
+                                &amp;
+                              </span>
+                              {item.brideShort || item.title.split('&')[1]?.trim()}
+                            </span>
+                            <span className="jk-mini-divider" style={{ background: pal.accentLight }} />
+                            <span className="jk-mini-date" style={{ color: pal.muted }}>
+                              {item.dateLabel}
+                            </span>
+                            <span className="jk-mini-theme" style={{ color: pal.accent }}>
+                              {item.themeName}
+                            </span>
+                          </div>
                         </div>
                       </div>
+                    </button>
+
+                    <div className="jk-col-actions">
+                      <a
+                        href={buildWaLink(
+                          `Hai JomKahwin, saya berminat untuk menempah koleksi ${item.templateId} "${item.themeName}" di jomkahwin.muxxdev.com.`
+                        )}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="jk-pill-order"
+                      >
+                        ORDER NOW
+                      </a>
+
+                      <button
+                        type="button"
+                        className="jk-view-more jk-view-more-btn"
+                        onClick={() => setPreviewTemplateId(item.templateId)}
+                      >
+                        <span>View More</span>
+                        <ChevronRight size={14} strokeWidth={1.75} />
+                      </button>
                     </div>
-                  </Link>
-
-                  <div className="jk-col-actions">
-                    <a
-                      href={buildWaLink(
-                        `Hai JomKahwin, saya berminat untuk menempah koleksi "${item.themeName}" di jomkahwin.muxxdev.com.`
-                      )}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="jk-pill-order"
-                    >
-                      ORDER NOW
-                    </a>
-
-                    <Link to={`/w/${item.slug}`} className="jk-view-more">
-                      <span>View More</span>
-                      <ChevronRight size={14} strokeWidth={1.75} />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -333,7 +427,7 @@ export default function HomePage() {
                 <span className="jk-step-num">01</span>
                 <div>
                   <div className="jk-step-title">Choose Your Design</div>
-                  <p className="jk-step-sub">Explore our curated collection and tap View More to preview live.</p>
+                  <p className="jk-step-sub">Explore our 6 animated collections (WD001–WD006) and tap View More to preview live.</p>
                 </div>
               </div>
               <div className="jk-step-item">
@@ -405,6 +499,13 @@ export default function HomePage() {
           </Link>
         </div>
       </footer>
+
+      {/* Interactive Live Preview Modal with EnvelopeCover & Framer Motion SVG Templates */}
+      <PreviewModal
+        isOpen={Boolean(previewTemplateId)}
+        initialTemplateId={previewTemplateId || 'WD001'}
+        onClose={() => setPreviewTemplateId(null)}
+      />
     </div>
   );
 }

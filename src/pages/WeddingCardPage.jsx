@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Calendar,
   Check,
@@ -12,13 +13,31 @@ import {
   Phone,
   X,
 } from 'lucide-react';
-import { WEDDINGS } from '../data/weddings.js';
-import {
-  FloralArchBackdrop,
-  OrnamentDivider,
-  StationeryFloralBg,
-  WaxSeal,
-} from '../components/BotanicalArt.jsx';
+import { WEDDINGS, getTemplateConfig } from '../data/weddings.js';
+import CardOrnament, { BismillahCalligraphy, CardDivider } from '../components/CardOrnament.jsx';
+import EnvelopeCover from '../components/EnvelopeCover.jsx';
+
+const CARD_SECTION_VARIANTS = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const CARD_ITEM_VARIANTS = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 function getTimeLeft(isoDate) {
   const target = new Date(isoDate).getTime();
@@ -245,7 +264,10 @@ export default function WeddingCardPage() {
     );
   }
 
-  const accent = wedding.themeAccent || '#5b6231';
+  const template = getTemplateConfig(wedding.templateId || wedding.slug);
+  const palette = template.palette;
+  const accent = wedding.themeAccent || palette.accent;
+  const envelopeOpened = gateState !== 'closed';
   const dateParts = parseDateParts(wedding);
   const parents = splitParents(wedding.hosts);
   const parsedContacts = (wedding.contacts || []).map(parseContact);
@@ -323,120 +345,202 @@ export default function WeddingCardPage() {
 
   return (
     <div className="kk-viewport">
-      <div className={`kk-card ${gateState !== 'open' ? 'kk-locked' : ''}`}>
-        {/* 1. Frosted Split Double-Door Opening Overlay */}
+      <div
+        className={`kk-card jk-paper-grain ${gateState !== 'open' ? 'kk-locked' : ''}`}
+        style={{
+          backgroundColor: palette.bg,
+          color: palette.text,
+          '--kk-accent': accent,
+        }}
+      >
+        {/* 1. Spring-Animated EnvelopeCover Overlay */}
         {gateState !== 'open' && (
-          <div className={`kk-opening ${gateState === 'opening' ? 'is-opening' : ''}`}>
-            <div className="kk-gate kk-gate-left" />
-            <div className="kk-gate kk-gate-right" />
-            <div className="kk-gate-seam" />
-            <div className="kk-seal-wrap">
-              <WaxSeal
-                groomShort={wedding.groomShort}
-                brideShort={wedding.brideShort}
-                accent={accent}
-                onOpen={handleOpenGate}
-              />
-            </div>
-          </div>
+          <EnvelopeCover
+            template={template}
+            wedding={wedding}
+            isOpen={envelopeOpened}
+            onOpen={handleOpenGate}
+          />
         )}
 
-        {/* 2. Hero Watercolor Botanical Arch Cover */}
-        <section className="kk-hero">
-          <FloralArchBackdrop accent={accent} />
-          <div className={`kk-hero-content ${gateState !== 'closed' ? 'is-visible' : ''}`}>
-            <p className="kk-hero-kicker">{(wedding.eventTitle || 'WALIMATUL URUS').toUpperCase()}</p>
+        {/* 2. Hero Cover with Dynamic SVG CardOrnament */}
+        <section
+          className="kk-hero"
+          style={{ background: palette.surface, position: 'relative' }}
+        >
+          <div className="kk-ornament-layer">
+            <CardOrnament
+              templateId={template.id}
+              palette={palette}
+              isOpen={envelopeOpened}
+            />
+          </div>
 
-            <h1 className="kk-hero-names" style={{ color: accent }}>
+          <motion.div
+            className={`kk-hero-content ${envelopeOpened ? 'is-visible' : ''}`}
+            variants={CARD_SECTION_VARIANTS}
+            initial="hidden"
+            animate={envelopeOpened ? 'visible' : 'hidden'}
+          >
+            {template.id === 'WD006' && (
+              <BismillahCalligraphy color={accent} accent={palette.accentLight} />
+            )}
+
+            <motion.p variants={CARD_ITEM_VARIANTS} className="kk-hero-kicker">
+              {(wedding.eventTitle || 'WALIMATUL URUS').toUpperCase()}
+            </motion.p>
+
+            <motion.h1
+              variants={CARD_ITEM_VARIANTS}
+              className="kk-hero-names"
+              style={{ color: accent }}
+            >
               <span>{wedding.groomShort}</span>
               <span className="kk-hero-amp">&amp;</span>
               <span>{wedding.brideShort}</span>
-            </h1>
+            </motion.h1>
 
-            <div className="kk-hero-date">
+            <motion.div variants={CARD_ITEM_VARIANTS} className="kk-hero-date">
               <div className="kk-hero-day">{dateParts.dayName.toUpperCase()}</div>
               <div className="kk-hero-piped">{dateParts.pipedDate}</div>
-            </div>
+            </motion.div>
 
-            <div className="kk-hero-venue">
+            <motion.div variants={CARD_ITEM_VARIANTS} className="kk-hero-venue">
               <div className="kk-hero-venue-script">{venueMain},</div>
               {venueSub && <div className="kk-hero-venue-city">{venueSub.toUpperCase()}</div>}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
 
-        {/* 3. Invitation Body over Botanical Side-Floral Stationery */}
-        <section className={`kk-body ${gateState !== 'closed' ? 'is-visible' : ''}`}>
-          <StationeryFloralBg />
+        {/* 3. Invitation Body with Staggered whileInView & Paper Grain */}
+        <section
+          className={`kk-body jk-paper-grain ${envelopeOpened ? 'is-visible' : ''}`}
+          style={{ backgroundColor: palette.bg }}
+        >
           <div className="kk-body-inner">
-            <h2 className="kk-script-heading">
-              Undangan
-              <br />
-              Majlis Perkahwinan
-            </h2>
+            <motion.div
+              variants={CARD_SECTION_VARIANTS}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+            >
+              <motion.h2 variants={CARD_ITEM_VARIANTS} className="kk-script-heading">
+                Undangan
+                <br />
+                Majlis Perkahwinan
+              </motion.h2>
 
-            <p className="kk-salam">Assalamualaikum wbt &amp; salam sejahtera</p>
+              <motion.p variants={CARD_ITEM_VARIANTS} className="kk-salam">
+                Assalamualaikum wbt &amp; salam sejahtera
+              </motion.p>
 
-            {parents.length > 0 && (
-              <div className="kk-parents">
-                {parents.length >= 2 ? (
-                  <>
+              {parents.length > 0 && (
+                <motion.div variants={CARD_ITEM_VARIANTS} className="kk-parents">
+                  {parents.length >= 2 ? (
+                    <>
+                      <div>{parents[0]}</div>
+                      <div className="kk-parents-amp">&amp;</div>
+                      <div>{parents.slice(1).join(' & ')}</div>
+                    </>
+                  ) : (
                     <div>{parents[0]}</div>
-                    <div className="kk-parents-amp">&amp;</div>
-                    <div>{parents.slice(1).join(' & ')}</div>
-                  </>
-                ) : (
-                  <div>{parents[0]}</div>
-                )}
-              </div>
-            )}
+                  )}
+                </motion.div>
+              )}
 
-            <p className="kk-greeting-text">{wedding.greeting}</p>
+              <motion.p variants={CARD_ITEM_VARIANTS} className="kk-greeting-text">
+                {wedding.greeting}
+              </motion.p>
 
-            <div className="kk-couple-full">
-              <div>{wedding.groomFull}</div>
-              <div className="kk-couple-full-amp">&amp;</div>
-              <div>{wedding.brideFull}</div>
-            </div>
+              <motion.div variants={CARD_ITEM_VARIANTS} className="kk-couple-full">
+                <div>{wedding.groomFull}</div>
+                <div className="kk-couple-full-amp">&amp;</div>
+                <div>{wedding.brideFull}</div>
+              </motion.div>
+            </motion.div>
 
-            <OrnamentDivider direction="down" />
+            <CardDivider templateId={template.id} palette={palette} />
 
-            <div className="kk-date-block">
-              <div className="kk-date-editorial">{dateParts.dayName}</div>
-              <div className="kk-date-editorial">{dateParts.dateOnly}</div>
-              {wedding.hijriText && <div className="kk-hijri">{wedding.hijriText}</div>}
-            </div>
+            <motion.div
+              className="kk-date-block"
+              variants={CARD_SECTION_VARIANTS}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+            >
+              <motion.div variants={CARD_ITEM_VARIANTS} className="kk-date-editorial">
+                {dateParts.dayName}
+              </motion.div>
+              <motion.div variants={CARD_ITEM_VARIANTS} className="kk-date-editorial">
+                {dateParts.dateOnly}
+              </motion.div>
+              {wedding.hijriText && (
+                <motion.div variants={CARD_ITEM_VARIANTS} className="kk-hijri">
+                  {wedding.hijriText}
+                </motion.div>
+              )}
+            </motion.div>
 
-            <OrnamentDivider direction="up" />
+            <CardDivider templateId={template.id} palette={palette} />
 
-            <div className="kk-section-block">
-              <h3 className="kk-sec-title">LOKASI MAJLIS</h3>
-              <div className="kk-venue-script">{venueMain},</div>
-              {wedding.venueAddress && <p className="kk-venue-addr">{wedding.venueAddress}</p>}
-            </div>
+            <motion.div
+              className="kk-section-block"
+              variants={CARD_SECTION_VARIANTS}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+            >
+              <motion.h3 variants={CARD_ITEM_VARIANTS} className="kk-sec-title">
+                LOKASI MAJLIS
+              </motion.h3>
+              <motion.div variants={CARD_ITEM_VARIANTS} className="kk-venue-script">
+                {venueMain},
+              </motion.div>
+              {wedding.venueAddress && (
+                <motion.p variants={CARD_ITEM_VARIANTS} className="kk-venue-addr">
+                  {wedding.venueAddress}
+                </motion.p>
+              )}
+            </motion.div>
 
             {wedding.schedule?.length > 0 && (
-              <div className="kk-section-block">
-                <h3 className="kk-sec-title">ATUR CARA MAJLIS</h3>
-                <div className="kk-schedule-list">
+              <motion.div
+                className="kk-section-block"
+                variants={CARD_SECTION_VARIANTS}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.25 }}
+              >
+                <motion.h3 variants={CARD_ITEM_VARIANTS} className="kk-sec-title">
+                  ATUR CARA MAJLIS
+                </motion.h3>
+                <motion.div variants={CARD_ITEM_VARIANTS} className="kk-schedule-list">
                   {wedding.schedule.map((item, idx) => (
                     <p key={`${item.time}-${idx}`} className="kk-schedule-line">
                       <strong>{item.title}:</strong> {item.time}
                     </p>
                   ))}
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             )}
 
             <p className="kk-rsvp-note">
               Sila tekan butang <strong>RSVP</strong> di bawah untuk mengesahkan kehadiran anda.
             </p>
 
-            <OrnamentDivider direction="down" />
+            <CardDivider templateId={template.id} palette={palette} />
 
-            <div className="kk-section-block">
-              <h3 className="kk-sec-title">MENGHITUNG HARI</h3>
-              <div className="kk-countdown">
+            <motion.div
+              className="kk-section-block"
+              variants={CARD_SECTION_VARIANTS}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+            >
+              <motion.h3 variants={CARD_ITEM_VARIANTS} className="kk-sec-title">
+                MENGHITUNG HARI
+              </motion.h3>
+              <motion.div variants={CARD_ITEM_VARIANTS} className="kk-countdown">
                 <div className="kk-cd-col">
                   <div className="kk-cd-num">{countdown.days}</div>
                   <div className="kk-cd-lbl">Hari</div>
@@ -453,14 +557,22 @@ export default function WeddingCardPage() {
                   <div className="kk-cd-num">{pad2(countdown.seconds)}</div>
                   <div className="kk-cd-lbl">Saat</div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <OrnamentDivider direction="down" />
+            <CardDivider templateId={template.id} palette={palette} />
 
-            <div className="kk-section-block">
-              <h3 className="kk-sec-title">UCAPAN</h3>
-              <div className="kk-wishes-feed">
+            <motion.div
+              className="kk-section-block"
+              variants={CARD_SECTION_VARIANTS}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+            >
+              <motion.h3 variants={CARD_ITEM_VARIANTS} className="kk-sec-title">
+                UCAPAN
+              </motion.h3>
+              <motion.div variants={CARD_ITEM_VARIANTS} className="kk-wishes-feed">
                 {wishesWithText.length === 0 ? (
                   <p className="kk-empty-wish">
                     Belum ada ucapan. Tekan RSVP untuk menitipkan doa buat pasangan mempelai.
@@ -473,14 +585,22 @@ export default function WeddingCardPage() {
                     </div>
                   ))
                 )}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <OrnamentDivider direction="down" />
+            <CardDivider templateId={template.id} palette={palette} />
 
-            <div className="kk-section-block">
-              <h3 className="kk-sec-title">KEHADIRAN</h3>
-              <div className="kk-attendance-grid">
+            <motion.div
+              className="kk-section-block"
+              variants={CARD_SECTION_VARIANTS}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+            >
+              <motion.h3 variants={CARD_ITEM_VARIANTS} className="kk-sec-title">
+                KEHADIRAN
+              </motion.h3>
+              <motion.div variants={CARD_ITEM_VARIANTS} className="kk-attendance-grid">
                 <div>
                   <div className="kk-att-num">{totalAttending}</div>
                   <div className="kk-att-lbl">Hadir</div>
@@ -489,10 +609,10 @@ export default function WeddingCardPage() {
                   <div className="kk-att-num">{totalNotAttending}</div>
                   <div className="kk-att-lbl">Tidak Hadir</div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <OrnamentDivider direction="up" />
+            <CardDivider templateId={template.id} palette={palette} />
 
             <footer className="kk-credit">
               <div>Dapatkan kad digital anda di</div>

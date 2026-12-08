@@ -1,0 +1,627 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Calendar,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  MapPin,
+  Navigation,
+  RotateCcw,
+  Send,
+  X,
+} from 'lucide-react';
+import { TEMPLATE_LIST, WEDDINGS, getTemplateConfig } from '../data/weddings.js';
+import CardOrnament, { BismillahCalligraphy, CardDivider } from './CardOrnament.jsx';
+import EnvelopeCover from './EnvelopeCover.jsx';
+
+const WHATSAPP_NUMBER = '60123456789';
+
+const SECTION_VARIANTS = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.09,
+    },
+  },
+};
+
+const ITEM_VARIANTS = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+function getTimeLeft(isoDate) {
+  const diff = Math.max(0, new Date(isoDate).getTime() - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
+
+/**
+ * Pure Vector Editorial Gallery Illustration (Zero External Image Files)
+ */
+function VectorGalleryArt({ variant, accent, accentLight }) {
+  return (
+    <svg viewBox="0 0 180 126" className="pm-gallery-svg" aria-hidden="true">
+      <rect x="4" y="4" width="172" height="118" rx="8" fill="none" stroke={accentLight} strokeWidth="1" />
+      {variant === 0 && (
+        <g>
+          <path
+            d="M 48 106 L 48 52 C 48 26, 132 26, 132 52 L 132 106"
+            fill="none"
+            stroke={accent}
+            strokeWidth="1.2"
+            opacity="0.7"
+          />
+          <circle cx="82" cy="70" r="14" fill="none" stroke={accent} strokeWidth="1.5" />
+          <circle cx="98" cy="70" r="14" fill="none" stroke={accentLight} strokeWidth="1.5" />
+          <path d="M 90 42 L 93 48 L 90 54 L 87 48 Z" fill={accentLight} />
+        </g>
+      )}
+      {variant === 1 && (
+        <g>
+          <path
+            d="M 38 96 Q 68 48 90 34 Q 112 48 142 96"
+            fill="none"
+            stroke={accent}
+            strokeWidth="1.2"
+            opacity="0.65"
+          />
+          <ellipse cx="70" cy="66" rx="11" ry="5" transform="rotate(-32 70 66)" fill={accentLight} opacity="0.7" />
+          <ellipse cx="110" cy="66" rx="11" ry="5" transform="rotate(32 110 66)" fill={accentLight} opacity="0.7" />
+          <circle cx="90" cy="54" r="7" fill={accent} opacity="0.22" />
+          <circle cx="90" cy="54" r="3" fill={accent} opacity="0.75" />
+        </g>
+      )}
+      {variant === 2 && (
+        <g>
+          <rect
+            x="64"
+            y="36"
+            width="52"
+            height="52"
+            fill="none"
+            stroke={accent}
+            strokeWidth="1.1"
+            opacity="0.6"
+          />
+          <rect
+            x="64"
+            y="36"
+            width="52"
+            height="52"
+            fill="none"
+            stroke={accentLight}
+            strokeWidth="1.1"
+            transform="rotate(45 90 62)"
+          />
+          <circle cx="90" cy="62" r="9" fill="none" stroke={accent} strokeWidth="1.2" />
+          <circle cx="90" cy="62" r="2.5" fill={accent} />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+export default function PreviewModal({ isOpen, initialTemplateId = 'WD001', onClose }) {
+  const [activeTemplateId, setActiveTemplateId] = useState(initialTemplateId);
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
+  const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [rsvpName, setRsvpName] = useState('');
+  const [rsvpAttendance, setRsvpAttendance] = useState('Hadir');
+  const [rsvpGuests, setRsvpGuests] = useState(2);
+  const [rsvpMessage, setRsvpMessage] = useState('');
+  const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
+  const [localWishes, setLocalWishes] = useState([]);
+
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setActiveTemplateId(initialTemplateId || 'WD001');
+      setEnvelopeOpen(false);
+      setRsvpSubmitted(false);
+    }
+  }, [isOpen, initialTemplateId]);
+
+  const template = useMemo(() => getTemplateConfig(activeTemplateId), [activeTemplateId]);
+  const wedding = useMemo(
+    () => WEDDINGS[template.slug] || WEDDINGS['aiman-nurul'],
+    [template.slug]
+  );
+
+  useEffect(() => {
+    setLocalWishes(wedding.initialWishes || []);
+    setRsvpSubmitted(false);
+    setRsvpName('');
+    setRsvpMessage('');
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+  }, [wedding]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    setCountdown(getTimeLeft(wedding.isoDate));
+    const timer = setInterval(() => {
+      setCountdown(getTimeLeft(wedding.isoDate));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [isOpen, wedding.isoDate]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  const handleSelectTemplate = (tplId) => {
+    setActiveTemplateId(tplId);
+    setEnvelopeOpen(false);
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+  };
+
+  const handleReplayEnvelope = () => {
+    setEnvelopeOpen(false);
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleRsvpSubmit = (e) => {
+    e.preventDefault();
+    const cleanName = rsvpName.trim();
+    if (!cleanName) return;
+
+    const newWish = {
+      id: `preview-${Date.now()}`,
+      name: cleanName,
+      attendance: rsvpAttendance,
+      guests: rsvpAttendance === 'Hadir' ? Number(rsvpGuests || 1) : 0,
+      message: rsvpMessage.trim() || 'Selamat pengantin baru!',
+      createdAt: 'Baru sahaja',
+    };
+    setLocalWishes((prev) => [newWish, ...prev]);
+    setRsvpSubmitted(true);
+    setRsvpName('');
+    setRsvpMessage('');
+  };
+
+  const palette = template.palette;
+  const scrollViewport = { once: true, amount: 0.16, root: scrollRef };
+
+  const waOrderUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hai JomKahwin, saya berminat untuk menempah template ${template.id} (${template.name}) di jomkahwin.muxxdev.com.`
+  )}`;
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="pm-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Pratonton Template ${template.id} ${template.name}`}
+        >
+          <motion.div
+            className="pm-dialog"
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 180, damping: 24 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Modal Toolbar */}
+            <div className="pm-toolbar">
+              <div className="pm-tpl-pills" role="tablist" aria-label="Pilih template">
+                {TEMPLATE_LIST.map((tpl) => (
+                  <button
+                    key={tpl.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={tpl.id === template.id}
+                    className={`pm-tpl-pill ${tpl.id === template.id ? 'is-active' : ''}`}
+                    onClick={() => handleSelectTemplate(tpl.id)}
+                  >
+                    <span>{tpl.id}</span>
+                    <small>{tpl.name}</small>
+                  </button>
+                ))}
+              </div>
+
+              <div className="pm-toolbar-actions">
+                {envelopeOpen && (
+                  <button
+                    type="button"
+                    className="pm-icon-btn"
+                    onClick={handleReplayEnvelope}
+                    title="Ulang animasi sampul"
+                  >
+                    <RotateCcw size={15} />
+                    <span>Sampul</span>
+                  </button>
+                )}
+                <Link
+                  to={`/w/${wedding.slug}`}
+                  className="pm-icon-btn"
+                  onClick={onClose}
+                  title="Buka halaman penuh"
+                >
+                  <ExternalLink size={15} />
+                  <span>Penuh</span>
+                </Link>
+                <button
+                  type="button"
+                  className="pm-close-btn"
+                  onClick={onClose}
+                  aria-label="Tutup pratonton"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            {/* Interactive Mobile Card Viewport */}
+            <div
+              className="pm-phone-viewport jk-paper-grain"
+              style={{
+                backgroundColor: palette.bg,
+                color: palette.text,
+                '--pm-accent': palette.accent,
+                '--pm-accent-light': palette.accentLight,
+                '--pm-surface': palette.surface,
+                '--pm-muted': palette.muted,
+                '--pm-border': palette.border,
+              }}
+            >
+              {/* Animated SVG Ornament Backdrop (Fixed to Viewport) */}
+              <div className="pm-ornament-fixed">
+                <CardOrnament
+                  key={`${template.id}-${envelopeOpen ? 'open' : 'closed'}`}
+                  templateId={template.id}
+                  palette={palette}
+                  isOpen={envelopeOpen}
+                />
+              </div>
+
+              {/* Envelope Cover Layer */}
+              <EnvelopeCover
+                key={`env-${template.id}`}
+                template={template}
+                wedding={wedding}
+                isOpen={envelopeOpen}
+                onOpen={() => setEnvelopeOpen(true)}
+              />
+
+              {/* Scrollable Main Card Content */}
+              <div
+                ref={scrollRef}
+                className={`pm-scroll-body ${envelopeOpen ? 'is-scrollable' : ''}`}
+              >
+                {/* Section 1: Nama Pengantin */}
+                <motion.section
+                  key={`hero-${template.id}-${envelopeOpen}`}
+                  className="pm-section pm-hero-section"
+                  variants={SECTION_VARIANTS}
+                  initial="hidden"
+                  animate={envelopeOpen ? 'visible' : 'hidden'}
+                >
+                  {template.id === 'WD006' && (
+                    <BismillahCalligraphy
+                      color={palette.accent}
+                      accent={palette.accentLight}
+                    />
+                  )}
+
+                  <motion.span variants={ITEM_VARIANTS} className="pm-kicker">
+                    {wedding.eventTitle}
+                  </motion.span>
+
+                  <motion.p variants={ITEM_VARIANTS} className="pm-hosts">
+                    {wedding.hosts}
+                  </motion.p>
+
+                  <motion.p variants={ITEM_VARIANTS} className="pm-greeting">
+                    {wedding.greeting}
+                  </motion.p>
+
+                  <motion.div variants={ITEM_VARIANTS} className="pm-names-block">
+                    <h2 className="pm-script-name font-script">{wedding.groomShort}</h2>
+                    <span className="pm-amp">&amp;</span>
+                    <h2 className="pm-script-name font-script">{wedding.brideShort}</h2>
+                  </motion.div>
+
+                  <motion.div variants={ITEM_VARIANTS} className="pm-full-names">
+                    <div>{wedding.groomFull}</div>
+                    <span className="pm-full-sep">bersama</span>
+                    <div>{wedding.brideFull}</div>
+                  </motion.div>
+                </motion.section>
+
+                <CardDivider
+                  templateId={template.id}
+                  palette={palette}
+                  viewport={scrollViewport}
+                />
+
+                {/* Section 2: Kiraan Detik */}
+                <motion.section
+                  className="pm-section"
+                  variants={SECTION_VARIANTS}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={scrollViewport}
+                >
+                  <motion.h3 variants={ITEM_VARIANTS} className="pm-sec-heading">
+                    Kiraan Detik Hari Bahagia
+                  </motion.h3>
+                  <motion.div variants={ITEM_VARIANTS} className="pm-countdown-grid">
+                    {[
+                      { label: 'Hari', val: countdown.days },
+                      { label: 'Jam', val: countdown.hours },
+                      { label: 'Minit', val: countdown.minutes },
+                      { label: 'Saat', val: countdown.seconds },
+                    ].map((unit) => (
+                      <div key={unit.label} className="pm-cd-box">
+                        <span className="pm-cd-num">{String(unit.val).padStart(2, '0')}</span>
+                        <span className="pm-cd-lbl">{unit.label}</span>
+                      </div>
+                    ))}
+                  </motion.div>
+                </motion.section>
+
+                <CardDivider
+                  templateId={template.id}
+                  palette={palette}
+                  viewport={scrollViewport}
+                />
+
+                {/* Section 3: Lokasi Dewan & Atur Cara */}
+                <motion.section
+                  className="pm-section"
+                  variants={SECTION_VARIANTS}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={scrollViewport}
+                >
+                  <motion.h3 variants={ITEM_VARIANTS} className="pm-sec-heading">
+                    Tarikh &amp; Lokasi Dewan
+                  </motion.h3>
+
+                  <motion.div variants={ITEM_VARIANTS} className="pm-info-panel">
+                    <div className="pm-info-row">
+                      <Calendar size={15} />
+                      <div>
+                        <strong>{wedding.dateText}</strong>
+                        <small>{wedding.hijriText}</small>
+                      </div>
+                    </div>
+                    <div className="pm-info-row">
+                      <Clock size={15} />
+                      <div>
+                        <strong>{wedding.timeText}</strong>
+                      </div>
+                    </div>
+                    <div className="pm-info-row">
+                      <MapPin size={15} />
+                      <div>
+                        <strong>{wedding.venueName}</strong>
+                        <small>{wedding.venueAddress}</small>
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  <motion.div variants={ITEM_VARIANTS} className="pm-map-actions">
+                    <a
+                      href={wedding.googleMapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="pm-btn-outline"
+                    >
+                      <MapPin size={14} /> Google Maps
+                    </a>
+                    <a
+                      href={wedding.wazeUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="pm-btn-outline"
+                    >
+                      <Navigation size={14} /> Waze
+                    </a>
+                  </motion.div>
+
+                  <motion.div variants={ITEM_VARIANTS} className="pm-schedule-list">
+                    {wedding.schedule.map((item) => (
+                      <div key={item.time} className="pm-sched-item">
+                        <span className="pm-sched-time">{item.time}</span>
+                        <span className="pm-sched-title">{item.title}</span>
+                      </div>
+                    ))}
+                  </motion.div>
+                </motion.section>
+
+                <CardDivider
+                  templateId={template.id}
+                  palette={palette}
+                  viewport={scrollViewport}
+                />
+
+                {/* Section 4: Galeri Foto (Vector Illustrated Frames) */}
+                <motion.section
+                  className="pm-section"
+                  variants={SECTION_VARIANTS}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={scrollViewport}
+                >
+                  <motion.h3 variants={ITEM_VARIANTS} className="pm-sec-heading">
+                    Galeri Momen
+                  </motion.h3>
+
+                  <div className="pm-gallery-grid">
+                    {(wedding.galleryCaptions || [
+                      { title: 'Pertunangan', subtitle: '2026' },
+                      { title: 'Pra-Perkahwinan', subtitle: '2027' },
+                      { title: 'Kenangan Abadi', subtitle: wedding.title },
+                    ]).map((cap, idx) => (
+                      <motion.div key={cap.title} variants={ITEM_VARIANTS} className="pm-gallery-card">
+                        <VectorGalleryArt
+                          variant={idx % 3}
+                          accent={palette.accent}
+                          accentLight={palette.accentLight}
+                        />
+                        <div className="pm-gallery-meta">
+                          <strong>{cap.title}</strong>
+                          <span>{cap.subtitle}</span>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.section>
+
+                <CardDivider
+                  templateId={template.id}
+                  palette={palette}
+                  viewport={scrollViewport}
+                />
+
+                {/* Section 5: Borang RSVP & Ucapan */}
+                <motion.section
+                  className="pm-section"
+                  variants={SECTION_VARIANTS}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={scrollViewport}
+                >
+                  <motion.h3 variants={ITEM_VARIANTS} className="pm-sec-heading">
+                    Pengesahan Kehadiran (RSVP)
+                  </motion.h3>
+
+                  {rsvpSubmitted ? (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="pm-rsvp-done"
+                    >
+                      <CheckCircle2 size={28} />
+                      <strong>Terima kasih atas pengesahan anda!</strong>
+                      <p>Ucapan &amp; RSVP anda telah direkodkan dalam pratonton ini.</p>
+                      <button
+                        type="button"
+                        className="pm-btn-outline"
+                        onClick={() => setRsvpSubmitted(false)}
+                      >
+                        Hantar Ucapan Lain
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <motion.form
+                      variants={ITEM_VARIANTS}
+                      className="pm-rsvp-form"
+                      onSubmit={handleRsvpSubmit}
+                    >
+                      <input
+                        type="text"
+                        className="pm-input"
+                        placeholder="Nama penuh anda"
+                        value={rsvpName}
+                        onChange={(e) => setRsvpName(e.target.value)}
+                        required
+                      />
+                      <div className="pm-rsvp-row">
+                        <select
+                          className="pm-input"
+                          value={rsvpAttendance}
+                          onChange={(e) => setRsvpAttendance(e.target.value)}
+                        >
+                          <option value="Hadir">Hadir</option>
+                          <option value="Tidak Hadir">Tidak Hadir</option>
+                        </select>
+                        {rsvpAttendance === 'Hadir' && (
+                          <input
+                            type="number"
+                            min="1"
+                            max="10"
+                            className="pm-input"
+                            value={rsvpGuests}
+                            onChange={(e) => setRsvpGuests(e.target.value)}
+                            aria-label="Bilangan tetamu"
+                          />
+                        )}
+                      </div>
+                      <textarea
+                        rows={2}
+                        className="pm-input"
+                        placeholder="Tulis doa atau ucapan buat pengantin..."
+                        value={rsvpMessage}
+                        onChange={(e) => setRsvpMessage(e.target.value)}
+                      />
+                      <button type="submit" className="pm-btn-solid">
+                        <Send size={14} /> Hantar RSVP
+                      </button>
+                    </motion.form>
+                  )}
+
+                  {localWishes.length > 0 && (
+                    <motion.div variants={ITEM_VARIANTS} className="pm-wishes-list">
+                      {localWishes.slice(0, 4).map((w) => (
+                        <div key={w.id} className="pm-wish-card">
+                          <p className="pm-wish-msg">&ldquo;{w.message}&rdquo;</p>
+                          <div className="pm-wish-foot">
+                            <strong>{w.name}</strong>
+                            <span>{w.attendance}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </motion.div>
+                  )}
+                </motion.section>
+
+                {/* Bottom Order Bar inside Card */}
+                <div className="pm-card-footer">
+                  <a
+                    href={waOrderUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pm-btn-solid"
+                  >
+                    Tempah Template {template.id} ({template.name})
+                  </a>
+                  <span className="pm-credit">JOMKAHWIN.MUXXDEV.COM</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
