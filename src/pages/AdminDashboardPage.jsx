@@ -10,10 +10,12 @@ import {
   Heart,
   Lock,
   LogOut,
+  Music,
   Plus,
   RefreshCw,
   Search,
   Trash2,
+  Upload,
   Users,
   X,
   AlertTriangle,
@@ -22,17 +24,18 @@ import {
 const TOKEN_STORAGE_KEY = 'jemputan_admin_token';
 
 const THEME_PRESETS = [
-  { name: 'Botanical Garden Arch', style: 'Floral Watercolor • Hijau Zaitun & Krim', accent: '#5b6231' },
-  { name: 'Emerald Ivory Classic', style: 'Klasik Moden • Hijau Zamrud & Emas', accent: '#1f4e43' },
-  { name: 'Rosewood Minimalist', style: 'Minimalis • Krim Hangat & Gangsa', accent: '#7a3e48' },
-  { name: 'Royal Navy Elegance', style: 'Elegan • Biru Diraja & Emas', accent: '#1e3a5f' },
-  { name: 'Champagne Gold', style: 'Mewah • Emas Antik & Ivory', accent: '#7c5e34' },
-  { name: 'Dusty Mauve', style: 'Romantik • Ungu Lembut & Krim', accent: '#6b4c5e' },
+  { templateId: 'WD001', name: 'WD001 · Elegant Beige', style: 'WD001 • Classic Double-Line Frame', accent: '#9f7b4b' },
+  { templateId: 'WD002', name: 'WD002 · Sage Green', style: 'WD002 • Olive & Eucalyptus Botanical', accent: '#567058' },
+  { templateId: 'WD003', name: 'WD003 · Royal Gold', style: 'WD003 • Royal Arch & Shimmer Gold', accent: '#b88b2e' },
+  { templateId: 'WD004', name: 'WD004 · Romantic Pink', style: 'WD004 • Floating Rose Petals', accent: '#b85d79' },
+  { templateId: 'WD005', name: 'WD005 · Minimalist', style: 'WD005 • Clean Editorial Typography', accent: '#7c0a21' },
+  { templateId: 'WD006', name: 'WD006 · Modern Islamic', style: 'WD006 • Geometric Star & Bismillah', accent: '#1f5446' },
 ];
 
 function createEmptyForm() {
   return {
     slug: '',
+    templateId: THEME_PRESETS[0].templateId,
     themeName: THEME_PRESETS[0].name,
     themeStyle: THEME_PRESETS[0].style,
     themeAccent: THEME_PRESETS[0].accent,
@@ -54,6 +57,8 @@ function createEmptyForm() {
     venueAddress: '',
     googleMapsUrl: '',
     wazeUrl: '',
+    musicUrl: '',
+    musicTitle: 'Satu Shaf Dibelakangku',
     schedule: [
       { time: '11:30 Pagi', title: 'Ketibaan Tetamu & Jamuan Makan' },
       { time: '1:00 Petang', title: 'Ketibaan Pengantin & Bersanding' },
@@ -116,6 +121,8 @@ export default function AdminDashboardPage() {
   const [cardForm, setCardForm] = useState(createEmptyForm);
   const [slugTouched, setSlugTouched] = useState(false);
   const [savingCard, setSavingCard] = useState(false);
+  const [uploadingAudio, setUploadingAudio] = useState(false);
+  const [audioUploadError, setAudioUploadError] = useState('');
 
   const showToast = useCallback((message) => {
     setToast(message);
@@ -284,17 +291,20 @@ export default function AdminDashboardPage() {
     setEditingSlug(null);
     setCardForm(createEmptyForm());
     setSlugTouched(false);
+    setAudioUploadError('');
     setModalOpen(true);
   };
 
   const openEditModal = (wedding) => {
     setEditingSlug(wedding.slug);
     setSlugTouched(true);
+    setAudioUploadError('');
     setCardForm({
       slug: wedding.slug,
+      templateId: wedding.templateId || 'WD001',
       themeName: wedding.themeName || THEME_PRESETS[0].name,
       themeStyle: wedding.themeStyle || THEME_PRESETS[0].style,
-      themeAccent: wedding.themeAccent || '#1f4e43',
+      themeAccent: wedding.themeAccent || '#9f7b4b',
       badge: wedding.badge || 'Kad Pelanggan',
       featuredOnHome: Boolean(wedding.featuredOnHome),
       eventTitle: wedding.eventTitle || 'Walimatulurus',
@@ -312,6 +322,8 @@ export default function AdminDashboardPage() {
       venueAddress: wedding.venueAddress || '',
       googleMapsUrl: wedding.googleMapsUrl || '',
       wazeUrl: wedding.wazeUrl || '',
+      musicUrl: wedding.musicUrl || '',
+      musicTitle: wedding.musicTitle || 'Satu Shaf Dibelakangku',
       schedule:
         wedding.schedule?.length > 0
           ? wedding.schedule.map((s) => ({ ...s }))
@@ -337,6 +349,58 @@ export default function AdminDashboardPage() {
       }
       return next;
     });
+  };
+
+  const handleAudioUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setAudioUploadError('');
+    if (!file.name.toLowerCase().endsWith('.mp3')) {
+      setAudioUploadError('Sila pilih fail audio dalam format .mp3 sahaja.');
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      setAudioUploadError('Saiz fail MP3 terlalu besar (maksimum 15MB).');
+      return;
+    }
+
+    setUploadingAudio(true);
+    try {
+      const res = await fetch('/api/admin/upload-audio', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'audio/mpeg',
+          'X-File-Name': encodeURIComponent(file.name),
+        },
+        body: file,
+      });
+      if (res.status === 401) {
+        localStorage.removeItem(TOKEN_STORAGE_KEY);
+        setToken('');
+        setAuthenticated(false);
+        throw new Error('Sesi admin tamat. Sila log masuk semula.');
+      }
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || 'Gagal memuat naik fail MP3.');
+      }
+      setCardForm((prev) => ({
+        ...prev,
+        musicUrl: data.musicUrl,
+        musicTitle:
+          !prev.musicTitle || prev.musicTitle === 'Satu Shaf Dibelakangku'
+            ? data.musicTitle || prev.musicTitle
+            : prev.musicTitle,
+      }));
+      showToast('Lagu MP3 berjaya dimuat naik! Tekan Simpan Kad untuk mengaktifkan.');
+    } catch (err) {
+      setAudioUploadError(err?.message || 'Gagal memuat naik lagu MP3.');
+    } finally {
+      setUploadingAudio(false);
+    }
   };
 
   const handleSaveCard = async (e) => {
@@ -860,18 +924,19 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="form-group">
-                <label>Pilih Tema Warna</label>
+                <label>Pilih Template &amp; Tema Warna (WD001 – WD006)</label>
                 <div className="preset-grid">
                   {THEME_PRESETS.map((preset) => (
                     <button
-                      key={preset.name}
+                      key={preset.templateId}
                       type="button"
                       className={`preset-btn ${
-                        cardForm.themeAccent === preset.accent ? 'selected' : ''
+                        cardForm.templateId === preset.templateId ? 'selected' : ''
                       }`}
                       onClick={() =>
                         setCardForm({
                           ...cardForm,
+                          templateId: preset.templateId,
                           themeName: preset.name,
                           themeStyle: preset.style,
                           themeAccent: preset.accent,
@@ -1005,6 +1070,105 @@ export default function AdminDashboardPage() {
                     onChange={(e) => setCardForm({ ...cardForm, wazeUrl: e.target.value })}
                     placeholder="https://waze.com/ul?..."
                   />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Music size={15} /> Lagu Latar Kad (Format MP3)
+                </label>
+                <div
+                  style={{
+                    border: '1px solid var(--border)',
+                    borderRadius: '12px',
+                    padding: '14px',
+                    background: 'var(--surface-alt)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                  }}
+                >
+                  <div className="grid-2" style={{ gap: '10px' }}>
+                    <div>
+                      <label style={{ fontSize: '0.8rem' }}>Tajuk Lagu Dipaparkan</label>
+                      <input
+                        className="input"
+                        value={cardForm.musicTitle}
+                        onChange={(e) => setCardForm({ ...cardForm, musicTitle: e.target.value })}
+                        placeholder="Satu Shaf Dibelakangku"
+                      />
+                    </div>
+                    <div>
+                      <label style={{ fontSize: '0.8rem' }}>Muat Naik Fail (.mp3, maks 15MB)</label>
+                      <label
+                        className="btn btn-outline btn-sm"
+                        style={{
+                          width: '100%',
+                          height: '42px',
+                          cursor: uploadingAudio ? 'wait' : 'pointer',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Upload size={15} />
+                        <span>{uploadingAudio ? 'Memuat naik MP3...' : 'Pilih & Upload MP3'}</span>
+                        <input
+                          type="file"
+                          accept=".mp3,audio/mpeg"
+                          onChange={handleAudioUpload}
+                          disabled={uploadingAudio}
+                          style={{ display: 'none' }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  {audioUploadError && (
+                    <p style={{ color: '#b42318', fontSize: '0.84rem', margin: 0 }}>
+                      {audioUploadError}
+                    </p>
+                  )}
+
+                  {cardForm.musicUrl ? (
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px',
+                        paddingTop: '4px',
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '8px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <span style={{ fontSize: '0.8rem', color: 'var(--primary)', fontWeight: 600 }}>
+                          Fail aktif: {cardForm.musicUrl.split('/').pop()}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn btn-outline btn-sm"
+                          onClick={() => setCardForm({ ...cardForm, musicUrl: '' })}
+                        >
+                          <Trash2 size={13} /> Buang MP3
+                        </button>
+                      </div>
+                      <audio
+                        controls
+                        src={cardForm.musicUrl}
+                        style={{ width: '100%', height: '38px' }}
+                      />
+                    </div>
+                  ) : (
+                    <p style={{ fontSize: '0.8rem', color: 'var(--muted)', margin: 0 }}>
+                      Tiada MP3 dimuat naik — kad akan memainkan melodi instrumental romantik lalai
+                      apabila dibuka.
+                    </p>
+                  )}
                 </div>
               </div>
 

@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  AUDIO_UPLOAD_DIR,
   DATA_DIR,
   DB_PATH,
   buildRsvpCsv,
@@ -54,6 +55,101 @@ function sendJson(res, statusCode, data) {
     'Cache-Control': 'no-store',
   });
   res.end(payload);
+}
+
+async function readRawBody(req, maxBytes = 15 * 1024 * 1024) {
+  const chunks = [];
+  let total = 0;
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) {
+      const err = new Error('Saiz fail terlalu besar (maksimum 15MB).');
+      err.statusCode = 413;
+      throw err;
+    }
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
+function isLikelyMp3(buf) {
+  if (!buf || buf.length < 4) return false;
+  // ID3v2 header ("ID3")
+  if (buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) return true;
+  // MPEG frame sync (11 set bits: 0xFF followed by 0xE0 mask)
+  if (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0) return true;
+  // Fallback scan first 1KB for ID3 or frame sync (handles leading zero-padding)
+  const limit = Math.min(buf.length - 2, 1024);
+  for (let i = 0; i < limit; i += 1) {
+    if (buf[i] === 0x49 && buf[i + 1] === 0x44 && buf[i + 2] === 0x33) return true;
+    if (buf[i] === 0xff && (buf[i + 1] & 0xe0) === 0xe0) return true;
+  }
+  return false;
+}
+
+async function serveUploadedAudio(req, res, url) {
+  const filename = path.basename(decodeURIComponent(url.pathname));
+  if (!/^[a-zA-Z0-9._-]+\.mp3$/i.test(filename)) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Nama fail audio tidak sah.');
+    return;
+  }
+
+  const filePath = path.join(AUDIO_UPLOAD_DIR, filename);
+  if (!filePath.startsWith(AUDIO_UPLOAD_DIR)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
+  let stat;
+  try {
+    stat = await fs.stat(filePath);
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Fail audio tidak dijumpai.');
+    return;
+  }
+
+  const total = stat.size;
+  const range = req.headers.range;
+  const baseHeaders = {
+    'Content-Type': 'audio/mpeg',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=31536000, immutable',
+  };
+
+  if (range) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (match) {
+      const start = match[1] ? Number(match[1]) : 0;
+      const end = match[2] ? Math.min(Number(match[2]), total - 1) : total - 1;
+      if (start <= end && start < total) {
+        const fh = await fs.open(filePath, 'r');
+        try {
+          const chunkSize = end - start + 1;
+          const buf = Buffer.alloc(chunkSize);
+          await fh.read(buf, 0, chunkSize, start);
+          res.writeHead(206, {
+            ...baseHeaders,
+            'Content-Range': `bytes ${start}-${end}/${total}`,
+            'Content-Length': chunkSize,
+          });
+          res.end(buf);
+          return;
+        } finally {
+          await fh.close();
+        }
+      }
+    }
+  }
+
+  const content = await fs.readFile(filePath);
+  res.writeHead(200, {
+    ...baseHeaders,
+    'Content-Length': total,
+  });
+  res.end(content);
 }
 
 async function readJsonBody(req, maxBytes = 512 * 1024) {
@@ -286,6 +382,51 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { wishes: updatedWishes });
   }
 
+  // Admin: upload MP3 audio file for wedding card background music
+  if (method === 'POST' && pathname === '/api/admin/upload-audio') {
+    if (!requireAdmin(req, res, url)) return;
+    const rawHeaderName = String(
+      req.headers['x-file-name'] || url.searchParams.get('filename') || 'lagu-kad.mp3'
+    );
+    let decodedName = rawHeaderName;
+    try {
+      decodedName = decodeURIComponent(rawHeaderName);
+    } catch {
+      decodedName = rawHeaderName;
+    }
+
+    if (!decodedName.toLowerCase().endsWith('.mp3')) {
+      return sendJson(res, 400, { error: 'Hanya fail format .mp3 dibenarkan.' });
+    }
+
+    const buffer = await readRawBody(req, 15 * 1024 * 1024);
+    if (!buffer.length) {
+      return sendJson(res, 400, { error: 'Fail audio kosong.' });
+    }
+    if (!isLikelyMp3(buffer)) {
+      return sendJson(res, 400, { error: 'Fail tidak sah. Sila muat naik fail MP3 yang sah.' });
+    }
+
+    const rawStem = path.basename(decodedName, path.extname(decodedName));
+    const safeStem =
+      rawStem
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48) || 'lagu-kad';
+    const storedName = `${safeStem}-${Date.now()}.mp3`;
+
+    await fs.mkdir(AUDIO_UPLOAD_DIR, { recursive: true });
+    await fs.writeFile(path.join(AUDIO_UPLOAD_DIR, storedName), buffer);
+
+    const niceTitle = rawStem.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim() || 'Lagu Majlis';
+    return sendJson(res, 201, {
+      musicUrl: `/uploads/audio/${storedName}`,
+      musicTitle: niceTitle.slice(0, 120),
+      size: buffer.length,
+    });
+  }
+
   // Admin: export RSVPs as CSV
   const adminExportMatch = pathname.match(/^\/api\/admin\/weddings\/([a-zA-Z0-9-]+)\/export\.csv$/);
   if (method === 'GET' && adminExportMatch) {
@@ -357,6 +498,10 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
     if (url.pathname.startsWith('/api/')) {
       await handleApi(req, res, url);
+      return;
+    }
+    if (url.pathname.startsWith('/uploads/audio/')) {
+      await serveUploadedAudio(req, res, url);
       return;
     }
     await serveStatic(req, res, url);

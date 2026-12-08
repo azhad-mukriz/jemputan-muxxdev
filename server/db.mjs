@@ -10,6 +10,7 @@ export const DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
   : path.join(ROOT_DIR, 'data');
 export const DB_PATH = path.join(DATA_DIR, 'db.json');
+export const AUDIO_UPLOAD_DIR = path.join(DATA_DIR, 'uploads', 'audio');
 
 const SEED_WEDDINGS = [
   {
@@ -454,6 +455,14 @@ export function sanitizeWeddingPayload(body, existing = null) {
     schedule,
     contacts,
     giftBank,
+    musicUrl:
+      typeof body.musicUrl === 'string'
+        ? body.musicUrl.trim().slice(0, 500)
+        : existing?.musicUrl || '',
+    musicTitle:
+      typeof body.musicTitle === 'string'
+        ? body.musicTitle.trim().slice(0, 120)
+        : existing?.musicTitle || 'Satu Shaf Dibelakangku',
     createdAt: existing?.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     wishes: existing?.wishes || [],

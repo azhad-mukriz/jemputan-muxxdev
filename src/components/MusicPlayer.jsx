@@ -107,6 +107,18 @@ export default function MusicPlayer({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isFallback, setIsFallback] = useState(false);
 
+  useEffect(() => {
+    usingFallbackRef.current = false;
+    setIsFallback(false);
+    if (synthRef.current) {
+      synthRef.current.pause();
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.load();
+    }
+  }, [audioSrc]);
+
   const startFallback = useCallback(async () => {
     try {
       if (!synthRef.current) {

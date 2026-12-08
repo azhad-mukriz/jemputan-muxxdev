@@ -117,7 +117,12 @@ function VectorGalleryArt({ variant, accent, accentLight }) {
   );
 }
 
-export default function PreviewModal({ isOpen, initialTemplateId = 'WD001', onClose }) {
+export default function PreviewModal({
+  isOpen,
+  initialTemplateId = 'WD001',
+  liveCollections = [],
+  onClose,
+}) {
   const [activeTemplateId, setActiveTemplateId] = useState(initialTemplateId);
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -139,10 +144,16 @@ export default function PreviewModal({ isOpen, initialTemplateId = 'WD001', onCl
   }, [isOpen, initialTemplateId]);
 
   const template = useMemo(() => getTemplateConfig(activeTemplateId), [activeTemplateId]);
-  const wedding = useMemo(
-    () => WEDDINGS[template.slug] || WEDDINGS['aiman-nurul'],
-    [template.slug]
-  );
+  const wedding = useMemo(() => {
+    const base = WEDDINGS[template.slug] || WEDDINGS['aiman-nurul'];
+    const liveMatch = liveCollections.find((item) => item.slug === template.slug);
+    if (!liveMatch) return base;
+    return {
+      ...base,
+      musicUrl: liveMatch.musicUrl || base.musicUrl || '',
+      musicTitle: liveMatch.musicTitle || base.musicTitle || 'Satu Shaf Dibelakangku',
+    };
+  }, [template.slug, liveCollections]);
 
   useEffect(() => {
     setLocalWishes(wedding.initialWishes || []);

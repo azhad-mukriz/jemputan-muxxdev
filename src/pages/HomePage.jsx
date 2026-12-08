@@ -119,6 +119,8 @@ export default function HomePage() {
             brideShort: live.brideShort,
             eventTitle: live.eventTitle || tpl.eventTitle,
             dateLabel: live.dateText || tpl.dateLabel,
+            musicUrl: live.musicUrl || '',
+            musicTitle: live.musicTitle || 'Satu Shaf Dibelakangku',
           };
         });
         setCollections(enriched);
@@ -504,6 +506,7 @@ export default function HomePage() {
       <PreviewModal
         isOpen={Boolean(previewTemplateId)}
         initialTemplateId={previewTemplateId || 'WD001'}
+        liveCollections={collections}
         onClose={() => setPreviewTemplateId(null)}
       />
     </div>
