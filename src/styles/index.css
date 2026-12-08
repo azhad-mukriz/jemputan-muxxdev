@@ -3657,3 +3657,73 @@ a {
   color: var(--music-accent, #7c0a21);
   flex-shrink: 0;
 }
+
+/* Twinkling star/sparkle particles for WD007 - WD020 */
+.orn-twinkle {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  display: block;
+}
+
+/* Category filter bar for 20 collections on HomePage */
+.jk-col-header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.jk-col-header-row .jk-section-title {
+  margin-bottom: 0;
+}
+
+.jk-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jk-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #ffffff;
+  border: 1px solid #d8d8d8;
+  color: #3a3a3a;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.jk-filter-chip small {
+  font-size: 0.64rem;
+  opacity: 0.65;
+}
+
+.jk-filter-chip:hover {
+  border-color: var(--jk-burgundy);
+  color: var(--jk-burgundy);
+}
+
+.jk-filter-chip.is-active {
+  background: var(--jk-burgundy);
+  border-color: var(--jk-burgundy);
+  color: #ffffff;
+}
+
+.jk-filter-chip.is-active small {
+  opacity: 0.85;
+}
+
+/* Keep 20-template preset picker compact & scrollable in Admin modal */
+.preset-grid {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}

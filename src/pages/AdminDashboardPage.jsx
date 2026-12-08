@@ -20,17 +20,16 @@ import {
   X,
   AlertTriangle,
 } from 'lucide-react';
+import { TEMPLATE_LIST } from '../data/weddings.js';
 
 const TOKEN_STORAGE_KEY = 'jemputan_admin_token';
 
-const THEME_PRESETS = [
-  { templateId: 'WD001', name: 'WD001 · Elegant Beige', style: 'WD001 • Classic Double-Line Frame', accent: '#9f7b4b' },
-  { templateId: 'WD002', name: 'WD002 · Sage Green', style: 'WD002 • Olive & Eucalyptus Botanical', accent: '#567058' },
-  { templateId: 'WD003', name: 'WD003 · Royal Gold', style: 'WD003 • Royal Arch & Shimmer Gold', accent: '#b88b2e' },
-  { templateId: 'WD004', name: 'WD004 · Romantic Pink', style: 'WD004 • Floating Rose Petals', accent: '#b85d79' },
-  { templateId: 'WD005', name: 'WD005 · Minimalist', style: 'WD005 • Clean Editorial Typography', accent: '#7c0a21' },
-  { templateId: 'WD006', name: 'WD006 · Modern Islamic', style: 'WD006 • Geometric Star & Bismillah', accent: '#1f5446' },
-];
+const THEME_PRESETS = TEMPLATE_LIST.map((tpl) => ({
+  templateId: tpl.id,
+  name: `${tpl.id} · ${tpl.name}`,
+  style: `${tpl.id} • ${tpl.subtitle}`,
+  accent: tpl.palette.accent,
+}));
 
 function createEmptyForm() {
   return {
@@ -924,7 +923,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="form-group">
-                <label>Pilih Template &amp; Tema Warna (WD001 – WD006)</label>
+                <label>Pilih Template &amp; Tema Warna (WD001 – WD020)</label>
                 <div className="preset-grid">
                   {THEME_PRESETS.map((preset) => (
                     <button

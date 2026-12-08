@@ -1,5 +1,6 @@
 import React, { useId } from 'react';
 import { motion } from 'framer-motion';
+import { EXTRA_ORNAMENTS } from './ThemeOrnaments.jsx';
 
 const FLOATING_ITEMS = [
   { id: 'f1', left: '7%', size: 16, delay: 0, dur: 10.5, drift: 22, rot: 45 },
@@ -1263,6 +1264,18 @@ export default function CardOrnament({
   const softColor = isDarkSurface
     ? 'rgba(245, 231, 196, 0.72)'
     : palette?.accentLight || '#d8c2a0';
+
+  const ExtraOrnament = EXTRA_ORNAMENTS[templateId];
+  if (ExtraOrnament) {
+    return (
+      <ExtraOrnament
+        color={color}
+        softColor={softColor}
+        isOpen={isOpen}
+        isDarkSurface={isDarkSurface}
+      />
+    );
+  }
 
   switch (templateId) {
     case 'WD001':

@@ -12,8 +12,16 @@ import {
   Smartphone,
   X,
 } from 'lucide-react';
-import { CARD_TEMPLATES, FAQS, PACKAGES, THEMES } from '../data/weddings.js';
+import {
+  CARD_TEMPLATES,
+  FAQS,
+  PACKAGES,
+  TEMPLATE_GROUPS,
+  TEMPLATE_GROUP_ORDER,
+  THEMES,
+} from '../data/weddings.js';
 import PreviewModal from '../components/PreviewModal.jsx';
+import { MiniThemeIcon } from '../components/ThemeOrnaments.jsx';
 
 const WHATSAPP_NUMBER = '60123456789';
 
@@ -32,6 +40,9 @@ function buildWaLink(message) {
  * Pure SVG Miniature Ornament Accent inside each HomePage iPhone thumbnail (zero external images)
  */
 function MiniCardAccentSvg({ templateId, accent, accentLight }) {
+  const extraIcon = MiniThemeIcon({ templateId, accent, accentLight });
+  if (extraIcon) return extraIcon;
+
   if (templateId === 'WD006') {
     return (
       <svg viewBox="0 0 60 20" className="jk-mini-orn-svg" aria-hidden="true">
@@ -99,6 +110,12 @@ export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [previewTemplateId, setPreviewTemplateId] = useState(null);
+  const [selectedGroup, setSelectedGroup] = useState('Semua');
+
+  const visibleCollections =
+    selectedGroup === 'Semua'
+      ? collections
+      : collections.filter((item) => TEMPLATE_GROUPS[item.templateId] === selectedGroup);
 
   useEffect(() => {
     let active = true;
@@ -245,14 +262,40 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Latest Collections Section (All 6 Animated Templates: WD001 - WD006) */}
+        {/* Latest Collections Section (All 20 Animated Templates: WD001 - WD020) */}
         <section id="collections" className="jk-section jk-collections">
           <div className="jk-container">
-            <p className="jk-eyebrow">WEDDING INVITATIONS</p>
-            <h2 className="jk-section-title">LATEST COLLECTIONS</h2>
+            <div className="jk-col-header-row">
+              <div>
+                <p className="jk-eyebrow">WEDDING INVITATIONS &middot; {collections.length} DESIGNS</p>
+                <h2 className="jk-section-title">LATEST COLLECTIONS</h2>
+              </div>
+
+              <div className="jk-filter-bar" role="tablist" aria-label="Tapis kategori tema">
+                {TEMPLATE_GROUP_ORDER.map((group) => {
+                  const count =
+                    group === 'Semua'
+                      ? collections.length
+                      : collections.filter((c) => TEMPLATE_GROUPS[c.templateId] === group).length;
+                  return (
+                    <button
+                      key={group}
+                      type="button"
+                      role="tab"
+                      aria-selected={selectedGroup === group}
+                      className={`jk-filter-chip ${selectedGroup === group ? 'is-active' : ''}`}
+                      onClick={() => setSelectedGroup(group)}
+                    >
+                      <span>{group}</span>
+                      <small>{count}</small>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
             <div className="jk-col-grid">
-              {collections.map((item) => {
+              {visibleCollections.map((item) => {
                 const tpl = CARD_TEMPLATES[item.templateId] || CARD_TEMPLATES.WD001;
                 const pal = tpl.palette;
                 return (
@@ -429,7 +472,7 @@ export default function HomePage() {
                 <span className="jk-step-num">01</span>
                 <div>
                   <div className="jk-step-title">Choose Your Design</div>
-                  <p className="jk-step-sub">Explore our 6 animated collections (WD001–WD006) and tap View More to preview live.</p>
+                  <p className="jk-step-sub">Explore our 20 animated collections (WD001–WD020) and tap View More to preview live.</p>
                 </div>
               </div>
               <div className="jk-step-item">

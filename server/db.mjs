@@ -420,7 +420,7 @@ export function sanitizeWeddingPayload(body, existing = null) {
 
   return {
     slug,
-    templateId: /^WD00[1-6]$/.test(String(body.templateId || ''))
+    templateId: /^WD0(?:0[1-9]|1[0-9]|20)$/.test(String(body.templateId || ''))
       ? String(body.templateId)
       : existing?.templateId || 'WD001',
     themeName: String(body.themeName || existing?.themeName || 'Elegant Beige').trim(),

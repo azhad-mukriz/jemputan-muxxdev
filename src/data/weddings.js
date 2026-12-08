@@ -1,3 +1,13 @@
+import {
+  EXTRA_CARD_TEMPLATES,
+  EXTRA_THEMES,
+  EXTRA_WEDDINGS,
+  TEMPLATE_GROUPS,
+  TEMPLATE_GROUP_ORDER,
+} from './extraTemplates.js';
+
+export { TEMPLATE_GROUPS, TEMPLATE_GROUP_ORDER };
+
 export const PACKAGES = [
   {
     id: 'basic',
@@ -179,6 +189,7 @@ export const CARD_TEMPLATES = {
       sealText: '#fffcf5',
     },
   },
+  ...EXTRA_CARD_TEMPLATES,
 };
 
 export const TEMPLATE_LIST = Object.values(CARD_TEMPLATES);
@@ -270,6 +281,7 @@ export const THEMES = [
     accent: '#1f5446',
     badge: 'WD006',
   },
+  ...EXTRA_THEMES,
 ];
 
 export const FAQS = [
@@ -616,4 +628,5 @@ export const WEDDINGS = {
       },
     ],
   },
+  ...EXTRA_WEDDINGS,
 };
