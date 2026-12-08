@@ -3415,3 +3415,245 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   LUSH FULL-BACKGROUND FLORALS, TRANSLUCENT VELLUM & FLOATING MUSIC PLAYER
+   ========================================================================== */
+.orn-ambient-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.env-music-hint {
+  margin-top: 12px;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.env-copy-stack {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 140px 140px 28px 28px;
+  padding: 28px 22px 22px;
+}
+
+/* Translucent vellum layers inside PreviewModal so florals peek behind all content */
+.pm-scroll-body {
+  padding: 58px 24px 36px;
+}
+
+.pm-hero-section {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--pm-border);
+  border-radius: 140px 140px 22px 22px;
+  padding: 26px 18px 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+}
+
+.pm-cd-box,
+.pm-info-panel,
+.pm-gallery-card,
+.pm-wish-card,
+.pm-rsvp-done,
+.pm-input {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Full-Page Fixed Animated Floral Backdrop on /w/:slug (WeddingCardPage) */
+.kk-full-ornament-bg {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.kk-hero-transparent {
+  background: transparent !important;
+  position: relative;
+  z-index: 4;
+}
+
+.kk-hero-vellum {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(159, 123, 75, 0.25);
+  border-radius: 160px 160px 26px 26px;
+  padding: 36px 26px 30px !important;
+  margin: 0 22px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+}
+
+.kk-body-transparent {
+  background: transparent !important;
+  position: relative;
+  z-index: 4;
+}
+
+.kk-body-vellum {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(159, 123, 75, 0.2);
+  border-radius: 26px;
+  margin: 0 16px 18px;
+  padding: 32px 22px 28px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+}
+
+/* Floating Music Player Pill */
+.pm-music-anchor {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 18;
+}
+
+.kk-music-anchor {
+  position: fixed;
+  top: 14px;
+  right: max(14px, calc(50% - 186px));
+  z-index: 35;
+}
+
+.jk-music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  padding: 6px 10px 6px 7px;
+  color: #242424;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.jk-music-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.jk-music-pill.is-compact {
+  padding: 5px 9px 5px 6px;
+  gap: 6px;
+}
+
+.jk-music-disc {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--music-accent, #7c0a21);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.jk-music-disc.is-spinning {
+  animation: jkSpinDisc 5.5s linear infinite;
+}
+
+@keyframes jkSpinDisc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jk-music-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  max-width: 148px;
+}
+
+.jk-music-title {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.jk-music-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.54rem;
+  color: #666666;
+  margin-top: 2px;
+}
+
+.jk-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 9px;
+}
+
+.jk-eq-bars i {
+  display: block;
+  width: 2px;
+  background: var(--music-accent, #7c0a21);
+  border-radius: 1px;
+  animation: jkEqBounce 0.9s ease-in-out infinite alternate;
+}
+
+.jk-eq-bars i:nth-child(1) {
+  height: 4px;
+  animation-delay: 0s;
+}
+
+.jk-eq-bars i:nth-child(2) {
+  height: 8px;
+  animation-delay: 0.25s;
+}
+
+.jk-eq-bars i:nth-child(3) {
+  height: 5px;
+  animation-delay: 0.5s;
+}
+
+@keyframes jkEqBounce {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.jk-music-toggle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  display: grid;
+  place-items: center;
+  color: var(--music-accent, #7c0a21);
+  flex-shrink: 0;
+}

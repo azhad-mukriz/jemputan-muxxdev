@@ -16,6 +16,7 @@ import {
 import { WEDDINGS, getTemplateConfig } from '../data/weddings.js';
 import CardOrnament, { BismillahCalligraphy, CardDivider } from '../components/CardOrnament.jsx';
 import EnvelopeCover from '../components/EnvelopeCover.jsx';
+import MusicPlayer from '../components/MusicPlayer.jsx';
 
 const CARD_SECTION_VARIANTS = {
   hidden: { opacity: 0, y: 24 },
@@ -364,21 +365,29 @@ export default function WeddingCardPage() {
           />
         )}
 
-        {/* 2. Hero Cover with Dynamic SVG CardOrnament */}
-        <section
-          className="kk-hero"
-          style={{ background: palette.surface, position: 'relative' }}
-        >
-          <div className="kk-ornament-layer">
-            <CardOrnament
-              templateId={template.id}
-              palette={palette}
-              isOpen={envelopeOpened}
-            />
-          </div>
+        {/* Full-Card Fixed/Sticky Animated Botanical & Floral Backdrop */}
+        <div className="kk-full-ornament-bg" aria-hidden="true">
+          <CardOrnament
+            templateId={template.id}
+            palette={palette}
+            isOpen={envelopeOpened}
+          />
+        </div>
 
+        {/* Floating Music Player ("Satu Shaf Dibelakangku" plays automatically on open) */}
+        <div className="kk-music-anchor">
+          <MusicPlayer
+            shouldPlay={envelopeOpened}
+            audioSrc={wedding.musicUrl || '/audio/satu-shaf-dibelakangku.mp3'}
+            songTitle={wedding.musicTitle || 'Satu Shaf Dibelakangku'}
+            accent={accent}
+          />
+        </div>
+
+        {/* 2. Hero Cover over Full-Background Florals */}
+        <section className="kk-hero kk-hero-transparent">
           <motion.div
-            className={`kk-hero-content ${envelopeOpened ? 'is-visible' : ''}`}
+            className={`kk-hero-content kk-hero-vellum ${envelopeOpened ? 'is-visible' : ''}`}
             variants={CARD_SECTION_VARIANTS}
             initial="hidden"
             animate={envelopeOpened ? 'visible' : 'hidden'}
@@ -413,12 +422,11 @@ export default function WeddingCardPage() {
           </motion.div>
         </section>
 
-        {/* 3. Invitation Body with Staggered whileInView & Paper Grain */}
+        {/* 3. Invitation Body Floating Over Full-Background Animated Florals */}
         <section
-          className={`kk-body jk-paper-grain ${envelopeOpened ? 'is-visible' : ''}`}
-          style={{ backgroundColor: palette.bg }}
+          className={`kk-body kk-body-transparent ${envelopeOpened ? 'is-visible' : ''}`}
         >
-          <div className="kk-body-inner">
+          <div className="kk-body-inner kk-body-vellum">
             <motion.div
               variants={CARD_SECTION_VARIANTS}
               initial="hidden"

@@ -201,6 +201,10 @@ export default function EnvelopeCover({ template, wedding, isOpen, onOpen }) {
           >
             Buka Jemputan
           </motion.button>
+
+          <p className="env-music-hint" style={{ color: coverMuted }}>
+            &#9835; Lagu &ldquo;Satu Shaf Dibelakangku&rdquo; akan dimainkan
+          </p>
         </div>
       </motion.div>
     </div>

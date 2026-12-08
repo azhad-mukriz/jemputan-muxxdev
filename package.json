@@ -8,9 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 4173",
-    "prestart": "npm run build",
     "start": "node scripts/start-server.mjs",
-    "prestart:prod": "npm run build",
     "start:prod": "node scripts/start-server.mjs"
   },
   "dependencies": {

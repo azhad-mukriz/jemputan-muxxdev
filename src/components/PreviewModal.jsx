@@ -15,6 +15,7 @@ import {
 import { TEMPLATE_LIST, WEDDINGS, getTemplateConfig } from '../data/weddings.js';
 import CardOrnament, { BismillahCalligraphy, CardDivider } from './CardOrnament.jsx';
 import EnvelopeCover from './EnvelopeCover.jsx';
+import MusicPlayer from './MusicPlayer.jsx';
 
 const WHATSAPP_NUMBER = '60123456789';
 
@@ -309,6 +310,17 @@ export default function PreviewModal({ isOpen, initialTemplateId = 'WD001', onCl
                   templateId={template.id}
                   palette={palette}
                   isOpen={envelopeOpen}
+                />
+              </div>
+
+              {/* Auto-playing Wedding Music Player ("Satu Shaf Dibelakangku") */}
+              <div className="pm-music-anchor">
+                <MusicPlayer
+                  shouldPlay={isOpen && envelopeOpen}
+                  audioSrc={wedding.musicUrl || '/audio/satu-shaf-dibelakangku.mp3'}
+                  songTitle={wedding.musicTitle || 'Satu Shaf Dibelakangku'}
+                  accent={palette.accent}
+                  compact
                 />
               </div>
 
