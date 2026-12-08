@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import HomePage from './pages/HomePage.jsx';
+import CollectionsPage from './pages/CollectionsPage.jsx';
 import WeddingCardPage from './pages/WeddingCardPage.jsx';
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
 
@@ -36,6 +37,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/collections" element={<CollectionsPage />} />
       <Route path="/w/:slug" element={<WeddingCardPage />} />
       <Route path="/admin" element={<AdminDashboardPage />} />
       <Route path="*" element={<NotFoundPage />} />
