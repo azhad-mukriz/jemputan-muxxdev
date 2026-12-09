@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { CARD_TEMPLATES } from '../data/weddings.js';
 import { MiniThemeIcon } from './ThemeOrnaments.jsx';
 
-const WHATSAPP_NUMBER = '60123456789';
+const WHATSAPP_NUMBER = '601164142959';
 
 function buildWaLink(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

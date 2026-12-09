@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Menu, ShieldCheck, X } from 'lucide-react';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 import { TEMPLATE_GROUPS, TEMPLATE_GROUP_ORDER, THEMES } from '../data/weddings.js';
 import CollectionCard from '../components/CollectionCard.jsx';
 import PreviewModal from '../components/PreviewModal.jsx';
@@ -177,11 +177,6 @@ export default function CollectionsPage() {
               Celebrate Love, Digitally.
             </p>
           </div>
-
-          <Link to="/admin" className="jk-admin-link">
-            <ShieldCheck size={14} />
-            <span>Admin Dashboard</span>
-          </Link>
         </div>
       </footer>
 

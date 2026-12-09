@@ -8,7 +8,6 @@ import {
   MessageSquareHeart,
   Minus,
   Plus,
-  ShieldCheck,
   Smartphone,
   X,
 } from 'lucide-react';
@@ -16,7 +15,7 @@ import { FAQS, PACKAGES, THEMES } from '../data/weddings.js';
 import CollectionCard from '../components/CollectionCard.jsx';
 import PreviewModal from '../components/PreviewModal.jsx';
 
-const WHATSAPP_NUMBER = '60123456789';
+const WHATSAPP_NUMBER = '601164142959';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'HOME', href: '#home' },
@@ -374,11 +373,6 @@ export default function HomePage() {
               Celebrate Love, Digitally.
             </p>
           </div>
-
-          <Link to="/admin" className="jk-admin-link">
-            <ShieldCheck size={14} />
-            <span>Admin Dashboard</span>
-          </Link>
         </div>
       </footer>
 

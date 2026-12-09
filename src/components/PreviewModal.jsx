@@ -17,7 +17,7 @@ import CardOrnament, { BismillahCalligraphy, CardDivider } from './CardOrnament.
 import EnvelopeCover from './EnvelopeCover.jsx';
 import MusicPlayer from './MusicPlayer.jsx';
 
-const WHATSAPP_NUMBER = '60123456789';
+const WHATSAPP_NUMBER = '601164142959';
 
 const SECTION_VARIANTS = {
   hidden: { opacity: 0, y: 26 },
