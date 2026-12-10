@@ -8,11 +8,10 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "jomkahwin-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "d1352580-1003-4f60-b403-859ec4d76db0"
 migrations_dir = "migrations"
 
-# Cloudflare R2 Object Storage Binding (for uploaded MP3s & wedding media)
-# Bind `MEDIA_BUCKET` in Cloudflare Pages -> Settings -> Bindings after creating `jomkahwin-media`.
-[[r2_buckets]]
-binding = "MEDIA_BUCKET"
-bucket_name = "jomkahwin-media"
+# Cloudflare R2 Object Storage Binding (uncomment after enabling R2 in Cloudflare Dashboard)
+# [[r2_buckets]]
+# binding = "MEDIA_BUCKET"
+# bucket_name = "jomkahwin-media"
