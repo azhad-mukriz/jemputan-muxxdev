@@ -1,0 +1,18 @@
+name = "jomkahwin"
+compatibility_date = "2025-05-01"
+pages_build_output_dir = "dist"
+
+# Cloudflare D1 Database Binding
+# After creating your D1 database in Cloudflare Dashboard (or `npx wrangler d1 create jomkahwin-db`),
+# paste your real database_id below or bind `DB` in Cloudflare Pages -> Settings -> Bindings.
+[[d1_databases]]
+binding = "DB"
+database_name = "jomkahwin-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Cloudflare R2 Object Storage Binding (for uploaded MP3s & wedding media)
+# Bind `MEDIA_BUCKET` in Cloudflare Pages -> Settings -> Bindings after creating `jomkahwin-media`.
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "jomkahwin-media"
