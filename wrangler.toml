@@ -1,10 +1,13 @@
 name = "jomkahwin"
+main = "worker.js"
 compatibility_date = "2025-05-01"
-pages_build_output_dir = "dist"
 
-# Cloudflare D1 Database Binding
-# After creating your D1 database in Cloudflare Dashboard (or `npx wrangler d1 create jomkahwin-db`),
-# paste your real database_id below or bind `DB` in Cloudflare Pages -> Settings -> Bindings.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/uploads/*"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "jomkahwin-db"
