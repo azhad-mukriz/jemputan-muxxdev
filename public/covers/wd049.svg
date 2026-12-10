@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f3328"/>
+      <stop offset="100%" stop-color="#09221a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#dbb860" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#dbb860" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  <rect width="360" height="640" fill="url(#glow)"/>
+  
+      <g transform="translate(180 126)" fill="none" stroke="#dbb860" stroke-width="1.5">
+        <path d="M -34 18 L -28 -8 L -12 8 L 0 -18 L 12 8 L 28 -8 L 34 18 Z" fill="#dbb860" fill-opacity="0.16"/>
+        <circle cx="-28" cy="-11" r="2.5" fill="#dbb860"/>
+        <circle cx="0" cy="-21" r="3.2" fill="#dbb860"/>
+        <circle cx="28" cy="-11" r="2.5" fill="#dbb860"/>
+        <line x1="-36" y1="22" x2="36" y2="22" stroke-width="1.8"/>
+      </g>
+  
+      <path d="M 52 24 L 308 24 Q 308 52 336 52 L 336 588 Q 308 588 308 616 L 52 616 Q 52 588 24 588 L 24 52 Q 52 52 52 24 Z" fill="none" stroke="#dbb860" stroke-width="1.7"/>
+      <path d="M 60 34 L 300 34 Q 300 60 326 60 L 326 580 Q 300 580 300 606 L 60 606 Q 60 580 34 580 L 34 60 Q 60 60 60 34 Z" fill="none" stroke="rgba(245,231,196,0.45)" stroke-width="0.9"/>
+
+  <!-- Central Invitation Typography -->
+  <text x="180" y="206" text-anchor="middle" fill="#dbb860" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="3.5" font-weight="600">MAJLIS PERSANDINGAN DIRAJA</text>
+
+  <text x="180" y="274" text-anchor="middle" fill="#f6e4b4" font-family="'Great Vibes', Georgia, serif" font-size="52" font-style="italic">Firdaus</text>
+  <text x="180" y="316" text-anchor="middle" fill="#dbb860" font-family="Georgia, serif" font-size="24" font-style="italic">&amp;</text>
+  <text x="180" y="368" text-anchor="middle" fill="#f6e4b4" font-family="'Great Vibes', Georgia, serif" font-size="52" font-style="italic">Putri</text>
+
+  <line x1="126" y1="398" x2="234" y2="398" stroke="#dbb860" stroke-width="1" opacity="0.7"/>
+  <path d="M 180 393 L 185 398 L 180 403 L 175 398 Z" fill="#dbb860"/>
+
+  <text x="180" y="432" text-anchor="middle" fill="#f6e4b4" font-family="'Playfair Display', Georgia, serif" font-size="14" letter-spacing="1.4" font-weight="600">SABTU, 24 FEBRUARI 2029</text>
+  <text x="180" y="458" text-anchor="middle" fill="#a9c7ba" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="1.2">Mandarin Oriental, KL</text>
+
+  <!-- Wax Seal Emblem -->
+  <circle cx="180" cy="518" r="24" fill="#c2993d" stroke="#f2da96" stroke-width="1.5"/>
+  <circle cx="180" cy="518" r="19" fill="none" stroke="#0f2b21" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.65"/>
+  <text x="180" y="523" text-anchor="middle" fill="#0f2b21" font-family="Georgia, serif" font-size="13" font-weight="700">F&amp;P</text>
+
+  <text x="180" y="576" text-anchor="middle" fill="#a9c7ba" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="2.4">EMERALD VELVET CROWN</text>
+</svg>

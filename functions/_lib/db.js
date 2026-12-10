@@ -111,8 +111,8 @@ export function sanitizeWeddingPayload(body, existing = null) {
 
   return {
     slug,
-    templateId: /^WD0(?:0[1-9]|1[0-9]|20)$/.test(String(body.templateId || ''))
-      ? String(body.templateId)
+    templateId: /^WD\d{3,}$/i.test(String(body.templateId || '').trim())
+      ? String(body.templateId).trim().toUpperCase()
       : existing?.templateId || 'WD001',
     themeName: String(body.themeName || existing?.themeName || 'Elegant Beige').trim(),
     themeStyle: String(body.themeStyle || existing?.themeStyle || 'Klasik Moden').trim(),
@@ -381,4 +381,188 @@ export function buildRsvpCsv(wedding) {
   ]);
   const csvLines = [header, ...rows].map((row) => row.map(escapeCsv).join(','));
   return `\uFEFF${csvLines.join('\r\n')}\r\n`;
+}
+
+function mapTemplateRow(row) {
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    category: row.category || 'Moden',
+    description: row.description || '',
+    coverImagePath: row.cover_image_path || '',
+    previewImagePath: row.preview_image_path || row.cover_image_path || '',
+    designConfig: safeJsonParse(row.design_config_json, {}),
+    animationConfig: safeJsonParse(row.animation_config_json, {}),
+    demoData: safeJsonParse(row.demo_data_json, {}),
+    status: row.status === 'inactive' ? 'inactive' : 'active',
+    sortOrder: Number(row.sort_order ?? 100),
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export function sanitizeTemplatePayload(body, existing = null) {
+  const id = existing
+    ? existing.id
+    : String(body.id || '')
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9_-]+/g, '')
+        .slice(0, 24);
+  const name = String(body.name || existing?.name || '').trim();
+  const slug = normalizeSlug(body.slug || existing?.slug || `${id}-${name}`);
+
+  if (!id) throw new Error('Kod template diperlukan (contoh: WD051).');
+  if (!name) throw new Error('Nama template diperlukan.');
+  if (!slug) throw new Error('Slug template diperlukan.');
+
+  const now = new Date().toISOString();
+  const coverImagePath =
+    String(body.coverImagePath ?? existing?.coverImagePath ?? '').trim() ||
+    `/covers/${id.toLowerCase()}.svg`;
+  const previewImagePath =
+    String(body.previewImagePath ?? existing?.previewImagePath ?? coverImagePath).trim() ||
+    coverImagePath;
+
+  const designConfig =
+    body.designConfig && typeof body.designConfig === 'object'
+      ? body.designConfig
+      : existing?.designConfig || {};
+  const animationConfig =
+    body.animationConfig && typeof body.animationConfig === 'object'
+      ? body.animationConfig
+      : existing?.animationConfig || {};
+  const demoData =
+    body.demoData && typeof body.demoData === 'object'
+      ? body.demoData
+      : existing?.demoData || {};
+
+  return {
+    id,
+    slug,
+    name: name.slice(0, 80),
+    category: String(body.category || existing?.category || 'Moden').trim().slice(0, 40),
+    description: String(body.description ?? existing?.description ?? '').trim().slice(0, 260),
+    coverImagePath: coverImagePath.slice(0, 300),
+    previewImagePath: previewImagePath.slice(0, 300),
+    designConfig,
+    animationConfig,
+    demoData,
+    status: body.status === 'inactive' ? 'inactive' : 'active',
+    sortOrder: Number.isFinite(Number(body.sortOrder))
+      ? Number(body.sortOrder)
+      : existing?.sortOrder ?? 100,
+    createdAt: existing?.createdAt || now,
+    updatedAt: now,
+  };
+}
+
+export async function listTemplates(db, { includeInactive = false } = {}) {
+  const sql = includeInactive
+    ? 'SELECT * FROM wedding_templates ORDER BY sort_order ASC, id ASC'
+    : "SELECT * FROM wedding_templates WHERE status = 'active' ORDER BY sort_order ASC, id ASC";
+  try {
+    const { results } = await db.prepare(sql).all();
+    return (results || []).map(mapTemplateRow);
+  } catch {
+    return [];
+  }
+}
+
+export async function getTemplateByIdOrSlug(db, idOrSlug) {
+  const clean = String(idOrSlug || '').trim();
+  if (!clean) return null;
+  try {
+    const row = await db
+      .prepare('SELECT * FROM wedding_templates WHERE id = ? OR slug = ? LIMIT 1')
+      .bind(clean.toUpperCase(), normalizeSlug(clean))
+      .first();
+    return row ? mapTemplateRow(row) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function createTemplate(db, body) {
+  const next = sanitizeTemplatePayload(body);
+  const exists = await db
+    .prepare('SELECT id FROM wedding_templates WHERE id = ? OR slug = ?')
+    .bind(next.id, next.slug)
+    .first();
+  if (exists) {
+    const err = new Error(`Template "${next.id}" atau slug "${next.slug}" sudah wujud.`);
+    err.statusCode = 409;
+    throw err;
+  }
+
+  await db
+    .prepare(
+      `INSERT INTO wedding_templates (
+        id, slug, name, category, description, cover_image_path, preview_image_path,
+        design_config_json, animation_config_json, demo_data_json,
+        status, sort_order, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+    .bind(
+      next.id,
+      next.slug,
+      next.name,
+      next.category,
+      next.description,
+      next.coverImagePath,
+      next.previewImagePath,
+      JSON.stringify(next.designConfig),
+      JSON.stringify(next.animationConfig),
+      JSON.stringify(next.demoData),
+      next.status,
+      next.sortOrder,
+      next.createdAt,
+      next.updatedAt
+    )
+    .run();
+
+  return next;
+}
+
+export async function updateTemplate(db, id, body) {
+  const existing = await getTemplateByIdOrSlug(db, id);
+  if (!existing) return null;
+  const next = sanitizeTemplatePayload(body, existing);
+
+  await db
+    .prepare(
+      `UPDATE wedding_templates SET
+        slug = ?, name = ?, category = ?, description = ?,
+        cover_image_path = ?, preview_image_path = ?,
+        design_config_json = ?, animation_config_json = ?, demo_data_json = ?,
+        status = ?, sort_order = ?, updated_at = ?
+      WHERE id = ?`
+    )
+    .bind(
+      next.slug,
+      next.name,
+      next.category,
+      next.description,
+      next.coverImagePath,
+      next.previewImagePath,
+      JSON.stringify(next.designConfig),
+      JSON.stringify(next.animationConfig),
+      JSON.stringify(next.demoData),
+      next.status,
+      next.sortOrder,
+      next.updatedAt,
+      existing.id
+    )
+    .run();
+
+  return next;
+}
+
+export async function deleteTemplate(db, id) {
+  const res = await db
+    .prepare('DELETE FROM wedding_templates WHERE id = ?')
+    .bind(String(id || '').trim().toUpperCase())
+    .run();
+  return (res?.meta?.changes || 0) > 0;
 }

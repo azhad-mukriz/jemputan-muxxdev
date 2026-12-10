@@ -8,12 +8,17 @@ import {
 import {
   addWish,
   buildRsvpCsv,
+  createTemplate,
   createWedding,
+  deleteTemplate,
   deleteWedding,
   deleteWish,
+  getTemplateByIdOrSlug,
   getWeddingBySlug,
+  listTemplates,
   listWeddings,
   normalizeSlug,
+  updateTemplate,
   updateWedding,
 } from '../_lib/db.js';
 
@@ -202,6 +207,64 @@ export async function onRequest(context) {
         { error: 'Binding D1 "DB" belum dikonfigurasi di Cloudflare Pages Settings -> Bindings.' },
         503
       );
+    }
+
+    // Public: list active wedding templates from D1
+    if (method === 'GET' && pathname === '/api/templates') {
+      const templates = await listTemplates(env.DB, { includeInactive: false });
+      return jsonResponse({ templates });
+    }
+
+    // Public: get single template by ID or slug
+    const publicTplMatch = pathname.match(/^\/api\/templates\/([a-zA-Z0-9_-]+)$/);
+    if (method === 'GET' && publicTplMatch) {
+      const template = await getTemplateByIdOrSlug(env.DB, publicTplMatch[1]);
+      if (!template) {
+        return jsonResponse({ error: 'Template tidak dijumpai.' }, 404);
+      }
+      return jsonResponse({ template });
+    }
+
+    // Admin: list all templates (active & inactive)
+    if (method === 'GET' && pathname === '/api/admin/templates') {
+      const unauthorized = await requireAdmin(request, url, env);
+      if (unauthorized) return unauthorized;
+      const templates = await listTemplates(env.DB, { includeInactive: true });
+      return jsonResponse({ templates });
+    }
+
+    // Admin: create template
+    if (method === 'POST' && pathname === '/api/admin/templates') {
+      const unauthorized = await requireAdmin(request, url, env);
+      if (unauthorized) return unauthorized;
+      const body = await readJsonBody(request);
+      const created = await createTemplate(env.DB, body);
+      return jsonResponse({ template: created }, 201);
+    }
+
+    // Admin: update or delete template
+    const adminTplMatch = pathname.match(/^\/api\/admin\/templates\/([a-zA-Z0-9_-]+)$/);
+    if (adminTplMatch && (method === 'PUT' || method === 'DELETE')) {
+      const unauthorized = await requireAdmin(request, url, env);
+      if (unauthorized) return unauthorized;
+      const tplId = adminTplMatch[1];
+
+      if (method === 'PUT') {
+        const body = await readJsonBody(request);
+        const updated = await updateTemplate(env.DB, tplId, body);
+        if (!updated) {
+          return jsonResponse({ error: 'Template tidak dijumpai.' }, 404);
+        }
+        return jsonResponse({ template: updated });
+      }
+
+      if (method === 'DELETE') {
+        const removed = await deleteTemplate(env.DB, tplId);
+        if (!removed) {
+          return jsonResponse({ error: 'Template tidak dijumpai.' }, 404);
+        }
+        return jsonResponse({ deleted: true });
+      }
     }
 
     // Public: list summarized weddings

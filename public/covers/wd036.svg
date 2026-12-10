@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e5dc"/>
+      <stop offset="100%" stop-color="#edd4c8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#a86454" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#a86454" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  <rect width="360" height="640" fill="url(#glow)"/>
+  
+      <g transform="translate(180 566)" fill="#a86454" opacity="0.22">
+        <path d="M -110 34 L -110 0 L -76 0 L -76 -16 C -76 -42, -36 -56, 0 -76 C 36 -56, 76 -42, 76 -16 L 76 0 L 110 0 L 110 34 Z"/>
+        <rect x="-102" y="-56" width="12" height="60"/>
+        <rect x="90" y="-56" width="12" height="60"/>
+      </g>
+  
+      <path d="M 32 608 L 32 165 C 32 76, 110 38, 180 38 C 250 38, 328 76, 328 165 L 328 608 Z" fill="none" stroke="#a86454" stroke-width="1.6" opacity="0.82"/>
+      <path d="M 42 598 L 42 170 C 42 88, 114 50, 180 50 C 246 50, 318 88, 318 170 L 318 598 Z" fill="none" stroke="#e6b8a6" stroke-width="1" opacity="0.75"/>
+
+  <!-- Central Invitation Typography -->
+  <text x="180" y="206" text-anchor="middle" fill="#a86454" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="3.5" font-weight="600">WALIMATUL URUS</text>
+
+  <text x="180" y="274" text-anchor="middle" fill="#3e2926" font-family="'Satisfy', Georgia, serif" font-size="52" font-style="italic">Yusuf</text>
+  <text x="180" y="316" text-anchor="middle" fill="#a86454" font-family="Georgia, serif" font-size="24" font-style="italic">&amp;</text>
+  <text x="180" y="368" text-anchor="middle" fill="#3e2926" font-family="'Satisfy', Georgia, serif" font-size="52" font-style="italic">Hanis</text>
+
+  <line x1="126" y1="398" x2="234" y2="398" stroke="#a86454" stroke-width="1" opacity="0.7"/>
+  <path d="M 180 393 L 185 398 L 180 403 L 175 398 Z" fill="#a86454"/>
+
+  <text x="180" y="432" text-anchor="middle" fill="#3e2926" font-family="'Playfair Display', Georgia, serif" font-size="14" letter-spacing="1.4" font-weight="600">SABTU, 16 SEPTEMBER 2028</text>
+  <text x="180" y="458" text-anchor="middle" fill="#80625d" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="1.2">Masjid Putra, Putrajaya</text>
+
+  <!-- Wax Seal Emblem -->
+  <circle cx="180" cy="518" r="24" fill="#9a5848" stroke="#ecc6b7" stroke-width="1.5"/>
+  <circle cx="180" cy="518" r="19" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.65"/>
+  <text x="180" y="523" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="13" font-weight="700">Y&amp;H</text>
+
+  <text x="180" y="576" text-anchor="middle" fill="#80625d" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="2.4">MASJID SILHOUETTE DAWN</text>
+</svg>

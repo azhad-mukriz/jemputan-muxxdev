@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3e1834"/>
+      <stop offset="100%" stop-color="#2b0f24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#d8b46d" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d8b46d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  <rect width="360" height="640" fill="url(#glow)"/>
+  
+      <g transform="translate(180 320)" opacity="0.14" stroke="#d8b46d" fill="none" stroke-width="1.2">
+        <rect x="-86" y="-86" width="172" height="172"/>
+        <rect x="-86" y="-86" width="172" height="172" transform="rotate(45)"/>
+        <circle r="118" stroke-dasharray="3 4"/>
+        <polygon points="0,-100 18,-18 100,0 18,18 0,100 -18,18 -100,0 -18,-18"/>
+      </g>
+  
+      <path d="M 52 24 L 308 24 Q 308 52 336 52 L 336 588 Q 308 588 308 616 L 52 616 Q 52 588 24 588 L 24 52 Q 52 52 52 24 Z" fill="none" stroke="#d8b46d" stroke-width="1.7"/>
+      <path d="M 60 34 L 300 34 Q 300 60 326 60 L 326 580 Q 300 580 300 606 L 60 606 Q 60 580 34 580 L 34 60 Q 60 60 60 34 Z" fill="none" stroke="rgba(245,231,196,0.45)" stroke-width="0.9"/>
+
+  <!-- Central Invitation Typography -->
+  <text x="180" y="206" text-anchor="middle" fill="#d8b46d" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="3.5" font-weight="600">MAJLIS PERSANDINGAN</text>
+
+  <text x="180" y="274" text-anchor="middle" fill="#f5dfb2" font-family="'Great Vibes', Georgia, serif" font-size="52" font-style="italic">Raja</text>
+  <text x="180" y="316" text-anchor="middle" fill="#d8b46d" font-family="Georgia, serif" font-size="24" font-style="italic">&amp;</text>
+  <text x="180" y="368" text-anchor="middle" fill="#f5dfb2" font-family="'Great Vibes', Georgia, serif" font-size="52" font-style="italic">Kirana</text>
+
+  <line x1="126" y1="398" x2="234" y2="398" stroke="#d8b46d" stroke-width="1" opacity="0.7"/>
+  <path d="M 180 393 L 185 398 L 180 403 L 175 398 Z" fill="#d8b46d"/>
+
+  <text x="180" y="432" text-anchor="middle" fill="#f5dfb2" font-family="'Libre Baskerville', Georgia, serif" font-size="14" letter-spacing="1.4" font-weight="600">SABTU, 21 OKTOBER 2028</text>
+  <text x="180" y="458" text-anchor="middle" fill="#cfafc5" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="1.2">Hotel Royale Chulan, KL</text>
+
+  <!-- Wax Seal Emblem -->
+  <circle cx="180" cy="518" r="24" fill="#b8903e" stroke="#ebd08d" stroke-width="1.5"/>
+  <circle cx="180" cy="518" r="19" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.65"/>
+  <text x="180" y="523" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="13" font-weight="700">R&amp;K</text>
+
+  <text x="180" y="576" text-anchor="middle" fill="#cfafc5" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="2.4">BUNGA TANJUNG KLASIK</text>
+</svg>

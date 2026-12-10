@@ -5,6 +5,32 @@ import { TEMPLATE_GROUPS, TEMPLATE_GROUP_ORDER, THEMES } from '../data/weddings.
 import CollectionCard from '../components/CollectionCard.jsx';
 import PreviewModal from '../components/PreviewModal.jsx';
 
+function mapDbTemplateToCollection(tpl) {
+  const demo = tpl.demoData || {};
+  return {
+    templateId: tpl.id,
+    slug: tpl.slug,
+    title: `${demo.groomShort || 'Pengantin'} & ${demo.brideShort || 'Mempelai'}`,
+    groomShort: demo.groomShort || 'Pengantin',
+    brideShort: demo.brideShort || 'Mempelai',
+    eventTitle: demo.eventTitle || 'Walimatul Urus',
+    themeName: tpl.name,
+    category: tpl.category || 'Moden',
+    description: tpl.description || '',
+    style: `${tpl.id} • ${tpl.description || tpl.name}`,
+    dateLabel: demo.dateText || 'Sabtu, 21 Ogos 2028',
+    accent: tpl.designConfig?.palette?.accent || '#7c0a21',
+    badge: tpl.id,
+    coverImagePath: tpl.coverImagePath || '',
+    previewImagePath: tpl.previewImagePath || tpl.coverImagePath || '',
+    designConfig: tpl.designConfig || {},
+    animationConfig: tpl.animationConfig || {},
+    demoData: demo,
+    musicUrl: demo.musicUrl || '',
+    musicTitle: demo.musicTitle || 'Satu Shaf Dibelakangku',
+  };
+}
+
 export default function CollectionsPage() {
   const [collections, setCollections] = useState(THEMES);
   const [selectedGroup, setSelectedGroup] = useState('Semua');
@@ -17,37 +43,67 @@ export default function CollectionsPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/weddings')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data?.weddings?.length) return;
-        const apiBySlug = new Map(data.weddings.map((w) => [w.slug, w]));
-        const enriched = THEMES.map((tpl) => {
-          const live = apiBySlug.get(tpl.slug);
-          if (!live) return tpl;
-          return {
-            ...tpl,
-            title: `${live.groomShort} & ${live.brideShort}`,
-            groomShort: live.groomShort,
-            brideShort: live.brideShort,
-            eventTitle: live.eventTitle || tpl.eventTitle,
-            dateLabel: live.dateText || tpl.dateLabel,
-            musicUrl: live.musicUrl || '',
-            musicTitle: live.musicTitle || 'Satu Shaf Dibelakangku',
-          };
-        });
-        setCollections(enriched);
-      })
-      .catch(() => {});
+    Promise.all([
+      fetch('/api/weddings').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/templates').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([weddingsData, templatesData]) => {
+      if (!active) return;
+      const apiBySlug = new Map((weddingsData?.weddings || []).map((w) => [w.slug, w]));
+
+      const baseItems = THEMES.map((tpl) => {
+        const live = apiBySlug.get(tpl.slug);
+        return {
+          ...tpl,
+          category: TEMPLATE_GROUPS[tpl.templateId] || 'Moden',
+          ...(live
+            ? {
+                title: `${live.groomShort} & ${live.brideShort}`,
+                groomShort: live.groomShort,
+                brideShort: live.brideShort,
+                eventTitle: live.eventTitle || tpl.eventTitle,
+                dateLabel: live.dateText || tpl.dateLabel,
+                musicUrl: live.musicUrl || '',
+                musicTitle: live.musicTitle || 'Satu Shaf Dibelakangku',
+              }
+            : {}),
+        };
+      });
+
+      const dbItems = (templatesData?.templates || []).map((t) => {
+        const mapped = mapDbTemplateToCollection(t);
+        const live = apiBySlug.get(mapped.slug);
+        if (!live) return mapped;
+        return {
+          ...mapped,
+          musicUrl: live.musicUrl || mapped.musicUrl,
+          musicTitle: live.musicTitle || mapped.musicTitle,
+        };
+      });
+
+      const mergedMap = new Map(baseItems.map((i) => [i.templateId, i]));
+      for (const dbItem of dbItems) {
+        mergedMap.set(dbItem.templateId, dbItem);
+      }
+      setCollections(Array.from(mergedMap.values()));
+    });
     return () => {
       active = false;
     };
   }, []);
 
+  const categories = Array.from(
+    new Set([
+      ...TEMPLATE_GROUP_ORDER,
+      ...collections.map((c) => c.category || TEMPLATE_GROUPS[c.templateId]).filter(Boolean),
+    ])
+  );
+
   const visibleCollections =
     selectedGroup === 'Semua'
       ? collections
-      : collections.filter((item) => TEMPLATE_GROUPS[item.templateId] === selectedGroup);
+      : collections.filter(
+          (item) => (item.category || TEMPLATE_GROUPS[item.templateId]) === selectedGroup
+        );
 
   return (
     <div className="jk-page">
@@ -124,17 +180,19 @@ export default function CollectionsPage() {
             <div className="jk-col-header-row">
               <div>
                 <p className="jk-eyebrow">
-                  FULL CATALOG &middot; {collections.length} ANIMATED DESIGNS (WD001 – WD020)
+                  FULL CATALOG &middot; {collections.length} ANIMATED DESIGNS
                 </p>
                 <h1 className="jk-section-title">ALL COLLECTIONS</h1>
               </div>
 
               <div className="jk-filter-bar" role="tablist" aria-label="Tapis kategori tema">
-                {TEMPLATE_GROUP_ORDER.map((group) => {
+                {categories.map((group) => {
                   const count =
                     group === 'Semua'
                       ? collections.length
-                      : collections.filter((c) => TEMPLATE_GROUPS[c.templateId] === group).length;
+                      : collections.filter(
+                          (c) => (c.category || TEMPLATE_GROUPS[c.templateId]) === group
+                        ).length;
                   return (
                     <button
                       key={group}

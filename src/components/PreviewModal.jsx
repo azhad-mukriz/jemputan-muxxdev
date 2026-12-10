@@ -143,9 +143,37 @@ export default function PreviewModal({
     }
   }, [isOpen, initialTemplateId]);
 
-  const template = useMemo(() => getTemplateConfig(activeTemplateId), [activeTemplateId]);
+  const allTemplates = useMemo(() => {
+    const map = new Map(TEMPLATE_LIST.map((t) => [t.id, t]));
+    for (const item of liveCollections) {
+      if (item.templateId && item.designConfig?.palette) {
+        map.set(item.templateId, {
+          id: item.templateId,
+          slug: item.slug,
+          name: item.themeName,
+          category: item.category || 'Moden',
+          subtitle: item.description || item.style || '',
+          coverImagePath: item.coverImagePath || '',
+          palette: item.designConfig.palette,
+          designConfig: item.designConfig,
+          animationConfig: item.animationConfig,
+          demoData: item.demoData,
+        });
+      }
+    }
+    return Array.from(map.values());
+  }, [liveCollections]);
+
+  const template = useMemo(() => {
+    const found = allTemplates.find((t) => t.id === activeTemplateId);
+    return found || getTemplateConfig(activeTemplateId);
+  }, [allTemplates, activeTemplateId]);
+
   const wedding = useMemo(() => {
-    const base = WEDDINGS[template.slug] || WEDDINGS['aiman-nurul'];
+    const base =
+      template.demoData && template.demoData.groomShort
+        ? template.demoData
+        : WEDDINGS[template.slug] || WEDDINGS['aiman-nurul'];
     const liveMatch = liveCollections.find((item) => item.slug === template.slug);
     if (!liveMatch) return base;
     return {
@@ -153,7 +181,7 @@ export default function PreviewModal({
       musicUrl: liveMatch.musicUrl || base.musicUrl || '',
       musicTitle: liveMatch.musicTitle || base.musicTitle || 'Satu Shaf Dibelakangku',
     };
-  }, [template.slug, liveCollections]);
+  }, [template, liveCollections]);
 
   useEffect(() => {
     setLocalWishes(wedding.initialWishes || []);
@@ -254,7 +282,7 @@ export default function PreviewModal({
             {/* Top Modal Toolbar */}
             <div className="pm-toolbar">
               <div className="pm-tpl-pills" role="tablist" aria-label="Pilih template">
-                {TEMPLATE_LIST.map((tpl) => (
+                {allTemplates.map((tpl) => (
                   <button
                     key={tpl.id}
                     type="button"
@@ -320,6 +348,8 @@ export default function PreviewModal({
                   key={`${template.id}-${envelopeOpen ? 'open' : 'closed'}`}
                   templateId={template.id}
                   palette={palette}
+                  designConfig={template.designConfig}
+                  animationConfig={template.animationConfig}
                   isOpen={envelopeOpen}
                 />
               </div>
@@ -357,7 +387,7 @@ export default function PreviewModal({
                   initial="hidden"
                   animate={envelopeOpen ? 'visible' : 'hidden'}
                 >
-                  {template.id === 'WD006' && (
+                  {(template.id === 'WD006' || template.designConfig?.layout === 'islamic-mihrab') && (
                     <BismillahCalligraphy
                       color={palette.accent}
                       accent={palette.accentLight}

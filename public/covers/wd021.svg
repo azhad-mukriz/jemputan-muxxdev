@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161a1d"/>
+      <stop offset="100%" stop-color="#0f1215"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#e5cb85" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#e5cb85" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  <rect width="360" height="640" fill="url(#glow)"/>
+  
+      <g stroke="#e5cb85" fill="none" stroke-width="1" opacity="0.55">
+        <path d="M 40 580 A 35 35 0 0 1 110 580"/><path d="M 110 580 A 35 35 0 0 1 180 580"/><path d="M 180 580 A 35 35 0 0 1 250 580"/><path d="M 250 580 A 35 35 0 0 1 320 580"/><path d="M 320 580 A 35 35 0 0 1 390 580"/>
+        <path d="M 40 60 A 35 35 0 0 0 110 60"/><path d="M 110 60 A 35 35 0 0 0 180 60"/><path d="M 180 60 A 35 35 0 0 0 250 60"/><path d="M 250 60 A 35 35 0 0 0 320 60"/><path d="M 320 60 A 35 35 0 0 0 390 60"/>
+      </g>
+  
+      <path d="M 24 56 L 56 24 L 304 24 L 336 56 L 336 584 L 304 616 L 56 616 L 24 584 Z" fill="none" stroke="#e5cb85" stroke-width="1.8"/>
+      <path d="M 34 62 L 62 34 L 298 34 L 326 62 L 326 578 L 298 606 L 62 606 L 34 578 Z" fill="none" stroke="rgba(245,231,196,0.45)" stroke-width="0.9"/>
+      <path d="M 180 34 L 180 82 M 162 46 L 180 68 L 198 46 M 150 56 L 180 86 L 210 56" fill="none" stroke="#e5cb85" stroke-width="1.1"/>
+      <path d="M 180 606 L 180 558 M 162 594 L 180 572 L 198 594" fill="none" stroke="#e5cb85" stroke-width="1.1"/>
+
+  <!-- Central Invitation Typography -->
+  <text x="180" y="206" text-anchor="middle" fill="#e5cb85" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="3.5" font-weight="600">MAJLIS RESEPSI</text>
+
+  <text x="180" y="274" text-anchor="middle" fill="#f4dfad" font-family="'Great Vibes', Georgia, serif" font-size="52" font-style="italic">Adam</text>
+  <text x="180" y="316" text-anchor="middle" fill="#e5cb85" font-family="Georgia, serif" font-size="24" font-style="italic">&amp;</text>
+  <text x="180" y="368" text-anchor="middle" fill="#f4dfad" font-family="'Great Vibes', Georgia, serif" font-size="52" font-style="italic">Aisya</text>
+
+  <line x1="126" y1="398" x2="234" y2="398" stroke="#e5cb85" stroke-width="1" opacity="0.7"/>
+  <path d="M 180 393 L 185 398 L 180 403 L 175 398 Z" fill="#e5cb85"/>
+
+  <text x="180" y="432" text-anchor="middle" fill="#f4dfad" font-family="'Playfair Display', Georgia, serif" font-size="14" letter-spacing="1.4" font-weight="600">SABTU, 18 MAC 2028</text>
+  <text x="180" y="458" text-anchor="middle" fill="#c6b07f" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="1.2">The St. Regis, Kuala Lumpur</text>
+
+  <!-- Wax Seal Emblem -->
+  <circle cx="180" cy="518" r="24" fill="#b68d34" stroke="#f2dc9b" stroke-width="1.5"/>
+  <circle cx="180" cy="518" r="19" fill="none" stroke="#141719" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.65"/>
+  <text x="180" y="523" text-anchor="middle" fill="#141719" font-family="Georgia, serif" font-size="13" font-weight="700">A&amp;A</text>
+
+  <text x="180" y="576" text-anchor="middle" fill="#c6b07f" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="2.4">ART DECO GATSBY</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1e7d6"/>
+      <stop offset="100%" stop-color="#e7d9c2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#9a6b32" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#9a6b32" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  <rect width="360" height="640" fill="url(#glow)"/>
+  
+      <g transform="translate(180 320)" opacity="0.14" stroke="#9a6b32" fill="none" stroke-width="1.2">
+        <rect x="-86" y="-86" width="172" height="172"/>
+        <rect x="-86" y="-86" width="172" height="172" transform="rotate(45)"/>
+        <circle r="118" stroke-dasharray="3 4"/>
+        <polygon points="0,-100 18,-18 100,0 18,18 0,100 -18,18 -100,0 -18,-18"/>
+      </g>
+  
+      <path d="M 28 610 L 28 178 C 28 112, 120 72, 180 34 C 240 72, 332 112, 332 178 L 332 610 Z" fill="none" stroke="#9a6b32" stroke-width="1.8" opacity="0.88"/>
+      <path d="M 38 600 L 38 182 C 38 122, 124 84, 180 48 C 236 84, 322 122, 322 182 L 322 600 Z" fill="none" stroke="#dec190" stroke-width="1" stroke-dasharray="4 3" opacity="0.75"/>
+      <text x="180" y="138" text-anchor="middle" fill="#9a6b32" font-family="Georgia, serif" font-size="18" opacity="0.9">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</text>
+
+  <!-- Central Invitation Typography -->
+  <text x="180" y="206" text-anchor="middle" fill="#9a6b32" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="3.5" font-weight="600">WALIMATUL URUS</text>
+
+  <text x="180" y="274" text-anchor="middle" fill="#392c1f" font-family="'Alex Brush', Georgia, serif" font-size="52" font-style="italic">Tarik</text>
+  <text x="180" y="316" text-anchor="middle" fill="#9a6b32" font-family="Georgia, serif" font-size="24" font-style="italic">&amp;</text>
+  <text x="180" y="368" text-anchor="middle" fill="#392c1f" font-family="'Alex Brush', Georgia, serif" font-size="52" font-style="italic">Zulaikha</text>
+
+  <line x1="126" y1="398" x2="234" y2="398" stroke="#9a6b32" stroke-width="1" opacity="0.7"/>
+  <path d="M 180 393 L 185 398 L 180 403 L 175 398 Z" fill="#9a6b32"/>
+
+  <text x="180" y="432" text-anchor="middle" fill="#392c1f" font-family="'Libre Baskerville', Georgia, serif" font-size="14" letter-spacing="1.4" font-weight="600">SABTU, 19 OGOS 2028</text>
+  <text x="180" y="458" text-anchor="middle" fill="#7a6854" font-family="'Montserrat', sans-serif" font-size="10.5" letter-spacing="1.2">Astaka Morocco, Putrajaya</text>
+
+  <!-- Wax Seal Emblem -->
+  <circle cx="180" cy="518" r="24" fill="#8c5f28" stroke="#e5cc9f" stroke-width="1.5"/>
+  <circle cx="180" cy="518" r="19" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.65"/>
+  <text x="180" y="523" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="13" font-weight="700">T&amp;Z</text>
+
+  <text x="180" y="576" text-anchor="middle" fill="#7a6854" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="2.4">ANDALUSIAN COURTYARD</text>
+</svg>

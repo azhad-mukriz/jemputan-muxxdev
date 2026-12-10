@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
+const TEMPLATES_SEED_PATH = path.join(__dirname, 'templates-seed.json');
 
 export const DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
@@ -342,14 +343,27 @@ async function ensureDbFile() {
   }
 }
 
+async function loadSeedTemplates() {
+  try {
+    const raw = await fs.readFile(TEMPLATES_SEED_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function readDb() {
   await ensureDbFile();
   const raw = await fs.readFile(DB_PATH, 'utf8');
   const parsed = JSON.parse(raw);
-  if (!parsed || !Array.isArray(parsed.weddings)) {
-    return { weddings: structuredClone(SEED_WEDDINGS) };
-  }
-  return parsed;
+  const weddings = Array.isArray(parsed?.weddings)
+    ? parsed.weddings
+    : structuredClone(SEED_WEDDINGS);
+  const templates = Array.isArray(parsed?.templates)
+    ? parsed.templates
+    : await loadSeedTemplates();
+  return { weddings, templates };
 }
 
 export function mutateDb(updater) {
@@ -420,8 +434,8 @@ export function sanitizeWeddingPayload(body, existing = null) {
 
   return {
     slug,
-    templateId: /^WD0(?:0[1-9]|1[0-9]|20)$/.test(String(body.templateId || ''))
-      ? String(body.templateId)
+    templateId: /^WD\d{3,}$/i.test(String(body.templateId || '').trim())
+      ? String(body.templateId).trim().toUpperCase()
       : existing?.templateId || 'WD001',
     themeName: String(body.themeName || existing?.themeName || 'Elegant Beige').trim(),
     themeStyle: String(body.themeStyle || existing?.themeStyle || 'Klasik Moden').trim(),
@@ -493,4 +507,53 @@ export function buildRsvpCsv(wedding) {
   const csvLines = [header, ...rows].map((row) => row.map(escapeCsv).join(','));
   // UTF-8 BOM for clean Excel opening
   return `\uFEFF${csvLines.join('\r\n')}\r\n`;
+}
+
+export function sanitizeTemplatePayload(body, existing = null) {
+  const id = existing
+    ? existing.id
+    : String(body.id || '')
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9_-]+/g, '')
+        .slice(0, 24);
+  const name = String(body.name || existing?.name || '').trim();
+  const slug = normalizeSlug(body.slug || existing?.slug || `${id}-${name}`);
+  if (!id) throw new Error('Kod template diperlukan (contoh: WD051).');
+  if (!name) throw new Error('Nama template diperlukan.');
+  if (!slug) throw new Error('Slug template diperlukan.');
+
+  const now = new Date().toISOString();
+  const coverImagePath =
+    String(body.coverImagePath ?? existing?.coverImagePath ?? '').trim() ||
+    `/covers/${id.toLowerCase()}.svg`;
+  return {
+    id,
+    slug,
+    name: name.slice(0, 80),
+    category: String(body.category || existing?.category || 'Moden').trim().slice(0, 40),
+    description: String(body.description ?? existing?.description ?? '').trim().slice(0, 260),
+    coverImagePath: coverImagePath.slice(0, 300),
+    previewImagePath:
+      String(body.previewImagePath ?? existing?.previewImagePath ?? coverImagePath).trim() ||
+      coverImagePath,
+    designConfig:
+      body.designConfig && typeof body.designConfig === 'object'
+        ? body.designConfig
+        : existing?.designConfig || {},
+    animationConfig:
+      body.animationConfig && typeof body.animationConfig === 'object'
+        ? body.animationConfig
+        : existing?.animationConfig || {},
+    demoData:
+      body.demoData && typeof body.demoData === 'object'
+        ? body.demoData
+        : existing?.demoData || {},
+    status: body.status === 'inactive' ? 'inactive' : 'active',
+    sortOrder: Number.isFinite(Number(body.sortOrder))
+      ? Number(body.sortOrder)
+      : existing?.sortOrder ?? 100,
+    createdAt: existing?.createdAt || now,
+    updatedAt: now,
+  };
 }

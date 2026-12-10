@@ -105,11 +105,26 @@ export default function AdminDashboardPage() {
   const [loggingIn, setLoggingIn] = useState(false);
 
   const [weddings, setWeddings] = useState([]);
+  const [dbTemplates, setDbTemplates] = useState([]);
   const [loadingData, setLoadingData] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [toast, setToast] = useState('');
 
-  const [activeTab, setActiveTab] = useState('cards'); // 'cards' | 'rsvp'
+  const [activeTab, setActiveTab] = useState('cards'); // 'cards' | 'rsvp' | 'templates'
+  const [tplModalOpen, setTplModalOpen] = useState(false);
+  const [editingTplId, setEditingTplId] = useState(null);
+  const [savingTpl, setSavingTpl] = useState(false);
+  const [tplForm, setTplForm] = useState({
+    id: '',
+    name: '',
+    slug: '',
+    category: 'Moden',
+    description: '',
+    coverImagePath: '',
+    accent: '#7c0a21',
+    layout: 'arch',
+    status: 'active',
+  });
   const [selectedRsvpSlug, setSelectedRsvpSlug] = useState('');
   const [rsvpFilter, setRsvpFilter] = useState('all'); // 'all' | 'Hadir' | 'Tidak Dapat Hadir'
   const [rsvpSearch, setRsvpSearch] = useState('');
@@ -154,7 +169,10 @@ export default function AdminDashboardPage() {
     setLoadingData(true);
     setErrorMsg('');
     try {
-      const res = await authFetch('/api/admin/weddings');
+      const [res, tplRes] = await Promise.all([
+        authFetch('/api/admin/weddings'),
+        authFetch('/api/admin/templates').catch(() => null),
+      ]);
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || 'Gagal memuatkan data.');
       const list = data.weddings || [];
@@ -163,6 +181,10 @@ export default function AdminDashboardPage() {
       setSelectedRsvpSlug((prev) =>
         prev && list.some((w) => w.slug === prev) ? prev : list[0]?.slug || ''
       );
+      if (tplRes && tplRes.ok) {
+        const tplData = await tplRes.json();
+        setDbTemplates(tplData.templates || []);
+      }
     } catch (err) {
       setErrorMsg(err?.message || 'Gagal memuatkan data admin.');
     } finally {
@@ -243,6 +265,149 @@ export default function AdminDashboardPage() {
     setToken('');
     setAuthenticated(false);
     setWeddings([]);
+  };
+
+  const allPresets = useMemo(() => {
+    const map = new Map(THEME_PRESETS.map((p) => [p.templateId, p]));
+    for (const t of dbTemplates) {
+      map.set(t.id, {
+        templateId: t.id,
+        name: `${t.id} · ${t.name}`,
+        style: `${t.id} • ${t.description || t.name}`,
+        accent: t.designConfig?.palette?.accent || '#7c0a21',
+      });
+    }
+    return Array.from(map.values());
+  }, [dbTemplates]);
+
+  const openCreateTplModal = () => {
+    setEditingTplId(null);
+    setTplForm({
+      id: `WD0${51 + dbTemplates.length}`,
+      name: '',
+      slug: '',
+      category: 'Moden',
+      description: '',
+      coverImagePath: '/covers/wd021.svg',
+      accent: '#7c0a21',
+      layout: 'arch',
+      status: 'active',
+    });
+    setTplModalOpen(true);
+  };
+
+  const openEditTplModal = (tpl) => {
+    setEditingTplId(tpl.id);
+    setTplForm({
+      id: tpl.id,
+      name: tpl.name,
+      slug: tpl.slug,
+      category: tpl.category || 'Moden',
+      description: tpl.description || '',
+      coverImagePath: tpl.coverImagePath || '',
+      accent: tpl.designConfig?.palette?.accent || '#7c0a21',
+      layout: tpl.designConfig?.layout || 'arch',
+      status: tpl.status === 'inactive' ? 'inactive' : 'active',
+    });
+    setTplModalOpen(true);
+  };
+
+  const handleSaveTemplate = async (e) => {
+    e.preventDefault();
+    if (savingTpl) return;
+    setSavingTpl(true);
+    setErrorMsg('');
+    try {
+      const existing = dbTemplates.find((t) => t.id === editingTplId);
+      const basePalette = existing?.designConfig?.palette || {
+        bg: '#faf8f5',
+        surface: '#ffffff',
+        coverTop: '#f5efe6',
+        coverBottom: '#ece3d5',
+        text: '#2c2520',
+        muted: '#73685f',
+        accent: tplForm.accent,
+        accentLight: '#d8c2a0',
+        border: 'rgba(124,10,33,0.28)',
+        sealBg: tplForm.accent,
+        sealRing: '#e5d4be',
+        sealText: '#ffffff',
+      };
+      const payload = {
+        id: tplForm.id,
+        name: tplForm.name,
+        slug: tplForm.slug || slugify(`${tplForm.id}-${tplForm.name}`),
+        category: tplForm.category,
+        description: tplForm.description,
+        coverImagePath: tplForm.coverImagePath,
+        previewImagePath: tplForm.coverImagePath,
+        status: tplForm.status,
+        designConfig: {
+          ...(existing?.designConfig || {}),
+          layout: tplForm.layout,
+          palette: { ...basePalette, accent: tplForm.accent, sealBg: tplForm.accent },
+        },
+        animationConfig: existing?.animationConfig || {
+          motion: 'gentle-sway',
+          particle: 'gold-dust',
+          swayAmplitude: 2,
+          duration: 6,
+          parallax: true,
+        },
+        demoData: existing?.demoData || {
+          groomShort: 'Pengantin',
+          brideShort: 'Mempelai',
+          eventTitle: 'Walimatul Urus',
+          dateText: 'Sabtu, 21 Ogos 2028',
+          venueName: 'Dewan Seri Astana, Putrajaya',
+        },
+      };
+      const url = editingTplId
+        ? `/api/admin/templates/${encodeURIComponent(editingTplId)}`
+        : '/api/admin/templates';
+      const res = await authFetch(url, {
+        method: editingTplId ? 'PUT' : 'POST',
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'Gagal menyimpan template.');
+      setTplModalOpen(false);
+      showToast(editingTplId ? 'Template berjaya dikemas kini.' : 'Template baru berjaya ditambah.');
+      await loadWeddings();
+    } catch (err) {
+      setErrorMsg(err?.message || 'Gagal menyimpan template.');
+    } finally {
+      setSavingTpl(false);
+    }
+  };
+
+  const handleToggleTemplateStatus = async (tpl) => {
+    const nextStatus = tpl.status === 'active' ? 'inactive' : 'active';
+    try {
+      const res = await authFetch(`/api/admin/templates/${encodeURIComponent(tpl.id)}`, {
+        method: 'PUT',
+        body: JSON.stringify({ status: nextStatus }),
+      });
+      if (!res.ok) throw new Error('Gagal menukar status template.');
+      showToast(`Template ${tpl.id} kini ${nextStatus === 'active' ? 'Aktif' : 'Tidak Aktif'}.`);
+      await loadWeddings();
+    } catch (err) {
+      setErrorMsg(err?.message || 'Gagal menukar status template.');
+    }
+  };
+
+  const handleDeleteTemplate = async (tpl) => {
+    if (!window.confirm(`Padam template ${tpl.id} (${tpl.name})?`)) return;
+    try {
+      const res = await authFetch(`/api/admin/templates/${encodeURIComponent(tpl.id)}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) throw new Error('Gagal memadam template.');
+      showToast(`Template ${tpl.id} telah dipadam.`);
+      await loadWeddings();
+    } catch (err) {
+      setErrorMsg(err?.message || 'Gagal memadam template.');
+    }
   };
 
   const stats = useMemo(() => {
@@ -636,6 +801,13 @@ export default function AdminDashboardPage() {
             >
               RSVP &amp; Eksport CSV ({stats.totalRsvps})
             </button>
+            <button
+              type="button"
+              className={`admin-tab ${activeTab === 'templates' ? 'active' : ''}`}
+              onClick={() => setActiveTab('templates')}
+            >
+              Template Pangkalan Data ({dbTemplates.length})
+            </button>
           </div>
 
           <button
@@ -858,7 +1030,213 @@ export default function AdminDashboardPage() {
             )}
           </section>
         )}
+
+        {activeTab === 'templates' && (
+          <section className="card" style={{ padding: '20px' }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '12px',
+                flexWrap: 'wrap',
+                marginBottom: '18px',
+              }}
+            >
+              <div>
+                <h2 className="font-serif" style={{ fontSize: '1.25rem' }}>
+                  Pengurusan Template Dinamik (D1)
+                </h2>
+                <p style={{ color: 'var(--muted)', fontSize: '0.86rem' }}>
+                  Tambah, edit, padam atau aktif/nyahaktif template tanpa mengubah kod sumber.
+                </p>
+              </div>
+              <button type="button" className="btn btn-primary btn-sm" onClick={openCreateTplModal}>
+                <Plus size={15} /> Tambah Template Baru
+              </button>
+            </div>
+
+            {dbTemplates.length === 0 ? (
+              <p style={{ color: 'var(--muted)', textAlign: 'center', padding: '28px 0' }}>
+                Tiada template dalam jadual <code>wedding_templates</code> lagi.
+              </p>
+            ) : (
+              <div className="grid-3" style={{ gap: '14px' }}>
+                {dbTemplates.map((tpl) => (
+                  <div
+                    key={tpl.id}
+                    className="card"
+                    style={{
+                      padding: '14px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '10px',
+                      opacity: tpl.status === 'inactive' ? 0.62 : 1,
+                    }}
+                  >
+                    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                      <img
+                        src={tpl.coverImagePath}
+                        alt={tpl.name}
+                        style={{
+                          width: '54px',
+                          height: '92px',
+                          objectFit: 'cover',
+                          borderRadius: '8px',
+                          border: '1px solid var(--border)',
+                          flexShrink: 0,
+                        }}
+                      />
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary)' }}>
+                          {tpl.id} · {tpl.category}
+                        </div>
+                        <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{tpl.name}</div>
+                        <p style={{ fontSize: '0.78rem', color: 'var(--muted)', margin: '4px 0 0' }}>
+                          {tpl.description}
+                        </p>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => handleToggleTemplateStatus(tpl)}
+                      >
+                        {tpl.status === 'active' ? 'Aktif (Nyahaktif)' : 'Tidak Aktif (Aktifkan)'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => openEditTplModal(tpl)}
+                      >
+                        <Edit3 size={13} /> Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => handleDeleteTemplate(tpl)}
+                        style={{ color: '#b42318' }}
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
       </main>
+
+      {tplModalOpen && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true">
+          <div className="modal-card">
+            <div className="modal-header">
+              <h2 className="font-serif" style={{ fontSize: '1.3rem' }}>
+                {editingTplId ? `Edit Template ${editingTplId}` : 'Tambah Template Baru'}
+              </h2>
+              <button type="button" className="icon-close" onClick={() => setTplModalOpen(false)}>
+                <X size={20} />
+              </button>
+            </div>
+            <form onSubmit={handleSaveTemplate} className="modal-body">
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Kod Template *</label>
+                  <input
+                    className="input"
+                    value={tplForm.id}
+                    disabled={Boolean(editingTplId)}
+                    onChange={(e) => setTplForm({ ...tplForm, id: e.target.value.toUpperCase() })}
+                    placeholder="WD051"
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Nama Template *</label>
+                  <input
+                    className="input"
+                    value={tplForm.name}
+                    onChange={(e) => setTplForm({ ...tplForm, name: e.target.value })}
+                    placeholder="Contoh: Royal Ivory"
+                    required
+                  />
+                </div>
+              </div>
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Kategori</label>
+                  <select
+                    className="input"
+                    value={tplForm.category}
+                    onChange={(e) => setTplForm({ ...tplForm, category: e.target.value })}
+                  >
+                    {['Bunga', 'Tradisional', 'Klasik', 'Mewah', 'Romantik', 'Alam', 'Moden', 'Islamik', 'Editorial'].map(
+                      (cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      )
+                    )}
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label>Status</label>
+                  <select
+                    className="input"
+                    value={tplForm.status}
+                    onChange={(e) => setTplForm({ ...tplForm, status: e.target.value })}
+                  >
+                    <option value="active">Aktif</option>
+                    <option value="inactive">Tidak Aktif</option>
+                  </select>
+                </div>
+              </div>
+              <div className="form-group">
+                <label>Penerangan Ringkas</label>
+                <input
+                  className="input"
+                  value={tplForm.description}
+                  onChange={(e) => setTplForm({ ...tplForm, description: e.target.value })}
+                />
+              </div>
+              <div className="grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label>Laluan Aset Muka Hadapan</label>
+                  <input
+                    className="input"
+                    value={tplForm.coverImagePath}
+                    onChange={(e) => setTplForm({ ...tplForm, coverImagePath: e.target.value })}
+                    placeholder="/covers/wd021.svg"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Warna Utama (Hex)</label>
+                  <input
+                    className="input"
+                    value={tplForm.accent}
+                    onChange={(e) => setTplForm({ ...tplForm, accent: e.target.value })}
+                    placeholder="#7c0a21"
+                  />
+                </div>
+              </div>
+              <div className="modal-footer">
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setTplModalOpen(false)}
+                >
+                  Batal
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={savingTpl}>
+                  {savingTpl ? 'Menyimpan...' : 'Simpan Template'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {modalOpen && (
         <div className="modal-backdrop" role="dialog" aria-modal="true">
@@ -923,9 +1301,9 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="form-group">
-                <label>Pilih Template &amp; Tema Warna (WD001 – WD020)</label>
+                <label>Pilih Template &amp; Tema Warna ({allPresets.length} Rekaan)</label>
                 <div className="preset-grid">
-                  {THEME_PRESETS.map((preset) => (
+                  {allPresets.map((preset) => (
                     <button
                       key={preset.templateId}
                       type="button"

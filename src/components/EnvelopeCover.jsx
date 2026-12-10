@@ -92,13 +92,15 @@ export default function EnvelopeCover({ template, wedding, isOpen, onOpen }) {
           <CardOrnament
             templateId={template?.id || 'WD001'}
             palette={palette}
+            designConfig={template?.designConfig}
+            animationConfig={template?.animationConfig}
             isOpen={!isOpen}
             isDarkSurface={isDarkCover}
           />
         </div>
 
         <div className="env-copy-stack" style={{ color: coverInk }}>
-          {template?.id === 'WD006' && (
+          {(template?.id === 'WD006' || template?.designConfig?.layout === 'islamic-mihrab') && (
             <BismillahCalligraphy
               color={coverInk}
               accent={palette.accentLight || '#c29b4d'}

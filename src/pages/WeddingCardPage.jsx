@@ -132,6 +132,7 @@ function downloadAppleCalendar(wedding) {
 export default function WeddingCardPage() {
   const { slug } = useParams();
   const [wedding, setWedding] = useState(null);
+  const [dynamicTemplate, setDynamicTemplate] = useState(null);
   const [loading, setLoading] = useState(true);
   const [gateState, setGateState] = useState('closed'); // 'closed' | 'opening' | 'open'
   const [activeSheet, setActiveSheet] = useState(null); // null | 'calendar' | 'location' | 'contact' | 'rsvp' | 'gift'
@@ -165,15 +166,33 @@ export default function WeddingCardPage() {
           if (active && data?.wedding) {
             setWedding(data.wedding);
             setWishes(data.wedding.wishes || []);
+            if (data.wedding.templateId) {
+              fetch(`/api/templates/${encodeURIComponent(data.wedding.templateId)}`)
+                .then((tr) => (tr.ok ? tr.json() : null))
+                .then((td) => {
+                  if (active && td?.template) setDynamicTemplate(td.template);
+                })
+                .catch(() => {});
+            }
+            return;
           }
-        } else if (res.status === 404) {
-          if (active) {
-            const fallback = WEDDINGS[slug] || null;
-            setWedding(fallback);
-            setWishes(fallback?.initialWishes || []);
+        }
+        // Fallback: check dynamic DB template by demo slug (WD021-WD050+)
+        const tplRes = await fetch(`/api/templates/${encodeURIComponent(slug)}`).catch(() => null);
+        if (tplRes && tplRes.ok) {
+          const tplData = await tplRes.json();
+          if (active && tplData?.template) {
+            setDynamicTemplate(tplData.template);
+            const demo = tplData.template.demoData || {};
+            setWedding({ ...demo, templateId: tplData.template.id, slug: tplData.template.slug });
+            setWishes(demo.initialWishes || []);
+            return;
           }
-        } else {
-          throw new Error('API fallback');
+        }
+        if (active) {
+          const fallback = WEDDINGS[slug] || null;
+          setWedding(fallback);
+          setWishes(fallback?.initialWishes || []);
         }
       })
       .catch(() => {
@@ -266,7 +285,17 @@ export default function WeddingCardPage() {
     );
   }
 
-  const template = getTemplateConfig(wedding.templateId || wedding.slug);
+  const baseTemplate = getTemplateConfig(wedding.templateId || wedding.slug);
+  const template = dynamicTemplate?.designConfig?.palette
+    ? {
+        id: dynamicTemplate.id,
+        slug: dynamicTemplate.slug,
+        name: dynamicTemplate.name,
+        palette: dynamicTemplate.designConfig.palette,
+        designConfig: dynamicTemplate.designConfig,
+        animationConfig: dynamicTemplate.animationConfig,
+      }
+    : baseTemplate;
   const palette = template.palette;
   const accent = wedding.themeAccent || palette.accent;
   const envelopeOpened = gateState !== 'closed';
@@ -370,6 +399,8 @@ export default function WeddingCardPage() {
           <CardOrnament
             templateId={template.id}
             palette={palette}
+            designConfig={template.designConfig}
+            animationConfig={template.animationConfig}
             isOpen={envelopeOpened}
           />
         </div>
@@ -392,7 +423,7 @@ export default function WeddingCardPage() {
             initial="hidden"
             animate={envelopeOpened ? 'visible' : 'hidden'}
           >
-            {template.id === 'WD006' && (
+            {(template.id === 'WD006' || template.designConfig?.layout === 'islamic-mihrab') && (
               <BismillahCalligraphy color={accent} accent={palette.accentLight} />
             )}
 

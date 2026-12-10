@@ -1,6 +1,7 @@
 import React, { useId } from 'react';
 import { motion } from 'framer-motion';
 import { EXTRA_ORNAMENTS } from './ThemeOrnaments.jsx';
+import DynamicTemplateOrnament from './DynamicTemplateOrnament.jsx';
 
 const FLOATING_ITEMS = [
   { id: 'f1', left: '7%', size: 16, delay: 0, dur: 10.5, drift: 22, rot: 45 },
@@ -1255,6 +1256,8 @@ export function CardDivider({ templateId = 'WD001', palette, viewport, immediate
 export default function CardOrnament({
   templateId = 'WD001',
   palette,
+  designConfig,
+  animationConfig,
   isOpen = true,
   isDarkSurface = false,
 }) {
@@ -1273,6 +1276,18 @@ export default function CardOrnament({
         softColor={softColor}
         isOpen={isOpen}
         isDarkSurface={isDarkSurface}
+      />
+    );
+  }
+
+  if (designConfig && Object.keys(designConfig).length > 0) {
+    return (
+      <DynamicTemplateOrnament
+        designConfig={designConfig}
+        animationConfig={animationConfig}
+        color={color}
+        softColor={softColor}
+        isOpen={isOpen}
       />
     );
   }

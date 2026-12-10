@@ -10,6 +10,7 @@ import {
   mutateDb,
   normalizeSlug,
   readDb,
+  sanitizeTemplatePayload,
   sanitizeWeddingPayload,
 } from '../server/db.mjs';
 import {
@@ -216,6 +217,88 @@ async function handleApi(req, res, url) {
       cards: db.weddings.length,
       dataDir: DATA_DIR,
     });
+  }
+
+  // Public: list active wedding templates
+  if (method === 'GET' && pathname === '/api/templates') {
+    const db = await readDb();
+    const templates = (db.templates || [])
+      .filter((t) => t.status !== 'inactive')
+      .sort((a, b) => (a.sortOrder ?? 100) - (b.sortOrder ?? 100));
+    return sendJson(res, 200, { templates });
+  }
+
+  // Public: get single template by ID or slug
+  const publicTplMatch = pathname.match(/^\/api\/templates\/([a-zA-Z0-9_-]+)$/);
+  if (method === 'GET' && publicTplMatch) {
+    const key = publicTplMatch[1];
+    const db = await readDb();
+    const tpl = (db.templates || []).find(
+      (t) => t.id.toUpperCase() === key.toUpperCase() || t.slug === normalizeSlug(key)
+    );
+    if (!tpl) return sendJson(res, 404, { error: 'Template tidak dijumpai.' });
+    return sendJson(res, 200, { template: tpl });
+  }
+
+  // Admin: list all templates
+  if (method === 'GET' && pathname === '/api/admin/templates') {
+    if (!requireAdmin(req, res, url)) return;
+    const db = await readDb();
+    const templates = (db.templates || []).sort(
+      (a, b) => (a.sortOrder ?? 100) - (b.sortOrder ?? 100)
+    );
+    return sendJson(res, 200, { templates });
+  }
+
+  // Admin: create template
+  if (method === 'POST' && pathname === '/api/admin/templates') {
+    if (!requireAdmin(req, res, url)) return;
+    const body = await readJsonBody(req);
+    const created = await mutateDb((db) => {
+      db.templates = db.templates || [];
+      const next = sanitizeTemplatePayload(body);
+      if (db.templates.some((t) => t.id === next.id || t.slug === next.slug)) {
+        const err = new Error(`Template "${next.id}" atau slug "${next.slug}" sudah wujud.`);
+        err.statusCode = 409;
+        throw err;
+      }
+      db.templates.push(next);
+      return next;
+    });
+    return sendJson(res, 201, { template: created });
+  }
+
+  // Admin: update or delete template
+  const adminTplMatch = pathname.match(/^\/api\/admin\/templates\/([a-zA-Z0-9_-]+)$/);
+  if (adminTplMatch && (method === 'PUT' || method === 'DELETE')) {
+    if (!requireAdmin(req, res, url)) return;
+    const tplId = adminTplMatch[1].toUpperCase();
+
+    if (method === 'PUT') {
+      const body = await readJsonBody(req);
+      const updated = await mutateDb((db) => {
+        db.templates = db.templates || [];
+        const idx = db.templates.findIndex((t) => t.id.toUpperCase() === tplId);
+        if (idx === -1) return null;
+        const next = sanitizeTemplatePayload(body, db.templates[idx]);
+        db.templates[idx] = next;
+        return next;
+      });
+      if (!updated) return sendJson(res, 404, { error: 'Template tidak dijumpai.' });
+      return sendJson(res, 200, { template: updated });
+    }
+
+    if (method === 'DELETE') {
+      const removed = await mutateDb((db) => {
+        db.templates = db.templates || [];
+        const idx = db.templates.findIndex((t) => t.id.toUpperCase() === tplId);
+        if (idx === -1) return false;
+        db.templates.splice(idx, 1);
+        return true;
+      });
+      if (!removed) return sendJson(res, 404, { error: 'Template tidak dijumpai.' });
+      return sendJson(res, 200, { deleted: true });
+    }
   }
 
   // Public: list featured weddings for marketplace homepage

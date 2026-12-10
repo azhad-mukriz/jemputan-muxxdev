@@ -40,31 +40,58 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/weddings')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data?.weddings?.length) return;
-        const apiBySlug = new Map(data.weddings.map((w) => [w.slug, w]));
+    Promise.all([
+      fetch('/api/weddings').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/templates').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([weddingsData, templatesData]) => {
+      if (!active) return;
+      const apiBySlug = new Map((weddingsData?.weddings || []).map((w) => [w.slug, w]));
 
-        const enriched = THEMES.map((tpl) => {
-          const live = apiBySlug.get(tpl.slug);
-          if (!live) return tpl;
-          return {
-            ...tpl,
-            title: `${live.groomShort} & ${live.brideShort}`,
-            groomShort: live.groomShort,
-            brideShort: live.brideShort,
-            eventTitle: live.eventTitle || tpl.eventTitle,
-            dateLabel: live.dateText || tpl.dateLabel,
-            musicUrl: live.musicUrl || '',
-            musicTitle: live.musicTitle || 'Satu Shaf Dibelakangku',
-          };
-        });
-        setCollections(enriched);
-      })
-      .catch(() => {
-        // Fallback to static WD001-WD020 themes if API is unreachable
+      const baseItems = THEMES.map((tpl) => {
+        const live = apiBySlug.get(tpl.slug);
+        if (!live) return tpl;
+        return {
+          ...tpl,
+          title: `${live.groomShort} & ${live.brideShort}`,
+          groomShort: live.groomShort,
+          brideShort: live.brideShort,
+          eventTitle: live.eventTitle || tpl.eventTitle,
+          dateLabel: live.dateText || tpl.dateLabel,
+          musicUrl: live.musicUrl || '',
+          musicTitle: live.musicTitle || 'Satu Shaf Dibelakangku',
+        };
       });
+
+      const dbItems = (templatesData?.templates || []).map((t) => {
+        const demo = t.demoData || {};
+        const live = apiBySlug.get(t.slug);
+        return {
+          templateId: t.id,
+          slug: t.slug,
+          title: `${demo.groomShort || 'Pengantin'} & ${demo.brideShort || 'Mempelai'}`,
+          groomShort: demo.groomShort || 'Pengantin',
+          brideShort: demo.brideShort || 'Mempelai',
+          eventTitle: demo.eventTitle || 'Walimatul Urus',
+          themeName: t.name,
+          category: t.category || 'Moden',
+          description: t.description || '',
+          style: `${t.id} • ${t.description || t.name}`,
+          dateLabel: demo.dateText || 'Sabtu, 21 Ogos 2028',
+          accent: t.designConfig?.palette?.accent || '#7c0a21',
+          badge: t.id,
+          coverImagePath: t.coverImagePath || '',
+          designConfig: t.designConfig || {},
+          animationConfig: t.animationConfig || {},
+          demoData: demo,
+          musicUrl: live?.musicUrl || demo.musicUrl || '',
+          musicTitle: live?.musicTitle || demo.musicTitle || 'Satu Shaf Dibelakangku',
+        };
+      });
+
+      const merged = new Map(baseItems.map((i) => [i.templateId, i]));
+      for (const dbItem of dbItems) merged.set(dbItem.templateId, dbItem);
+      setCollections(Array.from(merged.values()));
+    });
     return () => {
       active = false;
     };

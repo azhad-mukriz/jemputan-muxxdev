@@ -75,8 +75,11 @@ function MiniCardAccentSvg({ templateId, accent, accentLight }) {
 }
 
 export default function CollectionCard({ item, onPreview }) {
-  const tpl = CARD_TEMPLATES[item.templateId] || CARD_TEMPLATES.WD001;
+  const tpl = item.designConfig?.palette
+    ? { id: item.templateId, palette: item.designConfig.palette }
+    : CARD_TEMPLATES[item.templateId] || CARD_TEMPLATES.WD001;
   const pal = tpl.palette;
+  const hasCoverAsset = Boolean(item.coverImagePath);
 
   return (
     <article className="jk-col-card">
@@ -90,45 +93,56 @@ export default function CollectionCard({ item, onPreview }) {
       >
         <div className="jk-phone-shell">
           <div className="jk-phone-island" aria-hidden="true" />
-          <div
-            className="jk-phone-screen jk-paper-grain"
-            style={{
-              '--card-accent': pal.accent,
-              background: pal.bg,
-              color: pal.text,
-            }}
-          >
+          {hasCoverAsset ? (
+            <div className="jk-phone-screen jk-phone-screen-cover" style={{ background: pal.coverTop || pal.bg }}>
+              <img
+                src={item.coverImagePath}
+                alt={`Muka hadapan kad ${item.templateId} ${item.themeName}`}
+                className="jk-phone-cover-img"
+                loading="lazy"
+              />
+            </div>
+          ) : (
             <div
-              className="jk-mini-arch"
+              className="jk-phone-screen jk-paper-grain"
               style={{
-                borderColor: pal.border,
-                background: pal.surface,
+                '--card-accent': pal.accent,
+                background: pal.bg,
+                color: pal.text,
               }}
             >
-              <MiniCardAccentSvg
-                templateId={item.templateId}
-                accent={pal.accent}
-                accentLight={pal.accentLight}
-              />
-              <span className="jk-mini-eyebrow" style={{ color: pal.accent }}>
-                {item.eventTitle || 'Walimatul Urus'}
-              </span>
-              <span className="jk-mini-names font-script" style={{ color: pal.text }}>
-                {item.groomShort || item.title.split('&')[0]?.trim()}
-                <span className="jk-mini-amp" style={{ color: pal.accent }}>
-                  &amp;
+              <div
+                className="jk-mini-arch"
+                style={{
+                  borderColor: pal.border,
+                  background: pal.surface,
+                }}
+              >
+                <MiniCardAccentSvg
+                  templateId={item.templateId}
+                  accent={pal.accent}
+                  accentLight={pal.accentLight}
+                />
+                <span className="jk-mini-eyebrow" style={{ color: pal.accent }}>
+                  {item.eventTitle || 'Walimatul Urus'}
                 </span>
-                {item.brideShort || item.title.split('&')[1]?.trim()}
-              </span>
-              <span className="jk-mini-divider" style={{ background: pal.accentLight }} />
-              <span className="jk-mini-date" style={{ color: pal.muted }}>
-                {item.dateLabel}
-              </span>
-              <span className="jk-mini-theme" style={{ color: pal.accent }}>
-                {item.themeName}
-              </span>
+                <span className="jk-mini-names font-script" style={{ color: pal.text }}>
+                  {item.groomShort || item.title.split('&')[0]?.trim()}
+                  <span className="jk-mini-amp" style={{ color: pal.accent }}>
+                    &amp;
+                  </span>
+                  {item.brideShort || item.title.split('&')[1]?.trim()}
+                </span>
+                <span className="jk-mini-divider" style={{ background: pal.accentLight }} />
+                <span className="jk-mini-date" style={{ color: pal.muted }}>
+                  {item.dateLabel}
+                </span>
+                <span className="jk-mini-theme" style={{ color: pal.accent }}>
+                  {item.themeName}
+                </span>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </button>
 
