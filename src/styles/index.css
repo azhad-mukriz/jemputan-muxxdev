@@ -3743,3 +3743,691 @@ a {
   object-position: center top;
   display: block;
 }
+
+/* ==========================================================================
+   EXECUTIVE ADMIN DASHBOARD UI REFINEMENT (.adm-*)
+   Warm Alabaster (#FAF9F6) + Deep Burgundy (#721C24) + Champagne Gold (#C5A059)
+   ========================================================================== */
+.adm-shell {
+  min-height: 100vh;
+  background: #faf9f6;
+  color: #18181b;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.adm-container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.adm-topbar-inner {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.adm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm-brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  padding: 2px;
+}
+
+.adm-brand-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #18181b;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.adm-brand-sub {
+  font-size: 0.74rem;
+  color: #71717a;
+}
+
+.adm-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-main {
+  padding: 32px 0 72px;
+}
+
+/* Page Header & Top Action Bar */
+.adm-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.adm-page-title {
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #18181b;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.adm-page-subtitle {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: #71717a;
+}
+
+.adm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Executive Buttons */
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.adm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.adm-btn-primary {
+  background: #721c24;
+  color: #ffffff;
+  border-color: #721c24;
+  box-shadow: 0 1px 2px rgba(114, 28, 36, 0.2);
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+  background: #5b151c;
+  border-color: #5b151c;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(114, 28, 36, 0.22);
+}
+
+.adm-btn-secondary {
+  background: #ffffff;
+  color: #27272a;
+  border-color: #d4d4d8;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.adm-btn-secondary:hover:not(:disabled) {
+  background: #fafafa;
+  border-color: #a1a1aa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.adm-btn-ghost {
+  background: transparent;
+  color: #52525b;
+  border-color: transparent;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+
+.adm-btn-ghost:hover:not(:disabled) {
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+.adm-btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.adm-btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.adm-btn-sm {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+/* Executive KPI Summary Cards (3-Column Grid) */
+.adm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.adm-kpi-card {
+  background: #ffffff;
+  border: 1px solid rgba(228, 228, 231, 0.9);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.adm-kpi-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.adm-kpi-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.adm-kpi-icon-burgundy {
+  background: rgba(114, 28, 36, 0.08);
+  color: #721c24;
+}
+
+.adm-kpi-icon-emerald {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.adm-kpi-icon-gold {
+  background: rgba(197, 160, 89, 0.14);
+  color: #9a7428;
+}
+
+.adm-kpi-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #18181b;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.adm-kpi-sub {
+  font-size: 0.78rem;
+  color: #71717a;
+}
+
+/* Tabs Row */
+.adm-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.adm-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 11px;
+  padding: 4px;
+}
+
+.adm-tab {
+  border: none;
+  background: transparent;
+  color: #52525b;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adm-tab:hover {
+  color: #18181b;
+}
+
+.adm-tab.active {
+  background: #ffffff;
+  color: #721c24;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Polished Table Card & Toolbar */
+.adm-surface-card {
+  background: #ffffff;
+  border: 1px solid rgba(228, 228, 231, 0.9);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.adm-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f4f4f5;
+  background: #ffffff;
+}
+
+.adm-search-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 0 12px;
+  height: 38px;
+  min-width: 260px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.adm-search-input:focus-within {
+  background: #ffffff;
+  border-color: #721c24;
+  box-shadow: 0 0 0 3px rgba(114, 28, 36, 0.1);
+}
+
+.adm-search-input input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: #18181b;
+  width: 100%;
+}
+
+.adm-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.adm-filter-pill {
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  color: #52525b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.adm-filter-pill:hover {
+  border-color: #a1a1aa;
+  color: #18181b;
+}
+
+.adm-filter-pill.active {
+  background: #721c24;
+  border-color: #721c24;
+  color: #ffffff;
+}
+
+/* Executive Data Table */
+.adm-table-wrap {
+  overflow-x: auto;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.adm-table thead th {
+  background: rgba(250, 250, 250, 0.9);
+  color: #71717a;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 13px 20px;
+  border-bottom: 1px solid #e4e4e7;
+  white-space: nowrap;
+}
+
+.adm-table tbody tr {
+  border-bottom: 1px solid #f4f4f5;
+  transition: background 0.12s ease;
+}
+
+.adm-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.adm-table tbody tr:hover {
+  background: rgba(250, 250, 250, 0.85);
+}
+
+.adm-table tbody td {
+  padding: 16px 20px;
+  vertical-align: middle;
+  color: #27272a;
+}
+
+.adm-order-id {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #3f3f46;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.adm-client-name {
+  font-weight: 600;
+  color: #18181b;
+  font-size: 0.88rem;
+}
+
+.adm-client-phone {
+  font-size: 0.76rem;
+  color: #71717a;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-couple-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #18181b;
+  line-height: 1.25;
+}
+
+.adm-couple-slug {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #71717a;
+}
+
+.adm-pkg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #3f3f46;
+  white-space: nowrap;
+}
+
+.adm-pkg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.adm-price-cell {
+  font-weight: 600;
+  color: #18181b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Status Badges */
+.adm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.adm-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.adm-status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.adm-status-progress {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.adm-status-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* Compact Table Row Actions */
+.adm-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.adm-icon-action {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  color: #52525b;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.adm-icon-action:hover {
+  border-color: #a1a1aa;
+  color: #18181b;
+  background: #fafafa;
+}
+
+.adm-icon-action-complete:hover {
+  border-color: #10b981;
+  color: #059669;
+  background: #ecfdf5;
+}
+
+.adm-icon-action-edit:hover {
+  border-color: #721c24;
+  color: #721c24;
+  background: rgba(114, 28, 36, 0.06);
+}
+
+.adm-icon-action-delete:hover {
+  border-color: #fca5a5;
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+/* Polished Executive Modals */
+.adm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.adm-modal-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 740px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+}
+
+.adm-modal-sm {
+  max-width: 460px;
+}
+
+.adm-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f4f4f5;
+}
+
+.adm-modal-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #18181b;
+}
+
+.adm-modal-body {
+  padding: 22px 24px;
+  overflow-y: auto;
+}
+
+.adm-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #f4f4f5;
+  background: #fafafa;
+}
+
+.adm-shell .input:focus,
+.adm-shell .select:focus,
+.adm-shell .textarea:focus {
+  outline: none;
+  border-color: #721c24;
+  box-shadow: 0 0 0 3px rgba(114, 28, 36, 0.12);
+}
+
+/* Alerts & Toast inside Admin */
+.adm-banner-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.84rem;
+  margin-bottom: 18px;
+}
+
+.adm-toast {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.adm-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .adm-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-search-input {
+    width: 100%;
+    min-width: 0;
+  }
+}
