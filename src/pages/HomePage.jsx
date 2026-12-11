@@ -3,19 +3,108 @@ import { Link } from 'react-router-dom';
 import {
   Check,
   ChevronRight,
+  Eye,
   MapPin,
   Menu,
+  MessageCircle,
   MessageSquareHeart,
   Minus,
   Plus,
   Smartphone,
+  Sparkles,
   X,
 } from 'lucide-react';
-import { FAQS, PACKAGES, THEMES } from '../data/weddings.js';
+import { FAQS, THEMES } from '../data/weddings.js';
 import CollectionCard from '../components/CollectionCard.jsx';
 import PreviewModal from '../components/PreviewModal.jsx';
 
 const WHATSAPP_NUMBER = '601164142959';
+
+const INVITATION_PACKAGES = [
+  {
+    id: 'pakej-seri',
+    name: 'PAKEJ SERI',
+    sublabel: 'Lengkap & Ringkas',
+    price: 'RM 30',
+    waPackageLabel: 'Pakej Seri - RM30',
+    featured: false,
+    previewFallbackId: 'WD001',
+    features: [
+      {
+        title: 'Borang RSVP & Ucapan Tetamu',
+        desc: 'Pengesahan kehadiran masa nyata beserta ruang doa dan ucapan.',
+      },
+      {
+        title: 'Direktori Hubungan Keluarga',
+        desc: 'Butang panggilan terus & WhatsApp wakil keluarga pengantin.',
+      },
+      {
+        title: 'Navigasi Lokasi Pintar',
+        desc: 'Integrasi pautan terus ke Google Maps dan Waze ke lokasi majlis.',
+      },
+      {
+        title: 'Simpan Tarikh ke Kalendar',
+        desc: 'Peringatan automatik terus ke Google Calendar & Apple Calendar tetamu.',
+      },
+      {
+        title: 'Kiraan Detik Hari Bahagia',
+        desc: 'Pemasa undur langsung (hari, jam, minit) menuju detik persandingan.',
+      },
+    ],
+  },
+  {
+    id: 'pakej-mahligai',
+    name: 'PAKEJ MAHLIGAI',
+    sublabel: 'Eksklusif & Interaktif',
+    badge: 'Paling Popular',
+    price: 'RM 40',
+    waPackageLabel: 'Pakej Mahligai - RM40',
+    featured: true,
+    previewFallbackId: 'WD003',
+    features: [
+      {
+        title: 'Borang RSVP & Ucapan Tetamu',
+        desc: 'Pengesahan kehadiran masa nyata beserta ruang doa dan ucapan.',
+        subFeature: {
+          title: 'Pilihan Slot Masa Kehadiran',
+          optionalTag: 'Pilihan / Optional',
+          desc: 'Tetamu boleh memilih sesi waktu hadir bagi melancarkan aliran majlis.',
+        },
+      },
+      {
+        title: 'Direktori Hubungan Keluarga',
+        desc: 'Butang panggilan terus & WhatsApp wakil keluarga pengantin.',
+      },
+      {
+        title: 'Navigasi Lokasi Pintar',
+        desc: 'Integrasi pautan terus ke Google Maps dan Waze ke lokasi majlis.',
+      },
+      {
+        title: 'Simpan Tarikh ke Kalendar',
+        desc: 'Peringatan automatik terus ke Google Calendar & Apple Calendar tetamu.',
+      },
+      {
+        title: 'Kiraan Detik Hari Bahagia',
+        desc: 'Pemasa undur langsung menuju detik persandingan.',
+      },
+      {
+        title: 'Lagu Latar Romantik',
+        desc: 'Alunan muzik pilihan automatik sebaik sahaja tetamu membuka sampul kad.',
+        exclusive: true,
+      },
+      {
+        title: 'Galeri Memori Pengantin',
+        desc: 'Paparan koleksi foto pra-perkahwinan eksklusif di dalam kad.',
+        exclusive: true,
+      },
+      {
+        title: 'Salam Kaut Digital (Money Gift)',
+        desc: 'Paparan kod QR DuitNow & nombor akaun bank dengan butang salin pantas.',
+        exclusive: true,
+      },
+    ],
+  },
+];
 
 const NAV_ITEMS = [
   { id: 'home', label: 'HOME', href: '#home' },
@@ -243,48 +332,114 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Price List Section */}
-        <section id="price-list" className="jk-section jk-price-section">
+        {/* Digital Invitation Pricing Packages Section */}
+        <section id="price-list" className="jk-section pkg-section">
           <div className="jk-container">
-            <p className="jk-eyebrow">PACKAGES &amp; PRICING</p>
-            <h2 className="jk-section-title">PRICE LIST</h2>
+            <div className="pkg-header">
+              <p className="pkg-eyebrow">KAD KAHWIN DIGITAL</p>
+              <h2 className="pkg-heading">PILIHAN PAKEJ JEMPUTAN</h2>
+              <p className="pkg-subtitle">
+                Pilih pakej kad kahwin digital yang paling sesuai untuk hari bahagia anda.
+              </p>
+            </div>
 
-            <div className="jk-price-grid">
-              {PACKAGES.map((pkg) => (
-                <div
-                  key={pkg.id}
-                  className={`jk-price-card ${pkg.highlighted ? 'is-featured' : ''}`}
-                >
-                  <div>
-                    <div className="jk-price-top">
-                      <span className="jk-price-tag">{pkg.tag}</span>
-                      <h3 className="jk-price-name">{pkg.name}</h3>
-                      <div className="jk-price-amount">{pkg.price}</div>
-                      <p className="jk-price-desc">{pkg.description}</p>
+            <div className="pkg-grid">
+              {INVITATION_PACKAGES.map((pkg, pkgIdx) => {
+                const previewId =
+                  latestThree[pkgIdx]?.templateId || pkg.previewFallbackId;
+                return (
+                  <article
+                    key={pkg.id}
+                    className={`pkg-card ${pkg.featured ? 'pkg-card-featured' : ''}`}
+                  >
+                    {/* Solid Deep Burgundy Header Banner */}
+                    <div className="pkg-card-banner">
+                      {pkg.badge ? (
+                        <span className="pkg-popular-pill">
+                          <Sparkles size={12} strokeWidth={2.2} />
+                          <span>{pkg.badge}</span>
+                        </span>
+                      ) : (
+                        <span className="pkg-banner-spacer" aria-hidden="true" />
+                      )}
+                      <h3 className="pkg-card-title">{pkg.name}</h3>
+                      <p className="pkg-card-sublabel">{pkg.sublabel}</p>
                     </div>
 
-                    <ul className="jk-price-features">
-                      {pkg.features.map((feat) => (
-                        <li key={feat}>
-                          <Check size={14} className="jk-check-icon" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                    {/* Card Body: Features + Aligned Bottom Action Area */}
+                    <div className="pkg-card-body">
+                      <ul className="pkg-feature-list">
+                        {pkg.features.map((feat) => (
+                          <li
+                            key={feat.title}
+                            className={`pkg-feature-item ${
+                              feat.exclusive ? 'is-exclusive' : ''
+                            }`}
+                          >
+                            <span className="pkg-feature-icon" aria-hidden="true">
+                              <Check size={14} strokeWidth={2.6} />
+                            </span>
+                            <div className="pkg-feature-copy">
+                              <div className="pkg-feature-title-row">
+                                <span className="pkg-feature-title">{feat.title}</span>
+                                {feat.exclusive && (
+                                  <span className="pkg-exclusive-tag">Eksklusif</span>
+                                )}
+                              </div>
+                              <p className="pkg-feature-desc">{feat.desc}</p>
 
-                  <a
-                    href={buildWaLink(
-                      `Hai JomKahwin, saya berminat dengan ${pkg.name} (${pkg.price}) di jomkahwin.muxxdev.com.`
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={pkg.highlighted ? 'jk-btn-solid jk-btn-full' : 'jk-btn-outline jk-btn-full'}
-                  >
-                    ORDER NOW
-                  </a>
-                </div>
-              ))}
+                              {feat.subFeature && (
+                                <div className="pkg-subfeature">
+                                  <div className="pkg-subfeature-title">
+                                    <span>{feat.subFeature.title}</span>
+                                    <span className="pkg-optional-pill">
+                                      {feat.subFeature.optionalTag}
+                                    </span>
+                                  </div>
+                                  <p className="pkg-subfeature-desc">
+                                    {feat.subFeature.desc}
+                                  </p>
+                                </div>
+                              )}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="pkg-card-footer">
+                        <div className="pkg-price-badge" aria-label={`Harga ${pkg.price}`}>
+                          <span className="pkg-price-value">{pkg.price}</span>
+                        </div>
+
+                        <button
+                          type="button"
+                          className="pkg-preview-btn"
+                          onClick={() => setPreviewTemplateId(previewId)}
+                        >
+                          <Eye size={15} strokeWidth={2} />
+                          <span>LIHAT PREVIEW</span>
+                        </button>
+
+                        <a
+                          href={buildWaLink(
+                            `Hai JomKahwin, saya berminat untuk menempah ${pkg.waPackageLabel} di jomkahwin.muxxdev.com.`
+                          )}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={
+                            pkg.featured
+                              ? 'pkg-cta-btn pkg-cta-solid'
+                              : 'pkg-cta-btn pkg-cta-outline'
+                          }
+                        >
+                          <MessageCircle size={16} strokeWidth={2} />
+                          <span>TEMPAH SEKARANG</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
