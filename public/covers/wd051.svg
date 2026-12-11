@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" role="img" aria-label="WD051 Dark Rose Metal Wedding Invitation Cover">
+  <defs>
+    <!-- Obsidian velvet backdrop -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140c10" />
+      <stop offset="50%" stop-color="#0a070a" />
+      <stop offset="100%" stop-color="#12090d" />
+    </linearGradient>
+
+    <!-- Deep crimson mist glow behind roses -->
+    <radialGradient id="crimsonAuraTop" cx="50%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#9e1129" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#4d0815" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0a070a" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="crimsonAuraBot" cx="50%" cy="84%" r="46%">
+      <stop offset="0%" stop-color="#8c0d23" stop-opacity="0.38" />
+      <stop offset="60%" stop-color="#3b0510" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0a070a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brushed chrome metallic gradient -->
+    <linearGradient id="chromeMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e4e7ec" />
+      <stop offset="30%" stop-color="#8e95a0" />
+      <stop offset="55%" stop-color="#f3f4f6" />
+      <stop offset="80%" stop-color="#69707a" />
+      <stop offset="100%" stop-color="#cfd4dc" />
+    </linearGradient>
+
+    <!-- Blood crimson rose petal gradient -->
+    <radialGradient id="roseOuter" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#a6132d" />
+      <stop offset="65%" stop-color="#5e0717" />
+      <stop offset="100%" stop-color="#2b030a" />
+    </radialGradient>
+
+    <radialGradient id="roseMid" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#d41e3c" />
+      <stop offset="65%" stop-color="#7c0a21" />
+      <stop offset="100%" stop-color="#3c040f" />
+    </radialGradient>
+
+    <radialGradient id="roseCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4d6d" />
+      <stop offset="50%" stop-color="#b81432" />
+      <stop offset="100%" stop-color="#590616" />
+    </radialGradient>
+
+    <!-- Dark iron leaf gradient -->
+    <linearGradient id="darkLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a3d45" />
+      <stop offset="55%" stop-color="#1b1c22" />
+      <stop offset="100%" stop-color="#0d0e12" />
+    </linearGradient>
+
+    <!-- Reusable Gothic Rose -->
+    <g id="gothicRose">
+      <!-- Dark serrated metallic leaves -->
+      <path d="M 0 0 C -18 -10, -34 -6, -42 8 C -28 14, -12 10, 0 0 Z" fill="url(#darkLeaf)" stroke="#8e95a0" stroke-width="0.7" />
+      <path d="M 0 0 C 18 -10, 34 -6, 42 8 C 28 14, 12 10, 0 0 Z" fill="url(#darkLeaf)" stroke="#8e95a0" stroke-width="0.7" />
+      <path d="M 0 0 C -10 18, -6 34, 8 42 C 14 28, 10 12, 0 0 Z" fill="url(#darkLeaf)" stroke="#8e95a0" stroke-width="0.6" />
+      <!-- Outer 5 deep velvet petals -->
+      <g>
+        <path d="M 0 0 C -14 -8, -19 -28, 0 -32 C 19 -28, 14 -8, 0 0 Z" fill="url(#roseOuter)" stroke="#c71f3b" stroke-width="0.6" transform="rotate(0)" />
+        <path d="M 0 0 C -14 -8, -19 -28, 0 -32 C 19 -28, 14 -8, 0 0 Z" fill="url(#roseOuter)" stroke="#c71f3b" stroke-width="0.6" transform="rotate(72)" />
+        <path d="M 0 0 C -14 -8, -19 -28, 0 -32 C 19 -28, 14 -8, 0 0 Z" fill="url(#roseOuter)" stroke="#c71f3b" stroke-width="0.6" transform="rotate(144)" />
+        <path d="M 0 0 C -14 -8, -19 -28, 0 -32 C 19 -28, 14 -8, 0 0 Z" fill="url(#roseOuter)" stroke="#c71f3b" stroke-width="0.6" transform="rotate(216)" />
+        <path d="M 0 0 C -14 -8, -19 -28, 0 -32 C 19 -28, 14 -8, 0 0 Z" fill="url(#roseOuter)" stroke="#c71f3b" stroke-width="0.6" transform="rotate(288)" />
+      </g>
+      <!-- Mid 5 crimson petals -->
+      <g>
+        <path d="M 0 0 C -10 -7, -14 -21, 0 -24 C 14 -21, 10 -7, 0 0 Z" fill="url(#roseMid)" stroke="#f05a76" stroke-width="0.45" transform="rotate(36)" />
+        <path d="M 0 0 C -10 -7, -14 -21, 0 -24 C 14 -21, 10 -7, 0 0 Z" fill="url(#roseMid)" stroke="#f05a76" stroke-width="0.45" transform="rotate(108)" />
+        <path d="M 0 0 C -10 -7, -14 -21, 0 -24 C 14 -21, 10 -7, 0 0 Z" fill="url(#roseMid)" stroke="#f05a76" stroke-width="0.45" transform="rotate(180)" />
+        <path d="M 0 0 C -10 -7, -14 -21, 0 -24 C 14 -21, 10 -7, 0 0 Z" fill="url(#roseMid)" stroke="#f05a76" stroke-width="0.45" transform="rotate(252)" />
+        <path d="M 0 0 C -10 -7, -14 -21, 0 -24 C 14 -21, 10 -7, 0 0 Z" fill="url(#roseMid)" stroke="#f05a76" stroke-width="0.45" transform="rotate(324)" />
+      </g>
+      <!-- Inner rose spiral -->
+      <path d="M 0 0 C -6 -5, -8 -13, 0 -15 C 8 -13, 6 -5, 0 0 Z" fill="url(#roseCore)" transform="rotate(15)" />
+      <path d="M 0 0 C -6 -5, -8 -13, 0 -15 C 8 -13, 6 -5, 0 0 Z" fill="url(#roseCore)" transform="rotate(135)" />
+      <path d="M 0 0 C -6 -5, -8 -13, 0 -15 C 8 -13, 6 -5, 0 0 Z" fill="url(#roseCore)" transform="rotate(255)" />
+      <circle cx="0" cy="0" r="3.2" fill="#2a030a" stroke="#ff6b86" stroke-width="0.7" />
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="360" height="640" fill="url(#bgGrad)" />
+  <rect width="360" height="640" fill="url(#crimsonAuraTop)" />
+  <rect width="360" height="640" fill="url(#crimsonAuraBot)" />
+
+  <!-- Subtle diagonal metal mesh lines -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="0.8">
+    <line x1="0" y1="120" x2="360" y2="0" />
+    <line x1="0" y1="320" x2="360" y2="200" />
+    <line x1="0" y1="520" x2="360" y2="400" />
+    <line x1="0" y1="0" x2="360" y2="120" />
+    <line x1="0" y1="400" x2="360" y2="520" />
+  </g>
+
+  <!-- Outer Gothic Pointed-Arch Chrome Frame -->
+  <path
+    d="M 22 612 L 22 152 C 22 92, 108 54, 180 20 C 252 54, 338 92, 338 152 L 338 612 Z"
+    fill="none"
+    stroke="url(#chromeMetal)"
+    stroke-width="1.8"
+    opacity="0.88"
+  />
+  <!-- Inner Crimson-Chrome Gothic Arch -->
+  <path
+    d="M 32 602 L 32 158 C 32 104, 112 68, 180 34 C 248 68, 328 104, 328 158 L 328 602 Z"
+    fill="none"
+    stroke="#b81d38"
+    stroke-width="1"
+    opacity="0.72"
+  />
+
+  <!-- Metallic Rock-Metal Corner Spikes & Studs -->
+  <g fill="url(#chromeMetal)" opacity="0.9">
+    <!-- Apex Gothic Spire -->
+    <polygon points="180,6 185,22 180,32 175,22" />
+    <polygon points="164,26 180,21 196,26 180,29" opacity="0.7" />
+    <!-- Bottom Left & Right Metal Corner Spikes -->
+    <polygon points="14,612 28,604 28,618" />
+    <polygon points="346,612 332,604 332,618" />
+    <circle cx="32" cy="596" r="2.5" />
+    <circle cx="328" cy="596" r="2.5" />
+  </g>
+
+  <!-- Thorny Metallic Vines (Top Arch) -->
+  <g fill="none" stroke="url(#chromeMetal)" stroke-width="1.35" stroke-linecap="round" opacity="0.85">
+    <path d="M 48 148 C 76 106, 126 84, 180 86 C 234 84, 284 106, 312 148" />
+    <!-- Sharp thorns along top vine -->
+    <path d="M 78 118 L 71 108 M 106 99 L 102 88 M 138 89 L 136 78" />
+    <path d="M 282 118 L 289 108 M 254 99 L 258 88 M 222 89 L 224 78" />
+  </g>
+
+  <!-- Top Gothic Rose Crest -->
+  <use href="#gothicRose" transform="translate(124, 102) scale(0.76) rotate(-18)" />
+  <use href="#gothicRose" transform="translate(236, 102) scale(0.76) rotate(18)" />
+  <use href="#gothicRose" transform="translate(180, 92) scale(1.08)" />
+
+  <!-- Falling Dark Crimson Petals -->
+  <g opacity="0.82">
+    <path d="M 64 218 C 70 222, 72 230, 66 236 C 60 232, 58 224, 64 218 Z" fill="#b81d38" />
+    <path d="M 294 246 C 300 250, 302 258, 296 264 C 290 260, 288 252, 294 246 Z" fill="#8f1128" />
+    <path d="M 52 438 C 58 442, 60 450, 54 456 C 48 452, 46 444, 52 438 Z" fill="#9e152d" />
+    <path d="M 306 416 C 312 420, 314 428, 308 434 C 302 430, 300 422, 306 416 Z" fill="#c71f3b" />
+  </g>
+
+  <!-- Metallic Chrome Starlight Sparkles -->
+  <g fill="#e5e7eb" opacity="0.85">
+    <path d="M 78 186 L 80 192 L 86 194 L 80 196 L 78 202 L 76 196 L 70 194 L 76 192 Z" />
+    <path d="M 284 176 L 285.5 181 L 290.5 182.5 L 285.5 184 L 284 189 L 282.5 184 L 277.5 182.5 L 282.5 181 Z" />
+    <path d="M 272 476 L 273.5 480 L 277.5 481.5 L 273.5 483 L 272 487 L 270.5 483 L 266.5 481.5 L 270.5 480 Z" />
+  </g>
+
+  <!-- Editorial Gothic Typography -->
+  <text
+    x="180"
+    y="214"
+    text-anchor="middle"
+    fill="#c9ced6"
+    font-family="Montserrat, sans-serif"
+    font-size="9.5"
+    font-weight="600"
+    letter-spacing="4.2"
+  >WALIMATUL URUS</text>
+
+  <!-- Thin Chrome Sword-Line Divider -->
+  <g>
+    <line x1="106" y1="229" x2="168" y2="229" stroke="url(#chromeMetal)" stroke-width="0.9" opacity="0.75" />
+    <polygon points="180,224 185,229 180,234 175,229" fill="#b81d38" stroke="#d4d8df" stroke-width="0.6" />
+    <line x1="192" y1="229" x2="254" y2="229" stroke="url(#chromeMetal)" stroke-width="0.9" opacity="0.75" />
+  </g>
+
+  <!-- Groom Name -->
+  <text
+    x="180"
+    y="292"
+    text-anchor="middle"
+    fill="#f5eff1"
+    font-family="'Playfair Display', Georgia, serif"
+    font-size="40"
+    font-weight="700"
+    letter-spacing="1.5"
+  >Raiyan</text>
+
+  <!-- Crimson Ampersand -->
+  <text
+    x="180"
+    y="336"
+    text-anchor="middle"
+    fill="#d41e3c"
+    font-family="'Great Vibes', 'Playfair Display', serif"
+    font-size="36"
+  >&amp;</text>
+
+  <!-- Bride Name -->
+  <text
+    x="180"
+    y="386"
+    text-anchor="middle"
+    fill="#f5eff1"
+    font-family="'Playfair Display', Georgia, serif"
+    font-size="40"
+    font-weight="700"
+    letter-spacing="1.5"
+  >Elena</text>
+
+  <!-- Chrome Ornamental Bar -->
+  <g>
+    <line x1="92" y1="416" x2="268" y2="416" stroke="#b81d38" stroke-width="0.9" opacity="0.7" />
+    <polygon points="180,411 187,416 180,421 173,416" fill="url(#chromeMetal)" />
+  </g>
+
+  <!-- Date & Venue -->
+  <text
+    x="180"
+    y="446"
+    text-anchor="middle"
+    fill="#e4d6da"
+    font-family="Montserrat, sans-serif"
+    font-size="10.5"
+    font-weight="600"
+    letter-spacing="2.4"
+  >SABTU · 25 NOVEMBER 2028</text>
+
+  <text
+    x="180"
+    y="468"
+    text-anchor="middle"
+    fill="#a8939a"
+    font-family="Montserrat, sans-serif"
+    font-size="9.5"
+    font-weight="500"
+    letter-spacing="1.2"
+  >The Ruang Glass, Kuala Lumpur</text>
+
+  <!-- Bottom Thorny Vine & Gothic Rose Cluster -->
+  <g fill="none" stroke="url(#chromeMetal)" stroke-width="1.35" stroke-linecap="round" opacity="0.82">
+    <path d="M 52 536 C 92 562, 134 574, 180 572 C 226 574, 268 562, 308 536" />
+    <path d="M 88 556 L 82 567 M 126 568 L 122 579 M 272 556 L 278 567 M 234 568 L 238 579" />
+  </g>
+  <use href="#gothicRose" transform="translate(116, 558) scale(0.72) rotate(22)" />
+  <use href="#gothicRose" transform="translate(244, 558) scale(0.72) rotate(-22)" />
+  <use href="#gothicRose" transform="translate(180, 566) scale(1.02) rotate(180)" />
+</svg>

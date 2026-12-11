@@ -14,6 +14,7 @@ const PARTICLES = [
 
 const PARTICLE_COLORS = {
   'rose-petal': '#f2b8b4',
+  'crimson-petal': '#b81d38',
   'white-petal': '#ffffff',
   'lilac-petal': '#d5c0ee',
   'blue-petal': '#bed6ec',
@@ -106,6 +107,46 @@ function DynamicParticles({ particle, color, softColor }) {
 
 function DynamicFrame({ layout, color, softColor, isOpen, shimmerId }) {
   const drawTransition = { duration: 1.4, ease: [0.22, 1, 0.36, 1] };
+
+  if (layout === 'gothic-metal') {
+    const outerD = 'M 20 616 L 20 150 C 20 92, 108 52, 180 18 C 252 52, 340 92, 340 150 L 340 616 Z';
+    const innerD = 'M 30 606 L 30 156 C 30 104, 112 66, 180 32 C 248 66, 330 104, 330 156 L 330 606 Z';
+    return (
+      <g>
+        <motion.path
+          d={outerD}
+          fill="none"
+          stroke={softColor}
+          strokeWidth="1.7"
+          initial={{ pathLength: 0, opacity: 0.25 }}
+          animate={{ pathLength: isOpen ? 1 : 0.85, opacity: 0.85 }}
+          transition={drawTransition}
+        />
+        <motion.path
+          d={innerD}
+          fill="none"
+          stroke={color}
+          strokeWidth="1"
+          initial={{ pathLength: 0, opacity: 0.2 }}
+          animate={{ pathLength: isOpen ? 1 : 0.8, opacity: 0.72 }}
+          transition={{ ...drawTransition, delay: 0.15 }}
+        />
+        <motion.path
+          d={outerD}
+          fill="none"
+          stroke={`url(#${shimmerId})`}
+          strokeWidth="2.4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: [0, 0.85, 0] }}
+          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        {/* Gothic apex spire & bottom metallic corner spikes */}
+        <polygon points="180,6 185,20 180,30 175,20" fill={softColor} opacity="0.9" />
+        <polygon points="12,616 26,608 26,622" fill={softColor} opacity="0.85" />
+        <polygon points="348,616 334,608 334,622" fill={softColor} opacity="0.85" />
+      </g>
+    );
+  }
 
   if (layout === 'islamic-mihrab') {
     const d = 'M 24 614 L 24 166 C 24 102, 118 64, 180 28 C 242 64, 336 102, 336 166 L 336 614 Z';
@@ -400,7 +441,86 @@ export default function DynamicTemplateOrnament({
           </linearGradient>
         </defs>
 
-        {motif === 'fairy-lights' ? (
+        {motif === 'dark-rose-metal' ? (
+          <g>
+            {/* Thorny metallic top & bottom vines */}
+            <path
+              d="M 42 138 C 74 96, 126 76, 180 78 C 234 76, 286 96, 318 138"
+              fill="none"
+              stroke={softColor}
+              strokeWidth="1.2"
+              opacity="0.72"
+            />
+            <path
+              d="M 74 108 L 67 98 M 112 88 L 108 77 M 286 108 L 293 98 M 248 88 L 252 77"
+              fill="none"
+              stroke={softColor}
+              strokeWidth="1.1"
+              opacity="0.78"
+            />
+            <motion.g
+              animate={{ rotate: [-sway * 0.7, sway * 0.7, -sway * 0.7] }}
+              transition={{ duration: 6.4, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ originX: '180px', originY: '82px' }}
+            >
+              {[128, 180, 232].map((cx, idx) => {
+                const cy = idx === 1 ? 82 : 94;
+                const s = idx === 1 ? 0.92 : 0.66;
+                return (
+                  <g key={cx} transform={`translate(${cx}, ${cy}) scale(${s})`}>
+                    {[0, 72, 144, 216, 288].map((deg) => (
+                      <path
+                        key={deg}
+                        d="M 0 0 C -11 -7, -15 -22, 0 -25 C 15 -22, 11 -7, 0 0 Z"
+                        transform={`rotate(${deg})`}
+                        fill={color}
+                        fillOpacity="0.86"
+                        stroke={softColor}
+                        strokeWidth="0.45"
+                        strokeOpacity="0.5"
+                      />
+                    ))}
+                    <circle cx="0" cy="0" r="3" fill="#2a030a" stroke="#ff6b86" strokeWidth="0.6" />
+                  </g>
+                );
+              })}
+            </motion.g>
+            <path
+              d="M 46 544 C 92 572, 136 582, 180 580 C 224 582, 268 572, 314 544"
+              fill="none"
+              stroke={softColor}
+              strokeWidth="1.2"
+              opacity="0.68"
+            />
+            <motion.g
+              animate={{ rotate: [sway * 0.6, -sway * 0.6, sway * 0.6] }}
+              transition={{ duration: 6.8, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ originX: '180px', originY: '574px' }}
+            >
+              {[124, 180, 236].map((cx, idx) => {
+                const cy = idx === 1 ? 574 : 562;
+                const s = idx === 1 ? 0.88 : 0.62;
+                return (
+                  <g key={`b-${cx}`} transform={`translate(${cx}, ${cy}) scale(${s})`}>
+                    {[0, 72, 144, 216, 288].map((deg) => (
+                      <path
+                        key={deg}
+                        d="M 0 0 C -11 -7, -15 -22, 0 -25 C 15 -22, 11 -7, 0 0 Z"
+                        transform={`rotate(${deg})`}
+                        fill={color}
+                        fillOpacity="0.82"
+                        stroke={softColor}
+                        strokeWidth="0.45"
+                        strokeOpacity="0.48"
+                      />
+                    ))}
+                    <circle cx="0" cy="0" r="2.8" fill="#2a030a" stroke="#ff6b86" strokeWidth="0.6" />
+                  </g>
+                );
+              })}
+            </motion.g>
+          </g>
+        ) : motif === 'fairy-lights' ? (
           <g>
             <path d="M 0 44 Q 180 116 360 44" fill="none" stroke={softColor} strokeWidth="1" />
             {[36, 84, 132, 180, 228, 276, 324].map((x, idx) => {
