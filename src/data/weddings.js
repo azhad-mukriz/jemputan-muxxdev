@@ -286,24 +286,24 @@ export const THEMES = [
 
 export const FAQS = [
   {
-    q: 'Berapa lama tempoh siap untuk satu kad jemputan digital?',
-    a: 'Kad jemputan digital anda biasanya siap dalam tempoh kurang daripada 24 jam selepas semua maklumat majlis lengkap diterima melalui WhatsApp.',
+    q: 'How long does it take to prepare a digital wedding invitation?',
+    a: 'Your digital wedding invitation is typically ready within 24 hours after we receive all your complete event details via WhatsApp.',
   },
   {
-    q: 'Bolehkah saya menukar maklumat seperti masa atau lokasi selepas kad siap?',
-    a: 'Ya, perubahan kecil seperti waktu majlis, pautan lokasi Waze/Google Maps, atau ejaan nama adalah percuma sepanjang tempoh aktif kad anda.',
+    q: 'Can I update details such as the event time or venue after the card is ready?',
+    a: 'Yes! Minor updates such as event times, Waze/Google Maps location links, or name spelling corrections are free throughout your card’s active period.',
   },
   {
-    q: 'Bagaimana tetamu mengisi RSVP dan di mana saya boleh menyemak senarai kehadiran?',
-    a: 'Tetamu hanya perlu klik butang RSVP terus pada kad digital mereka. Anda boleh menyemak jumlah kehadiran, ucapan tetamu, dan mengeksport senarai ke Excel/CSV melalui papan pemuka kami.',
+    q: 'How do guests submit their RSVP and where can I check the attendance list?',
+    a: 'Guests simply tap the RSVP button directly inside your digital invitation. You can track confirmed attendance, read guest wishes, and export the list to Excel/CSV anytime.',
   },
   {
-    q: 'Adakah tetamu perlu memuat turun sebarang aplikasi untuk membuka kad?',
-    a: 'Tidak perlu. Kad digital JomKahwin dibuka terus di pelayar telefon pintar (WhatsApp, Safari, Chrome) dengan pantas dan mesra semua saiz skrin.',
+    q: 'Do guests need to download any app to open the invitation?',
+    a: 'No app is required. JomKahwin digital invitations open smoothly in any mobile browser (WhatsApp, Safari, Chrome) and adapt cleanly to all screen sizes.',
   },
   {
-    q: 'Berapa lama pautan kad digital akan kekal aktif?',
-    a: 'Tempoh aktif bergantung pada pakej pilihan anda — 3 bulan untuk Pakej Seri, 6 bulan untuk Pakej Mahligai, dan 12 bulan untuk Pakej Diraja.',
+    q: 'How long will my digital invitation link stay active?',
+    a: 'Your invitation link stays active for 3 months with Pakej Seri and 6 months with Pakej Mahligai, giving plenty of time for guests to revisit memories and wishes.',
   },
 ];
 
