@@ -551,7 +551,7 @@ export default function HomePage() {
               <span className="jk-logo-kahwin">KAHWIN.</span>
             </span>
             <p className="jk-footer-copy">
-              &copy; {new Date().getFullYear()} <strong>jomkahwin.muxxdev.com</strong> &middot;
+              &copy; {new Date().getFullYear()} <strong>jomkahwin.com</strong> &middot;
               Celebrate Love, Digitally.
             </p>
           </div>
