@@ -24,82 +24,82 @@ const INVITATION_PACKAGES = [
   {
     id: 'pakej-seri',
     name: 'PAKEJ SERI',
-    sublabel: 'Lengkap & Ringkas',
+    sublabel: 'Complete & Simple',
     price: 'RM 30',
     waPackageLabel: 'Pakej Seri - RM30',
     featured: false,
     previewFallbackId: 'WD001',
     features: [
       {
-        title: 'Borang RSVP & Ucapan Tetamu',
-        desc: 'Pengesahan kehadiran masa nyata beserta ruang doa dan ucapan.',
+        title: 'RSVP Form & Guest Wishes',
+        desc: 'Real-time attendance confirmation with a dedicated space for prayers and wishes.',
       },
       {
-        title: 'Direktori Hubungan Keluarga',
-        desc: 'Butang panggilan terus & WhatsApp wakil keluarga pengantin.',
+        title: 'Family Contact Directory',
+        desc: 'One-tap direct call & WhatsApp buttons for family representatives.',
       },
       {
-        title: 'Navigasi Lokasi Pintar',
-        desc: 'Integrasi pautan terus ke Google Maps dan Waze ke lokasi majlis.',
+        title: 'Smart Venue Navigation',
+        desc: 'Direct link integration to Google Maps and Waze for effortless directions.',
       },
       {
-        title: 'Simpan Tarikh ke Kalendar',
-        desc: 'Peringatan automatik terus ke Google Calendar & Apple Calendar tetamu.',
+        title: 'Save the Date to Calendar',
+        desc: 'Automatic reminders synced straight to guests’ Google & Apple Calendars.',
       },
       {
-        title: 'Kiraan Detik Hari Bahagia',
-        desc: 'Pemasa undur langsung (hari, jam, minit) menuju detik persandingan.',
+        title: 'Live Wedding Countdown',
+        desc: 'Real-time countdown timer (days, hours, minutes) to your celebration.',
       },
     ],
   },
   {
     id: 'pakej-mahligai',
     name: 'PAKEJ MAHLIGAI',
-    sublabel: 'Eksklusif & Interaktif',
-    badge: 'Paling Popular',
+    sublabel: 'Exclusive & Interactive',
+    badge: 'Most Popular',
     price: 'RM 40',
     waPackageLabel: 'Pakej Mahligai - RM40',
     featured: true,
     previewFallbackId: 'WD003',
     features: [
       {
-        title: 'Borang RSVP & Ucapan Tetamu',
-        desc: 'Pengesahan kehadiran masa nyata beserta ruang doa dan ucapan.',
+        title: 'RSVP Form & Guest Wishes',
+        desc: 'Real-time attendance confirmation with a dedicated space for prayers and wishes.',
         subFeature: {
-          title: 'Pilihan Slot Masa Kehadiran',
-          optionalTag: 'Pilihan / Optional',
-          desc: 'Tetamu boleh memilih sesi waktu hadir bagi melancarkan aliran majlis.',
+          title: 'Attendance Time-Slot Selection',
+          optionalTag: 'Optional',
+          desc: 'Let guests select their arrival session for a smoother event flow.',
         },
       },
       {
-        title: 'Direktori Hubungan Keluarga',
-        desc: 'Butang panggilan terus & WhatsApp wakil keluarga pengantin.',
+        title: 'Family Contact Directory',
+        desc: 'One-tap direct call & WhatsApp buttons for family representatives.',
       },
       {
-        title: 'Navigasi Lokasi Pintar',
-        desc: 'Integrasi pautan terus ke Google Maps dan Waze ke lokasi majlis.',
+        title: 'Smart Venue Navigation',
+        desc: 'Direct link integration to Google Maps and Waze for effortless directions.',
       },
       {
-        title: 'Simpan Tarikh ke Kalendar',
-        desc: 'Peringatan automatik terus ke Google Calendar & Apple Calendar tetamu.',
+        title: 'Save the Date to Calendar',
+        desc: 'Automatic reminders synced straight to guests’ Google & Apple Calendars.',
       },
       {
-        title: 'Kiraan Detik Hari Bahagia',
-        desc: 'Pemasa undur langsung menuju detik persandingan.',
+        title: 'Live Wedding Countdown',
+        desc: 'Real-time countdown timer leading up to your celebration.',
       },
       {
-        title: 'Lagu Latar Romantik',
-        desc: 'Alunan muzik pilihan automatik sebaik sahaja tetamu membuka sampul kad.',
+        title: 'Romantic Background Music',
+        desc: 'Auto-playing curated soundtrack the moment guests open the envelope.',
         exclusive: true,
       },
       {
-        title: 'Galeri Memori Pengantin',
-        desc: 'Paparan koleksi foto pra-perkahwinan eksklusif di dalam kad.',
+        title: 'Couple Photo Gallery',
+        desc: 'Dedicated showcase for your pre-wedding photos inside the invitation.',
         exclusive: true,
       },
       {
-        title: 'Salam Kaut Digital (Money Gift)',
-        desc: 'Paparan kod QR DuitNow & nombor akaun bank dengan butang salin pantas.',
+        title: 'Digital Money Gift (Salam Kaut)',
+        desc: 'DuitNow QR code & bank account details with one-tap copy.',
         exclusive: true,
       },
     ],
@@ -336,10 +336,10 @@ export default function HomePage() {
         <section id="price-list" className="jk-section pkg-section">
           <div className="jk-container">
             <div className="pkg-header">
-              <p className="pkg-eyebrow">KAD KAHWIN DIGITAL</p>
-              <h2 className="pkg-heading">PILIHAN PAKEJ JEMPUTAN</h2>
+              <p className="pkg-eyebrow">DIGITAL INVITATIONS</p>
+              <h2 className="pkg-heading">INVITATION PACKAGES</h2>
               <p className="pkg-subtitle">
-                Pilih pakej kad kahwin digital yang paling sesuai untuk hari bahagia anda.
+                Choose the digital wedding invitation package that best fits your special day.
               </p>
             </div>
 
@@ -356,7 +356,7 @@ export default function HomePage() {
                     <div className="pkg-card-banner">
                       {pkg.badge ? (
                         <span className="pkg-popular-pill">
-                          <Sparkles size={12} strokeWidth={2.2} />
+                          <Sparkles size={11} strokeWidth={2.2} />
                           <span>{pkg.badge}</span>
                         </span>
                       ) : (
@@ -377,13 +377,13 @@ export default function HomePage() {
                             }`}
                           >
                             <span className="pkg-feature-icon" aria-hidden="true">
-                              <Check size={14} strokeWidth={2.6} />
+                              <Check size={12} strokeWidth={2.6} />
                             </span>
                             <div className="pkg-feature-copy">
                               <div className="pkg-feature-title-row">
                                 <span className="pkg-feature-title">{feat.title}</span>
                                 {feat.exclusive && (
-                                  <span className="pkg-exclusive-tag">Eksklusif</span>
+                                  <span className="pkg-exclusive-tag">Exclusive</span>
                                 )}
                               </div>
                               <p className="pkg-feature-desc">{feat.desc}</p>
@@ -407,7 +407,7 @@ export default function HomePage() {
                       </ul>
 
                       <div className="pkg-card-footer">
-                        <div className="pkg-price-badge" aria-label={`Harga ${pkg.price}`}>
+                        <div className="pkg-price-badge" aria-label={`Price ${pkg.price}`}>
                           <span className="pkg-price-value">{pkg.price}</span>
                         </div>
 
@@ -416,13 +416,13 @@ export default function HomePage() {
                           className="pkg-preview-btn"
                           onClick={() => setPreviewTemplateId(previewId)}
                         >
-                          <Eye size={15} strokeWidth={2} />
-                          <span>LIHAT PREVIEW</span>
+                          <Eye size={14} strokeWidth={2} />
+                          <span>VIEW PREVIEW</span>
                         </button>
 
                         <a
                           href={buildWaLink(
-                            `Hai JomKahwin, saya berminat untuk menempah ${pkg.waPackageLabel} di jomkahwin.muxxdev.com.`
+                            `Hi JomKahwin, I would like to order ${pkg.waPackageLabel} at jomkahwin.muxxdev.com.`
                           )}
                           target="_blank"
                           rel="noreferrer"
@@ -432,8 +432,8 @@ export default function HomePage() {
                               : 'pkg-cta-btn pkg-cta-outline'
                           }
                         >
-                          <MessageCircle size={16} strokeWidth={2} />
-                          <span>TEMPAH SEKARANG</span>
+                          <MessageCircle size={14} strokeWidth={2} />
+                          <span>ORDER NOW</span>
                         </a>
                       </div>
                     </div>
