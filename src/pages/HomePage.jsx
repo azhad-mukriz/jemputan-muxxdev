@@ -281,7 +281,7 @@ export default function HomePage() {
               </p>
 
               <p className="jk-hero-meta">
-                TIMELESS DESIGN &middot; DIGITAL INVITATIONS &middot; MADE WITH LOVE
+                DIGITAL INVITATIONS &middot; MADE WITH LOVE
               </p>
 
               <div className="jk-hero-actions">
