@@ -3864,5 +3864,629 @@
     },
     "status": "active",
     "sortOrder": 51
+  },
+  {
+    "id": "WD052",
+    "slug": "yassine-samya",
+    "name": "Grand Marble Chandelier 3D",
+    "category": "Mewah",
+    "description": "3D cinematic marble staircase walkthrough with crystal chandeliers, scalloped lace envelope & embossed gold monogram card.",
+    "coverImagePath": "/scenes/wd052.jpg",
+    "previewImagePath": "/scenes/wd052.jpg",
+    "designConfig": {
+      "layout": "arch",
+      "motif": "minimal-botanical",
+      "openingStyle": "lace-3d",
+      "scene3dImage": "/scenes/wd052.jpg",
+      "fonts": {
+        "display": "Cormorant Garamond",
+        "script": "Great Vibes",
+        "body": "Montserrat"
+      },
+      "palette": {
+        "bg": "#faf7f2",
+        "surface": "#fffdf9",
+        "coverTop": "#f3ede3",
+        "coverBottom": "#faf6ef",
+        "text": "#1a1614",
+        "muted": "#7a6f66",
+        "accent": "#1a1614",
+        "accentLight": "#c4a265",
+        "border": "rgba(196,162,101,0.38)",
+        "sealBg": "#c4a265",
+        "sealRing": "#ede0c4",
+        "sealText": "#ffffff"
+      }
+    },
+    "animationConfig": {
+      "motion": "gentle-sway",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "yassine-samya",
+      "templateId": "WD052",
+      "themeName": "Grand Marble Chandelier 3D",
+      "themeStyle": "WD052 • 3D cinematic marble staircase walkthrough with crystal chandeliers, scalloped lace envelope & embossed gold monogram card.",
+      "themeAccent": "#1a1614",
+      "badge": "WD052",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Yassine",
+      "brideShort": "Samya",
+      "groomFull": "Yassine Hakim bin Abdullah",
+      "brideFull": "Samya Aleeya binti Ahmad",
+      "hosts": "Keluarga Yassine & Keluarga Samya",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami.",
+      "isoDate": "2028-12-16T16:00:00+08:00",
+      "dateText": "Sabtu, 16 Disember 2028",
+      "hijriText": "",
+      "timeText": "4:00 Petang – 10:00 Malam",
+      "venueName": "The Majestic Ballroom, Kuala Lumpur",
+      "venueAddress": "The Majestic Ballroom, Kuala Lumpur, Malaysia",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Majestic%20Ballroom%2C%20Kuala%20Lumpur",
+      "wazeUrl": "https://waze.com/ul?q=The%20Majestic%20Ballroom%2C%20Kuala%20Lumpur",
+      "schedule": [
+        {
+          "time": "18:00",
+          "title": "Ketibaan Tetamu & Sesi Bergambar"
+        },
+        {
+          "time": "19:30",
+          "title": "Perarakan Masuk Pengantin & Bacaan Doa"
+        },
+        {
+          "time": "20:30",
+          "title": "Jamuan Makan & Memotong Kek"
+        },
+        {
+          "time": "22:30",
+          "title": "Majlis Bersurai"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Majlis Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Grand Marble Chandelier 3D"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Yassine & Samya"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Wakil Keluarga Yassine",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Yassine (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Yassine & Samya",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "yassine-samya-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Yassine & Samya! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 52
+  },
+  {
+    "id": "WD053",
+    "slug": "hakim-inara",
+    "name": "Château Conservatory 3D",
+    "category": "Bunga",
+    "description": "3D Parisian glasshouse botanical corridor draped in white orchids & sunlit marble with lace-pearl envelope opening.",
+    "coverImagePath": "/scenes/wd053.jpg",
+    "previewImagePath": "/scenes/wd053.jpg",
+    "designConfig": {
+      "layout": "arch",
+      "motif": "minimal-botanical",
+      "openingStyle": "lace-3d",
+      "scene3dImage": "/scenes/wd053.jpg",
+      "fonts": {
+        "display": "Cormorant Garamond",
+        "script": "Great Vibes",
+        "body": "Montserrat"
+      },
+      "palette": {
+        "bg": "#f7faf8",
+        "surface": "#ffffff",
+        "coverTop": "#ebf1ed",
+        "coverBottom": "#f7faf8",
+        "text": "#1d2621",
+        "muted": "#607368",
+        "accent": "#354b3e",
+        "accentLight": "#c5a667",
+        "border": "rgba(53,75,62,0.28)",
+        "sealBg": "#354b3e",
+        "sealRing": "#e5d4a8",
+        "sealText": "#ffffff"
+      }
+    },
+    "animationConfig": {
+      "motion": "gentle-sway",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "hakim-inara",
+      "templateId": "WD053",
+      "themeName": "Château Conservatory 3D",
+      "themeStyle": "WD053 • 3D Parisian glasshouse botanical corridor draped in white orchids & sunlit marble with lace-pearl envelope opening.",
+      "themeAccent": "#354b3e",
+      "badge": "WD053",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Hakim",
+      "brideShort": "Inara",
+      "groomFull": "Muhammad Hakim Danial bin Rashid",
+      "brideFull": "Inara Sofea binti Kamaruddin",
+      "hosts": "Keluarga Hakim & Keluarga Inara",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami.",
+      "isoDate": "2028-12-23T11:30:00+08:00",
+      "dateText": "Sabtu, 23 Disember 2028",
+      "hijriText": "",
+      "timeText": "11:30 Pagi – 4:00 Petang",
+      "venueName": "Glasshouse Seputeh, Kuala Lumpur",
+      "venueAddress": "Glasshouse Seputeh, Kuala Lumpur, Malaysia",
+      "googleMapsUrl": "https://maps.google.com/?q=Glasshouse%20Seputeh%2C%20Kuala%20Lumpur",
+      "wazeUrl": "https://waze.com/ul?q=Glasshouse%20Seputeh%2C%20Kuala%20Lumpur",
+      "schedule": [
+        {
+          "time": "18:00",
+          "title": "Ketibaan Tetamu & Sesi Bergambar"
+        },
+        {
+          "time": "19:30",
+          "title": "Perarakan Masuk Pengantin & Bacaan Doa"
+        },
+        {
+          "time": "20:30",
+          "title": "Jamuan Makan & Memotong Kek"
+        },
+        {
+          "time": "22:30",
+          "title": "Majlis Bersurai"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Majlis Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Château Conservatory 3D"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Hakim & Inara"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Wakil Keluarga Hakim",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Hakim (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Hakim & Inara",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "hakim-inara-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Hakim & Inara! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 53
+  },
+  {
+    "id": "WD054",
+    "slug": "idris-humaira",
+    "name": "Alhambra Palace Gold 3D",
+    "category": "Islamik",
+    "description": "3D Andalusian Moorish arch colonnade with glowing brass lanterns, emerald-gold lace envelope & Bismillah elegance.",
+    "coverImagePath": "/scenes/wd054.jpg",
+    "previewImagePath": "/scenes/wd054.jpg",
+    "designConfig": {
+      "layout": "arch",
+      "motif": "minimal-botanical",
+      "openingStyle": "lace-3d",
+      "scene3dImage": "/scenes/wd054.jpg",
+      "fonts": {
+        "display": "Cormorant Garamond",
+        "script": "Great Vibes",
+        "body": "Montserrat"
+      },
+      "palette": {
+        "bg": "#fbf8f1",
+        "surface": "#fffdf8",
+        "coverTop": "#0f3d3e",
+        "coverBottom": "#154d4e",
+        "coverText": "#faf6ef",
+        "coverMuted": "#d8c394",
+        "text": "#123031",
+        "muted": "#5a6f6e",
+        "accent": "#0f3d3e",
+        "accentLight": "#b88a2e",
+        "border": "rgba(184,138,46,0.42)",
+        "sealBg": "#b88a2e",
+        "sealRing": "#f0d89a",
+        "sealText": "#0b2b2c"
+      }
+    },
+    "animationConfig": {
+      "motion": "gentle-sway",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "idris-humaira",
+      "templateId": "WD054",
+      "themeName": "Alhambra Palace Gold 3D",
+      "themeStyle": "WD054 • 3D Andalusian Moorish arch colonnade with glowing brass lanterns, emerald-gold lace envelope & Bismillah elegance.",
+      "themeAccent": "#0f3d3e",
+      "badge": "WD054",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Idris",
+      "brideShort": "Humaira",
+      "groomFull": "Idris Farhan bin Sulaiman",
+      "brideFull": "Humaira Azzahra binti Yusof",
+      "hosts": "Keluarga Idris & Keluarga Humaira",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami.",
+      "isoDate": "2029-01-06T12:00:00+08:00",
+      "dateText": "Sabtu, 6 Januari 2029",
+      "hijriText": "",
+      "timeText": "12:00 Tengah Hari – 4:30 Petang",
+      "venueName": "Astaka Morocco, Putrajaya",
+      "venueAddress": "Astaka Morocco, Putrajaya, Malaysia",
+      "googleMapsUrl": "https://maps.google.com/?q=Astaka%20Morocco%2C%20Putrajaya",
+      "wazeUrl": "https://waze.com/ul?q=Astaka%20Morocco%2C%20Putrajaya",
+      "schedule": [
+        {
+          "time": "18:00",
+          "title": "Ketibaan Tetamu & Sesi Bergambar"
+        },
+        {
+          "time": "19:30",
+          "title": "Perarakan Masuk Pengantin & Bacaan Doa"
+        },
+        {
+          "time": "20:30",
+          "title": "Jamuan Makan & Memotong Kek"
+        },
+        {
+          "time": "22:30",
+          "title": "Majlis Bersurai"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Majlis Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Alhambra Palace Gold 3D"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Idris & Humaira"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Wakil Keluarga Idris",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Idris (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Idris & Humaira",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "idris-humaira-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Idris & Humaira! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 54
+  },
+  {
+    "id": "WD055",
+    "slug": "mikail-ariana",
+    "name": "Velvet Candlelit Ballroom 3D",
+    "category": "Mewah",
+    "description": "3D opulent evening candlelit royal ballroom with obsidian marble aisle, velvet lace envelope & floating gold monogram.",
+    "coverImagePath": "/scenes/wd055.jpg",
+    "previewImagePath": "/scenes/wd055.jpg",
+    "designConfig": {
+      "layout": "arch",
+      "motif": "minimal-botanical",
+      "openingStyle": "lace-3d",
+      "scene3dImage": "/scenes/wd055.jpg",
+      "fonts": {
+        "display": "Cormorant Garamond",
+        "script": "Great Vibes",
+        "body": "Montserrat"
+      },
+      "palette": {
+        "bg": "#faf6f0",
+        "surface": "#fffdf9",
+        "coverTop": "#171115",
+        "coverBottom": "#23181e",
+        "coverText": "#f7ecd8",
+        "coverMuted": "#ccb898",
+        "text": "#1f161a",
+        "muted": "#6d5c62",
+        "accent": "#4a1220",
+        "accentLight": "#c8a253",
+        "border": "rgba(200,162,83,0.42)",
+        "sealBg": "#c8a253",
+        "sealRing": "#f3dfae",
+        "sealText": "#171115"
+      }
+    },
+    "animationConfig": {
+      "motion": "gentle-sway",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "mikail-ariana",
+      "templateId": "WD055",
+      "themeName": "Velvet Candlelit Ballroom 3D",
+      "themeStyle": "WD055 • 3D opulent evening candlelit royal ballroom with obsidian marble aisle, velvet lace envelope & floating gold monogram.",
+      "themeAccent": "#4a1220",
+      "badge": "WD055",
+      "eventTitle": "Majlis Resepsi Malam",
+      "groomShort": "Mikail",
+      "brideShort": "Ariana",
+      "groomFull": "Mikail Iskandar bin Datuk Azman",
+      "brideFull": "Ariana Qistina binti Zainal",
+      "hosts": "Keluarga Mikail & Keluarga Ariana",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami.",
+      "isoDate": "2029-01-13T19:30:00+08:00",
+      "dateText": "Sabtu, 13 Januari 2029",
+      "hijriText": "",
+      "timeText": "7:30 Malam – 11:00 Malam",
+      "venueName": "The St. Regis Grand Ballroom, KL",
+      "venueAddress": "The St. Regis Grand Ballroom, KL, Malaysia",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20St.%20Regis%20Grand%20Ballroom%2C%20KL",
+      "wazeUrl": "https://waze.com/ul?q=The%20St.%20Regis%20Grand%20Ballroom%2C%20KL",
+      "schedule": [
+        {
+          "time": "18:00",
+          "title": "Ketibaan Tetamu & Sesi Bergambar"
+        },
+        {
+          "time": "19:30",
+          "title": "Perarakan Masuk Pengantin & Bacaan Doa"
+        },
+        {
+          "time": "20:30",
+          "title": "Jamuan Makan & Memotong Kek"
+        },
+        {
+          "time": "22:30",
+          "title": "Majlis Bersurai"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Majlis Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Velvet Candlelit Ballroom 3D"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Mikail & Ariana"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Wakil Keluarga Mikail",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Mikail (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Mikail & Ariana",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "mikail-ariana-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Mikail & Ariana! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 55
+  },
+  {
+    "id": "WD056",
+    "slug": "zafran-camelia",
+    "name": "Tuscan Villa Rose Arch 3D",
+    "category": "Romantik",
+    "description": "3D golden-hour Tuscan stone villa floral rose tunnel with blush silk lace envelope & floating rose-gold monogram card.",
+    "coverImagePath": "/scenes/wd056.jpg",
+    "previewImagePath": "/scenes/wd056.jpg",
+    "designConfig": {
+      "layout": "arch",
+      "motif": "minimal-botanical",
+      "openingStyle": "lace-3d",
+      "scene3dImage": "/scenes/wd056.jpg",
+      "fonts": {
+        "display": "Cormorant Garamond",
+        "script": "Great Vibes",
+        "body": "Montserrat"
+      },
+      "palette": {
+        "bg": "#fdf8f6",
+        "surface": "#fffdfb",
+        "coverTop": "#f6e7e4",
+        "coverBottom": "#fcf2f0",
+        "text": "#2b1e21",
+        "muted": "#7d5c54",
+        "accent": "#b56b76",
+        "accentLight": "#d8a69d",
+        "border": "rgba(181,107,118,0.34)",
+        "sealBg": "#b56b76",
+        "sealRing": "#f0cfd4",
+        "sealText": "#ffffff"
+      }
+    },
+    "animationConfig": {
+      "motion": "gentle-sway",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "zafran-camelia",
+      "templateId": "WD056",
+      "themeName": "Tuscan Villa Rose Arch 3D",
+      "themeStyle": "WD056 • 3D golden-hour Tuscan stone villa floral rose tunnel with blush silk lace envelope & floating rose-gold monogram card.",
+      "themeAccent": "#b56b76",
+      "badge": "WD056",
+      "eventTitle": "Majlis Persandingan",
+      "groomShort": "Zafran",
+      "brideShort": "Camelia",
+      "groomFull": "Ahmad Zafran Naufal bin Razak",
+      "brideFull": "Camelia Batrisya binti Hassan",
+      "hosts": "Keluarga Zafran & Keluarga Camelia",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami.",
+      "isoDate": "2029-01-20T16:30:00+08:00",
+      "dateText": "Sabtu, 20 Januari 2029",
+      "hijriText": "",
+      "timeText": "4:30 Petang – 9:30 Malam",
+      "venueName": "Villa Danieli Garden, Kuala Lumpur",
+      "venueAddress": "Villa Danieli Garden, Kuala Lumpur, Malaysia",
+      "googleMapsUrl": "https://maps.google.com/?q=Villa%20Danieli%20Garden%2C%20Kuala%20Lumpur",
+      "wazeUrl": "https://waze.com/ul?q=Villa%20Danieli%20Garden%2C%20Kuala%20Lumpur",
+      "schedule": [
+        {
+          "time": "18:00",
+          "title": "Ketibaan Tetamu & Sesi Bergambar"
+        },
+        {
+          "time": "19:30",
+          "title": "Perarakan Masuk Pengantin & Bacaan Doa"
+        },
+        {
+          "time": "20:30",
+          "title": "Jamuan Makan & Memotong Kek"
+        },
+        {
+          "time": "22:30",
+          "title": "Majlis Bersurai"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Majlis Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Tuscan Villa Rose Arch 3D"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Zafran & Camelia"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Wakil Keluarga Zafran",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Zafran (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Zafran & Camelia",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "zafran-camelia-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Zafran & Camelia! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 56
   }
 ]

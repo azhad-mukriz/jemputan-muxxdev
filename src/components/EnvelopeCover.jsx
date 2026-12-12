@@ -27,7 +27,7 @@ export default function EnvelopeCover({
   showTemplateBadge = false,
 }) {
   const palette = template?.palette || {};
-  const openingStyle = template?.openingStyle || 'envelope-split';
+  const openingStyle = template?.designConfig?.openingStyle || template?.openingStyle || 'envelope-split';
   const fonts = template?.fonts || {};
   const isDarkCover = Boolean(palette.coverText);
   const coverInk = palette.coverText || palette.text || '#3c3128';
@@ -36,6 +36,153 @@ export default function EnvelopeCover({
 
   const groomInitial = (wedding?.groomShort || 'A').charAt(0).toUpperCase();
   const brideInitial = (wedding?.brideShort || 'N').charAt(0).toUpperCase();
+
+  // Tactile 3D Diagonal Scalloped-Lace Envelope with 3D Pearl Clasp (WD052 - WD056)
+  if (openingStyle === 'lace-3d') {
+    const envBase = palette.coverTop || '#f5efe6';
+    const envFlap = palette.coverBottom || '#fbf8f2';
+    const laceStroke = palette.accentLight || '#c4a265';
+    return (
+      <div
+        className={`env-cover-root env-style-lace-3d ${isOpen ? 'is-opened' : ''}`}
+        aria-hidden={isOpen}
+      >
+        {/* Base Silk Cotton Envelope Body */}
+        <motion.div
+          className="env-lace3d-base jk-paper-grain"
+          style={{ background: envBase }}
+          initial={false}
+          animate={{ opacity: isOpen ? 0 : 1, scale: isOpen ? 1.06 : 1 }}
+          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* Crisp Diagonal Envelope Fold Creases */}
+          <svg
+            className="env-lace3d-creases"
+            viewBox="0 0 360 640"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <line x1="0" y1="0" x2="178" y2="320" stroke={coverInk} strokeOpacity="0.1" strokeWidth="1" />
+            <line x1="0" y1="640" x2="178" y2="320" stroke={coverInk} strokeOpacity="0.1" strokeWidth="1" />
+          </svg>
+        </motion.div>
+
+        {/* Diagonal Scalloped-Lace Triangular Flap sliding open in 3D */}
+        <motion.div
+          className="env-lace3d-flap-wrap"
+          initial={false}
+          animate={
+            isOpen
+              ? { x: '108%', rotateY: -36, opacity: 0 }
+              : { x: '0%', rotateY: 0, opacity: 1 }
+          }
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <svg
+            className="env-lace3d-flap-svg"
+            viewBox="0 0 360 640"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <filter id="laceFlapShadow" x="-15%" y="-10%" width="130%" height="120%">
+                <feDropShadow dx="-8" dy="4" stdDeviation="10" floodColor="#231910" floodOpacity="0.18" />
+              </filter>
+            </defs>
+            {/* Main Diagonal Flap Triangle */}
+            <polygon
+              points="360,30 144,320 360,610"
+              fill={envFlap}
+              filter="url(#laceFlapShadow)"
+            />
+            {/* Scalloped Lace Trim along Upper & Lower Diagonal Edges */}
+            <path
+              d="M 358 34 L 148 320 L 358 606"
+              fill="none"
+              stroke={laceStroke}
+              strokeWidth="12"
+              strokeDasharray="1 13"
+              strokeLinecap="round"
+              opacity="0.52"
+            />
+            <path
+              d="M 358 48 L 160 320 L 358 592"
+              fill="none"
+              stroke={laceStroke}
+              strokeWidth="1.2"
+              strokeDasharray="4 4"
+              opacity="0.72"
+            />
+            <path
+              d="M 358 58 L 169 320 L 358 582"
+              fill="none"
+              stroke={coverInk}
+              strokeWidth="0.6"
+              opacity="0.18"
+            />
+          </svg>
+        </motion.div>
+
+        {/* Interactive Overlay: Minimal Top Monogram, 3D Lustrous Pearl Clasp & Click to Open */}
+        <motion.button
+          type="button"
+          className="env-lace3d-hitlayer"
+          onClick={onOpen}
+          aria-label="Click to open 3D wedding invitation"
+          initial={false}
+          animate={{ opacity: isOpen ? 0 : 1 }}
+          transition={{ duration: 0.45 }}
+          style={{ color: coverInk }}
+        >
+          <div className="env-lace3d-top">
+            {showTemplateBadge && (
+              <span
+                className="env-template-chip"
+                style={{ color: coverMuted, borderColor: palette.border }}
+              >
+                {template?.id} &middot; {template?.name}
+              </span>
+            )}
+            <div className="env-lace3d-monogram" style={{ color: accent }}>
+              {groomInitial} &amp; {brideInitial}
+            </div>
+            <span className="env-lace3d-sub" style={{ color: coverMuted }}>
+              {wedding?.groomShort || 'Aiman'} &amp; {wedding?.brideShort || 'Nurul'}
+            </span>
+          </div>
+
+          {/* 3D Lustrous Pearl Button Clasp right on the Lace Tip */}
+          <div className="env-lace3d-pearl-zone">
+            <motion.span
+              className="env-lace3d-pearl-halo"
+              style={{ borderColor: laceStroke }}
+              animate={{ scale: [1, 1.55], opacity: [0.65, 0] }}
+              transition={{ duration: 2.3, repeat: Infinity, ease: 'easeOut' }}
+            />
+            <motion.span
+              className="env-lace3d-pearl"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              style={{
+                background: isDarkCover
+                  ? `radial-gradient(circle at 32% 28%, #fff6d9 0%, ${palette.sealBg || '#c5a059'} 68%, #6d4f1d 100%)`
+                  : 'radial-gradient(circle at 32% 28%, #ffffff 0%, #f5efe7 58%, #d6cabd 100%)',
+              }}
+            />
+          </div>
+
+          <div className="env-lace3d-bottom">
+            <span className="env-lace3d-cta" style={{ color: coverInk }}>
+              CLICK TO OPEN
+            </span>
+            <span className="env-lace3d-hint" style={{ color: coverMuted }}>
+              &#9835; 3D Cinematic Experience &middot; {wedding?.musicTitle || 'Satu Shaf Dibelakangku'}
+            </span>
+          </div>
+        </motion.button>
+      </div>
+    );
+  }
 
   const isHorizontalBifold =
     openingStyle === 'bifold-palace' ||

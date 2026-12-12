@@ -16,6 +16,7 @@ import { TEMPLATE_LIST, WEDDINGS, getTemplateConfig } from '../data/weddings.js'
 import CardOrnament, { BismillahCalligraphy, CardDivider } from './CardOrnament.jsx';
 import EnvelopeCover from './EnvelopeCover.jsx';
 import MusicPlayer from './MusicPlayer.jsx';
+import Cinematic3DScene, { EditorialAnalogClock } from './Cinematic3DScene.jsx';
 
 const WHATSAPP_NUMBER = '601164142959';
 
@@ -398,6 +399,21 @@ export default function PreviewModal({
                 ref={scrollRef}
                 className={`pm-scroll-body ${envelopeOpen ? 'is-scrollable' : ''}`}
               >
+                {/* 3D Cinematic Architectural Walkthrough Hero (for 3D Templates WD052+) */}
+                {template.designConfig?.scene3dImage && (
+                  <Cinematic3DScene
+                    sceneImage={template.designConfig.scene3dImage}
+                    groomShort={wedding.groomShort}
+                    brideShort={wedding.brideShort}
+                    eventTitle={wedding.eventTitle}
+                    dateText={wedding.dateText}
+                    accent={palette.accentLight || palette.accent}
+                    cardBg={palette.surface || '#faf7f2'}
+                    isOpen={envelopeOpen}
+                    compact
+                  />
+                )}
+
                 {/* Section 1: Nama Pengantin */}
                 <motion.section
                   key={`hero-${template.id}-${envelopeOpen}`}
@@ -406,7 +422,9 @@ export default function PreviewModal({
                   initial="hidden"
                   animate={envelopeOpen ? 'visible' : 'hidden'}
                 >
-                  {(template.id === 'WD003' || template.designConfig?.layout === 'islamic-mihrab') && (
+                  {(template.id === 'WD003' ||
+                    template.designConfig?.layout === 'islamic-mihrab' ||
+                    Boolean(template.designConfig?.scene3dImage)) && (
                     <BismillahCalligraphy
                       color={palette.accent}
                       accent={palette.accentLight}
@@ -436,6 +454,17 @@ export default function PreviewModal({
                     <span className="pm-full-sep">bersama</span>
                     <div>{wedding.brideFull}</div>
                   </motion.div>
+
+                  {template.designConfig?.scene3dImage && (
+                    <motion.div variants={ITEM_VARIANTS}>
+                      <EditorialAnalogClock
+                        isoDate={wedding.isoDate}
+                        timeText={wedding.timeText}
+                        color={palette.text}
+                        accent={palette.accentLight || palette.accent}
+                      />
+                    </motion.div>
+                  )}
                 </motion.section>
 
                 <CardDivider

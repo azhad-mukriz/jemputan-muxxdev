@@ -80,10 +80,16 @@ export default function CollectionCard({ item, onPreview }) {
     : CARD_TEMPLATES[item.templateId] || CARD_TEMPLATES.WD001;
   const pal = tpl.palette;
   const hasCoverAsset = Boolean(item.coverImagePath);
+  const is3D = Boolean(item.designConfig?.scene3dImage);
+  const gInit = (item.groomShort || 'A').charAt(0).toUpperCase();
+  const bInit = (item.brideShort || 'N').charAt(0).toUpperCase();
 
   return (
     <article className="jk-col-card">
-      <span className="jk-col-code">{item.templateId}</span>
+      <div className="jk-col-code-row">
+        <span className="jk-col-code">{item.templateId}</span>
+        {is3D && <span className="jk-col-3d-badge">3D CINEMATIC</span>}
+      </div>
 
       <button
         type="button"
@@ -93,7 +99,23 @@ export default function CollectionCard({ item, onPreview }) {
       >
         <div className="jk-phone-shell">
           <div className="jk-phone-island" aria-hidden="true" />
-          {hasCoverAsset ? (
+          {is3D ? (
+            <div className="jk-phone-screen jk-phone-screen-cover jk-phone-screen-3d">
+              <img
+                src={item.designConfig.scene3dImage}
+                alt={`3D Scene ${item.templateId} ${item.themeName}`}
+                className="jk-phone-cover-img"
+                loading="lazy"
+              />
+              <div className="jk-phone-3d-overlay">
+                <div className="jk-phone-3d-card" style={{ background: pal.surface || '#faf7f2' }}>
+                  <span className="jk-phone-3d-monogram" style={{ color: pal.accentLight || pal.accent }}>
+                    {gInit}&amp;{bInit}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ) : hasCoverAsset ? (
             <div className="jk-phone-screen jk-phone-screen-cover" style={{ background: pal.coverTop || pal.bg }}>
               <img
                 src={item.coverImagePath}

@@ -4906,3 +4906,404 @@ a {
 .pm-viewport .pm-hosts {
   font-family: var(--pm-font-display, 'Playfair Display', Georgia, serif);
 }
+
+/* ==========================================================================
+   3D Cinematic Digital Invitation Cards (WD052 - WD056)
+   ========================================================================== */
+
+/* Collection Card 3D Badge & Floating Mini Debossed Card */
+.jk-col-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.jk-col-code-row .jk-col-code {
+  margin-bottom: 0;
+}
+
+.jk-col-3d-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #721c24 0%, #9b222e 100%);
+  color: #fdf6e9;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 2px 8px rgba(114, 28, 36, 0.22);
+}
+
+.jk-phone-screen-3d {
+  position: relative;
+}
+
+.jk-phone-3d-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.04) 0%, rgba(16, 12, 10, 0.28) 100%);
+  padding-top: 12px;
+}
+
+.jk-phone-3d-card {
+  width: 62px;
+  height: 78px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(196, 162, 101, 0.36);
+  transform: perspective(360px) rotateY(-6deg) rotateX(3deg);
+  transition: transform 0.35s ease;
+}
+
+.jk-phone-trigger:hover .jk-phone-3d-card {
+  transform: perspective(360px) rotateY(4deg) rotateX(-2deg) translateY(-3px) scale(1.05);
+}
+
+.jk-phone-3d-monogram {
+  font-family: 'Great Vibes', 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Tactile Diagonal Scalloped-Lace 3D Envelope Cover */
+.env-style-lace-3d {
+  perspective: 1200px;
+}
+
+.env-lace3d-base {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.env-lace3d-creases {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.env-lace3d-flap-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: right center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.env-lace3d-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.env-lace3d-hitlayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: transparent;
+  border: none;
+  padding: 28px 22px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+.env-lace3d-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.env-lace3d-monogram {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.env-lace3d-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.env-lace3d-pearl-zone {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -14%;
+}
+
+.env-lace3d-pearl-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1.5px solid #c4a265;
+  pointer-events: none;
+}
+
+.env-lace3d-pearl {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: block;
+  box-shadow: 0 6px 16px rgba(24, 18, 12, 0.34), inset -3px -4px 8px rgba(0, 0, 0, 0.14),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.9);
+}
+
+.env-lace3d-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.env-lace3d-cta {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.env-lace3d-hint {
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+/* 3D Cinematic Architectural Walkthrough Stage */
+.c3d-stage {
+  position: relative;
+  width: 100%;
+  min-height: 92vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #120e0c;
+  z-index: 3;
+}
+
+.c3d-stage.is-compact {
+  min-height: 470px;
+  border-radius: 0;
+}
+
+.c3d-light-bloom {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: radial-gradient(circle at center, #ffffff 0%, #fff8eb 55%, rgba(255, 248, 235, 0) 100%);
+}
+
+.c3d-camera-rig {
+  position: absolute;
+  inset: -6%;
+  z-index: 1;
+  will-change: transform;
+}
+
+.c3d-scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.c3d-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 12, 10, 0.18) 0%,
+    rgba(16, 12, 10, 0.04) 40%,
+    rgba(16, 12, 10, 0.42) 100%
+  );
+}
+
+.c3d-glints {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.c3d-glint {
+  position: absolute;
+  filter: drop-shadow(0 0 8px rgba(255, 248, 224, 0.95));
+}
+
+.c3d-card-perspective {
+  position: relative;
+  z-index: 5;
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.c3d-floating-card-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+.c3d-debossed-card {
+  position: relative;
+  width: 230px;
+  height: 298px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 28px 56px rgba(12, 8, 6, 0.45), 0 8px 18px rgba(12, 8, 6, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72), inset 0 0 24px rgba(155, 130, 100, 0.14);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.c3d-stage.is-compact .c3d-debossed-card {
+  width: 186px;
+  height: 242px;
+}
+
+.c3d-deboss-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.c3d-monogram-block {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 16px;
+}
+
+.c3d-monogram-kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #7d6d5d;
+}
+
+.c3d-monogram-letters {
+  font-family: 'Great Vibes', 'Playfair Display', Georgia, serif;
+  font-size: 3.1rem;
+  line-height: 1.05;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 2px 3px rgba(80, 56, 22, 0.28));
+}
+
+.c3d-stage.is-compact .c3d-monogram-letters {
+  font-size: 2.55rem;
+}
+
+.c3d-monogram-amp {
+  font-size: 0.72em;
+}
+
+.c3d-monogram-date {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7d6d5d;
+}
+
+.c3d-card-floor-shadow {
+  width: 170px;
+  height: 18px;
+  margin-top: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16, 10, 6, 0.55) 0%, transparent 72%);
+  filter: blur(4px);
+}
+
+.c3d-scroll-cue {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fdf8ee;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* Minimalist Editorial Analog Clock */
+.c3d-clock-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 18px auto 6px;
+}
+
+.c3d-clock-svg {
+  width: 82px;
+  height: 82px;
+}
+
+.c3d-clock-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.96rem;
+  letter-spacing: 0.12em;
+  margin: 0;
+  opacity: 0.88;
+}
