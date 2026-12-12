@@ -31,8 +31,11 @@ const ORDER_META_STORAGE_KEY = 'jemputan_admin_order_meta';
 const THEME_PRESETS = TEMPLATE_LIST.map((tpl) => ({
   templateId: tpl.id,
   name: `${tpl.id} · ${tpl.name}`,
+  displayName: tpl.name,
   style: `${tpl.id} • ${tpl.subtitle}`,
   accent: tpl.palette.accent,
+  coverImagePath: tpl.coverImagePath || '',
+  category: tpl.category || 'Boutique',
 }));
 
 const ORDER_STATUSES = ['All', 'Pending', 'In Progress', 'Completed'];
@@ -338,8 +341,8 @@ export default function AdminDashboardPage() {
         p.templateId,
         {
           ...p,
-          coverImagePath: '',
-          category: 'Boutique',
+          coverImagePath: p.coverImagePath || '',
+          category: p.category || 'Boutique',
         },
       ])
     );
@@ -354,7 +357,9 @@ export default function AdminDashboardPage() {
         category: t.category || 'Moden',
       });
     }
-    return Array.from(map.values());
+    return Array.from(map.values()).sort((a, b) =>
+      String(a.templateId).localeCompare(String(b.templateId), undefined, { numeric: true })
+    );
   }, [dbTemplates]);
 
   const presetById = useMemo(
