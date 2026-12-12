@@ -290,7 +290,7 @@ export default function PreviewModal({
   };
 
   const waOrderUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hai JomKahwin, saya berminat untuk menempah template ${template.id} (${template.name}) di jomkahwin.muxxdev.com.`
+    'Hai JomKahwin! Saya berminat nak tempah kad kahwin digital (Pakej Mahligai - RM40). Boleh bantu saya untuk langkah seterusnya? 💍'
   )}`;
 
   return (

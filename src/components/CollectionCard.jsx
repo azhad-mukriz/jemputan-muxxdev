@@ -173,7 +173,7 @@ export default function CollectionCard({ item, onPreview }) {
       <div className="jk-col-actions">
         <a
           href={buildWaLink(
-            `Hai JomKahwin, saya berminat untuk menempah koleksi ${item.templateId} "${item.themeName}" di jomkahwin.muxxdev.com.`
+            'Hai JomKahwin! Saya berminat nak tempah kad kahwin digital (Pakej Mahligai - RM40). Boleh bantu saya untuk langkah seterusnya? 💍'
           )}
           target="_blank"
           rel="noopener noreferrer"

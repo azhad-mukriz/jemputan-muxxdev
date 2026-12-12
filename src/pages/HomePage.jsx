@@ -438,7 +438,7 @@ export default function HomePage() {
 
                         <a
                           href={buildWaLink(
-                            `Hi JomKahwin, I would like to order ${pkg.waPackageLabel} at jomkahwin.muxxdev.com.`
+                            `Hai JomKahwin! Saya berminat nak tempah kad kahwin digital (${pkg.waPackageLabel}). Boleh bantu saya untuk langkah seterusnya? 💍`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
