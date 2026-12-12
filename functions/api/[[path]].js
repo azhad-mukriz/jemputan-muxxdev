@@ -273,6 +273,65 @@ export async function onRequest(context) {
       return jsonResponse({ weddings: weddings.map(summarizeWedding) });
     }
 
+    // Public: get custom Latest Collections template IDs curated by Admin
+    if (method === 'GET' && pathname === '/api/settings/latest-collections') {
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS site_settings (
+          key TEXT PRIMARY KEY,
+          value_json TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        )`
+      ).run();
+      const row = await env.DB.prepare(
+        'SELECT value_json, updated_at FROM site_settings WHERE key = ?'
+      )
+        .bind('latest_collection_ids')
+        .first();
+      let templateIds = [];
+      if (row?.value_json) {
+        try {
+          const parsed = JSON.parse(row.value_json);
+          if (Array.isArray(parsed)) {
+            templateIds = parsed.map((id) => String(id).trim().toUpperCase()).filter(Boolean);
+          }
+        } catch {
+          templateIds = [];
+        }
+      }
+      return jsonResponse({ templateIds, updatedAt: row?.updated_at || null });
+    }
+
+    // Admin: save custom Latest Collections template IDs
+    if (method === 'PUT' && pathname === '/api/admin/settings/latest-collections') {
+      const unauthorized = await requireAdmin(request, url, env);
+      if (unauthorized) return unauthorized;
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS site_settings (
+          key TEXT PRIMARY KEY,
+          value_json TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        )`
+      ).run();
+      const body = await readJsonBody(request);
+      const rawIds = Array.isArray(body.templateIds) ? body.templateIds : [];
+      const seen = new Set();
+      const templateIds = [];
+      for (const raw of rawIds) {
+        const clean = String(raw || '').trim().toUpperCase();
+        if (clean && !seen.has(clean)) {
+          seen.add(clean);
+          templateIds.push(clean);
+        }
+      }
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        'INSERT OR REPLACE INTO site_settings (key, value_json, updated_at) VALUES (?, ?, ?)'
+      )
+        .bind('latest_collection_ids', JSON.stringify(templateIds), now)
+        .run();
+      return jsonResponse({ templateIds, updatedAt: now });
+    }
+
     // Public: get single wedding by slug
     const publicWeddingMatch = pathname.match(/^\/api\/weddings\/([a-zA-Z0-9-]+)$/);
     if (method === 'GET' && publicWeddingMatch) {

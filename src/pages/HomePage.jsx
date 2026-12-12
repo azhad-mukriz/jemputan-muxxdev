@@ -119,21 +119,33 @@ function buildWaLink(message) {
 
 export default function HomePage() {
   const [collections, setCollections] = useState(THEMES);
+  const [customLatestIds, setCustomLatestIds] = useState([]);
   const [activeNav, setActiveNav] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [previewTemplateId, setPreviewTemplateId] = useState(null);
 
-  // Show only the 3 newest designs in Latest Collections (WD020, WD019, WD018)
-  const latestThree = collections.slice(-3).reverse();
+  // Use admin-curated Latest Collections if configured; otherwise fall back to 3 newest designs
+  const latestThree = (() => {
+    if (customLatestIds.length > 0) {
+      const byId = new Map(collections.map((c) => [c.templateId, c]));
+      const curated = customLatestIds.map((id) => byId.get(id)).filter(Boolean);
+      if (curated.length > 0) return curated;
+    }
+    return collections.slice(-3).reverse();
+  })();
 
   useEffect(() => {
     let active = true;
     Promise.all([
       fetch('/api/weddings').then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch('/api/templates').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([weddingsData, templatesData]) => {
+      fetch('/api/settings/latest-collections').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([weddingsData, templatesData, latestData]) => {
       if (!active) return;
+      if (Array.isArray(latestData?.templateIds)) {
+        setCustomLatestIds(latestData.templateIds);
+      }
       const apiBySlug = new Map((weddingsData?.weddings || []).map((w) => [w.slug, w]));
 
       const baseItems = THEMES.map((tpl) => {

@@ -134,6 +134,9 @@ export default function AdminDashboardPage() {
 
   const [weddings, setWeddings] = useState([]);
   const [dbTemplates, setDbTemplates] = useState([]);
+  const [latestCollectionIds, setLatestCollectionIds] = useState([]);
+  const [savingLatest, setSavingLatest] = useState(false);
+  const [latestSearch, setLatestSearch] = useState('');
   const [orderMeta, setOrderMeta] = useState(loadOrderMeta);
   const [loadingData, setLoadingData] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -223,9 +226,10 @@ export default function AdminDashboardPage() {
     setLoadingData(true);
     setErrorMsg('');
     try {
-      const [res, tplRes] = await Promise.all([
+      const [res, tplRes, latestRes] = await Promise.all([
         authFetch('/api/admin/weddings'),
         authFetch('/api/admin/templates').catch(() => null),
+        fetch('/api/settings/latest-collections').catch(() => null),
       ]);
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || 'Failed to load dashboard data.');
@@ -238,6 +242,12 @@ export default function AdminDashboardPage() {
       if (tplRes && tplRes.ok) {
         const tplData = await tplRes.json();
         setDbTemplates(tplData.templates || []);
+      }
+      if (latestRes && latestRes.ok) {
+        const latestData = await latestRes.json();
+        if (Array.isArray(latestData?.templateIds)) {
+          setLatestCollectionIds(latestData.templateIds);
+        }
       }
     } catch (err) {
       setErrorMsg(err?.message || 'Failed to load admin data.');
@@ -322,17 +332,90 @@ export default function AdminDashboardPage() {
   };
 
   const allPresets = useMemo(() => {
-    const map = new Map(THEME_PRESETS.map((p) => [p.templateId, p]));
+    const map = new Map(
+      THEME_PRESETS.map((p) => [
+        p.templateId,
+        {
+          ...p,
+          coverImagePath: '',
+          category: 'Boutique',
+        },
+      ])
+    );
     for (const t of dbTemplates) {
       map.set(t.id, {
         templateId: t.id,
         name: `${t.id} · ${t.name}`,
+        displayName: t.name,
         style: `${t.id} • ${t.description || t.name}`,
         accent: t.designConfig?.palette?.accent || '#721c24',
+        coverImagePath: t.coverImagePath || '',
+        category: t.category || 'Moden',
       });
     }
     return Array.from(map.values());
   }, [dbTemplates]);
+
+  const presetById = useMemo(
+    () => new Map(allPresets.map((p) => [p.templateId, p])),
+    [allPresets]
+  );
+
+  const saveLatestCollectionIds = async (nextIds, successMessage) => {
+    setSavingLatest(true);
+    setErrorMsg('');
+    try {
+      const res = await authFetch('/api/admin/settings/latest-collections', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ templateIds: nextIds }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'Failed to update Latest Collections.');
+      setLatestCollectionIds(data.templateIds || nextIds);
+      showToast(successMessage || 'Latest Collections updated on homepage.');
+    } catch (err) {
+      setErrorMsg(err?.message || 'Failed to save Latest Collections.');
+    } finally {
+      setSavingLatest(false);
+    }
+  };
+
+  const handleAddToLatest = (templateId) => {
+    if (latestCollectionIds.includes(templateId)) return;
+    saveLatestCollectionIds(
+      [...latestCollectionIds, templateId],
+      `${templateId} added to Latest Collections.`
+    );
+  };
+
+  const handleRemoveFromLatest = (templateId) => {
+    saveLatestCollectionIds(
+      latestCollectionIds.filter((id) => id !== templateId),
+      `${templateId} removed from Latest Collections.`
+    );
+  };
+
+  const handleMoveLatest = (templateId, direction) => {
+    const idx = latestCollectionIds.indexOf(templateId);
+    if (idx === -1) return;
+    const swapIdx = idx + direction;
+    if (swapIdx < 0 || swapIdx >= latestCollectionIds.length) return;
+    const next = [...latestCollectionIds];
+    [next[idx], next[swapIdx]] = [next[swapIdx], next[idx]];
+    saveLatestCollectionIds(next, `Reordered Latest Collections.`);
+  };
+
+  const filteredLatestCatalog = useMemo(() => {
+    const q = latestSearch.trim().toLowerCase();
+    if (!q) return allPresets;
+    return allPresets.filter((item) =>
+      [item.templateId, item.name, item.category, item.style]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [allPresets, latestSearch]);
 
   // Enrich weddings with order display fields (Order ID, Client, Price, Status)
   const orderRows = useMemo(() => {
@@ -1046,6 +1129,15 @@ export default function AdminDashboardPage() {
               >
                 Templates ({dbTemplates.length})
               </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'latest'}
+                className={`adm-tab ${activeTab === 'latest' ? 'active' : ''}`}
+                onClick={() => setActiveTab('latest')}
+              >
+                Latest Collections ({latestCollectionIds.length})
+              </button>
             </div>
 
             <button
@@ -1455,6 +1547,310 @@ export default function AdminDashboardPage() {
                   ))}
                 </div>
               )}
+            </section>
+          )}
+
+          {/* TAB 4: Custom Latest Collections Manager (Homepage Curated Showcase) */}
+          {activeTab === 'latest' && (
+            <section className="adm-surface-card" style={{ padding: '22px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                  gap: '14px',
+                  flexWrap: 'wrap',
+                  marginBottom: '20px',
+                }}
+              >
+                <div>
+                  <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#18181b', margin: 0 }}>
+                    Homepage Latest Collections Manager
+                  </h2>
+                  <p style={{ color: '#71717a', fontSize: '0.84rem', marginTop: '4px', marginBottom: 0 }}>
+                    Choose exactly which wedding cards appear in the <strong>Latest Collections</strong> section on the homepage. New templates will no longer overwrite your selection automatically.
+                  </p>
+                </div>
+                {latestCollectionIds.length > 0 && (
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn-secondary adm-btn-sm"
+                    disabled={savingLatest}
+                    onClick={() =>
+                      saveLatestCollectionIds([], 'Cleared custom list (homepage will auto-show 3 newest).')
+                    }
+                  >
+                    Reset to Auto (3 Newest)
+                  </button>
+                )}
+              </div>
+
+              {/* Currently Featured in Latest Collections */}
+              <div
+                style={{
+                  background: '#faf9f6',
+                  border: '1px solid #e4e4e7',
+                  borderRadius: '12px',
+                  padding: '16px',
+                  marginBottom: '22px',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: '12px',
+                    flexWrap: 'wrap',
+                    gap: '8px',
+                  }}
+                >
+                  <strong style={{ fontSize: '0.86rem', color: '#18181b' }}>
+                    Currently Displayed on Homepage ({latestCollectionIds.length} selected)
+                  </strong>
+                  <span style={{ fontSize: '0.76rem', color: '#71717a' }}>
+                    Tip: 3 cards fit cleanly in one desktop row.
+                  </span>
+                </div>
+
+                {latestCollectionIds.length === 0 ? (
+                  <p style={{ fontSize: '0.84rem', color: '#71717a', margin: '8px 0' }}>
+                    No custom cards selected yet — homepage currently shows the 3 newest templates automatically. Click <strong>+ Add to Latest</strong> below to curate your own list.
+                  </p>
+                ) : (
+                  <div className="grid-3" style={{ gap: '12px' }}>
+                    {latestCollectionIds.map((id, index) => {
+                      const tpl = presetById.get(id);
+                      return (
+                        <div
+                          key={id}
+                          style={{
+                            background: '#ffffff',
+                            border: '1.5px solid rgba(114, 28, 36, 0.28)',
+                            borderRadius: '10px',
+                            padding: '12px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '10px',
+                          }}
+                        >
+                          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                            {tpl?.coverImagePath ? (
+                              <img
+                                src={tpl.coverImagePath}
+                                alt={tpl.name}
+                                style={{
+                                  width: '44px',
+                                  height: '72px',
+                                  objectFit: 'cover',
+                                  borderRadius: '6px',
+                                  border: '1px solid #e4e4e7',
+                                  flexShrink: 0,
+                                }}
+                              />
+                            ) : (
+                              <span
+                                style={{
+                                  width: '44px',
+                                  height: '72px',
+                                  borderRadius: '6px',
+                                  background: tpl?.accent || '#721c24',
+                                  color: '#ffffff',
+                                  fontSize: '0.68rem',
+                                  fontWeight: 700,
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                {id}
+                              </span>
+                            )}
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#721c24' }}>
+                                #{index + 1} &middot; {id}
+                              </div>
+                              <div
+                                style={{
+                                  fontWeight: 600,
+                                  fontSize: '0.88rem',
+                                  color: '#18181b',
+                                  overflow: 'hidden',
+                                  textOverflow: 'ellipsis',
+                                  whiteSpace: 'nowrap',
+                                }}
+                              >
+                                {tpl?.displayName || tpl?.name || id}
+                              </div>
+                              <div style={{ fontSize: '0.74rem', color: '#71717a' }}>
+                                {tpl?.category || 'Collection'}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '6px' }}>
+                            <div style={{ display: 'flex', gap: '4px' }}>
+                              <button
+                                type="button"
+                                className="adm-btn adm-btn-secondary adm-btn-sm"
+                                disabled={savingLatest || index === 0}
+                                onClick={() => handleMoveLatest(id, -1)}
+                                title="Move Left"
+                              >
+                                &larr;
+                              </button>
+                              <button
+                                type="button"
+                                className="adm-btn adm-btn-secondary adm-btn-sm"
+                                disabled={savingLatest || index === latestCollectionIds.length - 1}
+                                onClick={() => handleMoveLatest(id, 1)}
+                                title="Move Right"
+                              >
+                                &rarr;
+                              </button>
+                            </div>
+                            <button
+                              type="button"
+                              className="adm-btn adm-btn-secondary adm-btn-sm"
+                              style={{ color: '#b91c1c', borderColor: '#fecaca' }}
+                              disabled={savingLatest}
+                              onClick={() => handleRemoveFromLatest(id)}
+                            >
+                              <Trash2 size={13} /> Remove
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Search & Add from Full Catalog */}
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '12px',
+                  flexWrap: 'wrap',
+                  marginBottom: '14px',
+                }}
+              >
+                <strong style={{ fontSize: '0.9rem', color: '#18181b' }}>
+                  Add Cards from Full Catalog ({filteredLatestCatalog.length})
+                </strong>
+                <div className="adm-search-input" style={{ minWidth: '260px' }}>
+                  <Search size={15} color="#71717a" />
+                  <input
+                    type="text"
+                    placeholder="Search template ID, name, or category..."
+                    value={latestSearch}
+                    onChange={(e) => setLatestSearch(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="grid-3" style={{ gap: '12px' }}>
+                {filteredLatestCatalog.map((tpl) => {
+                  const isAdded = latestCollectionIds.includes(tpl.templateId);
+                  return (
+                    <div
+                      key={tpl.templateId}
+                      style={{
+                        border: isAdded
+                          ? '1.5px solid #721c24'
+                          : '1px solid #e4e4e7',
+                        borderRadius: '10px',
+                        padding: '12px',
+                        background: isAdded ? '#fdf2f4' : '#ffffff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '10px',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                        {tpl.coverImagePath ? (
+                          <img
+                            src={tpl.coverImagePath}
+                            alt={tpl.name}
+                            style={{
+                              width: '36px',
+                              height: '58px',
+                              objectFit: 'cover',
+                              borderRadius: '5px',
+                              border: '1px solid #e4e4e7',
+                              flexShrink: 0,
+                            }}
+                          />
+                        ) : (
+                          <span
+                            style={{
+                              width: '36px',
+                              height: '58px',
+                              borderRadius: '5px',
+                              background: tpl.accent || '#721c24',
+                              color: '#ffffff',
+                              fontSize: '0.62rem',
+                              fontWeight: 700,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0,
+                            }}
+                          >
+                            {tpl.templateId}
+                          </span>
+                        )}
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#721c24' }}>
+                            {tpl.templateId}
+                          </div>
+                          <div
+                            style={{
+                              fontSize: '0.83rem',
+                              fontWeight: 600,
+                              color: '#18181b',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            {tpl.displayName || tpl.name}
+                          </div>
+                          <div style={{ fontSize: '0.72rem', color: '#71717a' }}>
+                            {tpl.category || 'Boutique'}
+                          </div>
+                        </div>
+                      </div>
+
+                      {isAdded ? (
+                        <button
+                          type="button"
+                          className="adm-btn adm-btn-secondary adm-btn-sm"
+                          style={{ color: '#b91c1c', borderColor: '#fecaca', flexShrink: 0 }}
+                          disabled={savingLatest}
+                          onClick={() => handleRemoveFromLatest(tpl.templateId)}
+                        >
+                          Remove
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="adm-btn adm-btn-primary adm-btn-sm"
+                          style={{ flexShrink: 0 }}
+                          disabled={savingLatest}
+                          onClick={() => handleAddToLatest(tpl.templateId)}
+                        >
+                          <Plus size={13} /> Add
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </section>
           )}
         </div>
