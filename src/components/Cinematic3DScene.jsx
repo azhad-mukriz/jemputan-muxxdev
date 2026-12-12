@@ -108,12 +108,12 @@ export default function Cinematic3DScene({
         />
       )}
 
-      {/* 3D Camera Dolly-In Architectural Hall Walkthrough */}
+      {/* 3D Ascending Marble Staircase Camera Journey */}
       <motion.div
         className="c3d-camera-rig"
-        initial={{ scale: 1.02, y: '6%' }}
-        animate={isOpen ? { scale: 1.42, y: '-3%' } : { scale: 1.02, y: '6%' }}
-        transition={{ duration: 4.2, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ scale: 1.0, y: '10%' }}
+        animate={isOpen ? { scale: 1.54, y: '-7%' } : { scale: 1.0, y: '10%' }}
+        transition={{ duration: 4.4, ease: [0.22, 1, 0.36, 1] }}
       >
         <img
           src={sceneImage}

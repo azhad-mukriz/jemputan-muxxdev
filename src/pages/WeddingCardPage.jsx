@@ -17,7 +17,8 @@ import { WEDDINGS, getTemplateConfig } from '../data/weddings.js';
 import CardOrnament, { BismillahCalligraphy, CardDivider } from '../components/CardOrnament.jsx';
 import EnvelopeCover from '../components/EnvelopeCover.jsx';
 import MusicPlayer from '../components/MusicPlayer.jsx';
-import Cinematic3DScene, { EditorialAnalogClock } from '../components/Cinematic3DScene.jsx';
+import Cinematic3DScene from '../components/Cinematic3DScene.jsx';
+import InvitationView from '../components/InvitationView.jsx';
 
 const CARD_SECTION_VARIANTS = {
   hidden: { opacity: 0, y: 24 },
@@ -416,20 +417,68 @@ export default function WeddingCardPage() {
           />
         </div>
 
-        {/* 1.5 Cinematic 3D Architectural Walkthrough Hero (for 3D Templates WD052+) */}
-        {template.designConfig?.scene3dImage && (
-          <Cinematic3DScene
-            sceneImage={template.designConfig.scene3dImage}
-            groomShort={wedding.groomShort}
-            brideShort={wedding.brideShort}
-            eventTitle={wedding.eventTitle}
-            dateText={wedding.dateText}
-            accent={palette.accentLight || palette.accent}
-            cardBg={palette.surface || '#faf7f2'}
-            isOpen={envelopeOpened}
-          />
-        )}
-
+        {/* 1.5 Cinematic 3D Staircase Walkthrough + Dedicated Editorial InvitationView (WD052 - WD060) */}
+        {template.designConfig?.scene3dImage ? (
+          <>
+            <Cinematic3DScene
+              sceneImage={template.designConfig.scene3dImage}
+              groomShort={wedding.groomShort}
+              brideShort={wedding.brideShort}
+              eventTitle={wedding.eventTitle}
+              dateText={wedding.dateText}
+              accent={palette.accentLight || palette.accent}
+              cardBg={palette.surface || '#faf7f2'}
+              isOpen={envelopeOpened}
+            />
+            <InvitationView
+              wedding={wedding}
+              palette={palette}
+              wishes={wishes}
+              submittingRsvp={submitting}
+              onSubmitRsvp={async ({ name, attendance, guests, message }) => {
+                setSubmitting(true);
+                try {
+                  const res = await fetch(`/api/weddings/${wedding.slug}/rsvp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, attendance, guests, message }),
+                  });
+                  const data = await res.json().catch(() => null);
+                  if (res.ok && data?.wish) {
+                    setWishes((prev) => [data.wish, ...prev]);
+                  } else {
+                    setWishes((prev) => [
+                      {
+                        id: `local-${Date.now()}`,
+                        name,
+                        attendance,
+                        guests,
+                        message,
+                        createdAt: 'Just now',
+                      },
+                      ...prev,
+                    ]);
+                  }
+                } catch {
+                  setWishes((prev) => [
+                    {
+                      id: `local-${Date.now()}`,
+                      name,
+                      attendance,
+                      guests,
+                      message,
+                      createdAt: 'Just now',
+                    },
+                    ...prev,
+                  ]);
+                } finally {
+                  setSubmitting(false);
+                }
+              }}
+            />
+          </>
+        ) : (
+          <>
         {/* 2. Hero Cover over Full-Background Florals */}
         <section className="kk-hero kk-hero-transparent">
           <motion.div
@@ -467,17 +516,6 @@ export default function WeddingCardPage() {
               <div className="kk-hero-venue-script">{venueMain},</div>
               {venueSub && <div className="kk-hero-venue-city">{venueSub.toUpperCase()}</div>}
             </motion.div>
-
-            {template.designConfig?.scene3dImage && (
-              <motion.div variants={CARD_ITEM_VARIANTS}>
-                <EditorialAnalogClock
-                  isoDate={wedding.isoDate}
-                  timeText={wedding.timeText}
-                  color={palette.text}
-                  accent={palette.accentLight || accent}
-                />
-              </motion.div>
-            )}
           </motion.div>
         </section>
 
@@ -690,6 +728,8 @@ export default function WeddingCardPage() {
             </footer>
           </div>
         </section>
+          </>
+        )}
 
         {/* 4. Slide-Up Bottom-Sheet Overlay */}
         {activeSheet && (
