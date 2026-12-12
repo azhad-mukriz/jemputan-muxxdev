@@ -19,6 +19,8 @@ import EnvelopeCover from '../components/EnvelopeCover.jsx';
 import MusicPlayer from '../components/MusicPlayer.jsx';
 import Cinematic3DScene from '../components/Cinematic3DScene.jsx';
 import InvitationView from '../components/InvitationView.jsx';
+import TactileInvitationView from '../components/TactileInvitationView.jsx';
+import { isTactileTemplate } from '../data/tactileTemplates81To100.js';
 import useCardProtection from '../hooks/useCardProtection.js';
 
 const CARD_SECTION_VARIANTS = {
@@ -241,7 +243,7 @@ export default function WeddingCardPage() {
     setGateState('opening');
     setTimeout(() => {
       setGateState('open');
-    }, 950);
+    }, 1150);
   };
 
   const toggleSheet = (sheetName) => {
@@ -427,8 +429,58 @@ export default function WeddingCardPage() {
           />
         </div>
 
-        {/* 1.5 Cinematic 3D Staircase Walkthrough + Dedicated Editorial InvitationView (WD052 - WD060) */}
-        {template.designConfig?.scene3dImage ? (
+        {/* 1.5 Cinematic 3D Staircase Walkthrough + Dedicated Editorial InvitationView (WD052 - WD060) OR Tactile Stationery View (WD081 - WD100) */}
+        {isTactileTemplate(template) ? (
+          <TactileInvitationView
+            template={template}
+            wedding={wedding}
+            wishes={wishes}
+            isOpen={envelopeOpened}
+            submittingRsvp={submitting}
+            onSubmitRsvp={async ({ name, phone, attendance, guests, message }) => {
+              setSubmitting(true);
+              try {
+                const res = await fetch(`/api/weddings/${encodeURIComponent(wedding.slug)}/wishes`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ name, phone, attendance, guests, message }),
+                });
+                const data = await res.json().catch(() => null);
+                if (res.ok && Array.isArray(data?.wishes)) {
+                  setWishes(data.wishes);
+                } else if (res.ok && data?.wish) {
+                  setWishes((prev) => [data.wish, ...prev]);
+                } else {
+                  setWishes((prev) => [
+                    {
+                      id: `local-${Date.now()}`,
+                      name,
+                      attendance,
+                      guests,
+                      message,
+                      createdAt: 'Baru sahaja',
+                    },
+                    ...prev,
+                  ]);
+                }
+              } catch {
+                setWishes((prev) => [
+                  {
+                    id: `local-${Date.now()}`,
+                    name,
+                    attendance,
+                    guests,
+                    message,
+                    createdAt: 'Baru sahaja',
+                  },
+                  ...prev,
+                ]);
+              } finally {
+                setSubmitting(false);
+              }
+            }}
+          />
+        ) : template.designConfig?.scene3dImage ? (
           <>
             <Cinematic3DScene
               sceneImage={template.designConfig.scene3dImage}

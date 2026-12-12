@@ -7484,5 +7484,2683 @@
     },
     "status": "active",
     "sortOrder": 80
+  },
+  {
+    "id": "WD081",
+    "slug": "zafran-elena",
+    "name": "Baldu Merah & Mohor Emas",
+    "category": "Mewah",
+    "description": "Sampul poket baldu merah wain dengan mohor lilin mawar 3D, jambangan bunga sisi & bingkai gerbang emas asimetri.",
+    "coverImagePath": "/covers/wd081.svg",
+    "previewImagePath": "/covers/wd081.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd081-burgundy-velvet",
+      "openingStyle": "tactile-velvet-pocket",
+      "sealMotif": "rose-relief",
+      "venueArt": "grand-arch-conservatory",
+      "frameStyle": "asymmetric-gold-arch",
+      "fabricTexture": "velvet",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#FAF7F2",
+        "surface": "#FFFDF9",
+        "coverTop": "#580F1E",
+        "coverBottom": "#3F0914",
+        "coverFlap": "#691326",
+        "coverText": "#FAF7F2",
+        "coverMuted": "#E5CE9A",
+        "text": "#2B0D14",
+        "muted": "#7B5B61",
+        "accent": "#580F1E",
+        "accentLight": "#C8A45D",
+        "border": "rgba(200, 164, 93, 0.45)",
+        "sealBg": "#C8A45D",
+        "sealRing": "#EFE0B6",
+        "sealText": "#3E0B15",
+        "clusterPrimary": "#6F1729",
+        "clusterSecondary": "#E7D5C9",
+        "clusterLeaf": "#485945"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "zafran-elena",
+      "templateId": "WD081",
+      "themeName": "Baldu Merah & Mohor Emas",
+      "themeStyle": "WD081 • Royal Burgundy Velvet & Rose Relief",
+      "themeAccent": "#580F1E",
+      "badge": "WD081",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Zafran",
+      "brideShort": "Elena",
+      "groomFull": "Tengku Zafran Mikhail bin Tengku Iskandar",
+      "brideFull": "Elena Sofea binti Datuk Seri Halim",
+      "hosts": "Tengku Iskandar & Che Puan Rozita",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2029-11-03T11:30:00+08:00",
+      "dateText": "Sabtu, 3 November 2029",
+      "hijriText": "26 Jamadilakhir 1451H",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "The Grand Ballroom, St. Regis",
+      "venueAddress": "No. 6 Jalan Stesen Sentral 2, 50470 Kuala Lumpur",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Grand%20Ballroom%2C%20St.%20Regis",
+      "wazeUrl": "https://waze.com/ul?q=The%20Grand%20Ballroom%2C%20St.%20Regis",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan & Resepsi",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Baldu Merah & Mohor Emas"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Zafran & Elena"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Tengku Iskandar (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Zafran (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Zafran & Elena",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "zafran-elena-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Zafran & Elena! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 81
+  },
+  {
+    "id": "WD082",
+    "slug": "haris-aisya",
+    "name": "Ukiran Gading Diraja",
+    "category": "Klasik",
+    "description": "Pintu lipat dua gading berukir timbulan botani nada-atas-nada dengan mohor gangsa bercop dedaun.",
+    "coverImagePath": "/covers/wd082.svg",
+    "previewImagePath": "/covers/wd082.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd082-ivory-deboss",
+      "openingStyle": "tactile-deboss-bifold",
+      "sealMotif": "botanical-leaf",
+      "venueArt": "botanical-estate",
+      "frameStyle": "asymmetric-botanical-arch",
+      "fabricTexture": "cotton",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Alex Brush', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#F4EFE6",
+        "surface": "#FBF8F2",
+        "coverTop": "#EFE8DB",
+        "coverBottom": "#EAE2D3",
+        "coverFlap": "#F4EFE6",
+        "text": "#2B2623",
+        "muted": "#73685E",
+        "accent": "#B5945B",
+        "accentLight": "#D4BC8B",
+        "border": "rgba(181, 148, 91, 0.4)",
+        "sealBg": "#B5945B",
+        "sealRing": "#E6D4AE",
+        "sealText": "#FAF6EE",
+        "debossBase": "#EAE2D3",
+        "debossShadow": "rgba(43, 38, 35, 0.16)",
+        "debossHighlight": "rgba(255, 255, 255, 0.88)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "haris-aisya",
+      "templateId": "WD082",
+      "themeName": "Ukiran Gading Diraja",
+      "themeStyle": "WD082 • Ivory Blind-Deboss Relief & Botanical Arch",
+      "themeAccent": "#B5945B",
+      "badge": "WD082",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Haris",
+      "brideShort": "Aisya",
+      "groomFull": "Muhammad Haris Irfan bin Dato’ Razak",
+      "brideFull": "Nur Aisya Humaira binti Haji Mansor",
+      "hosts": "Dato’ Razak bin Omar & Datin Hajah Salmah",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2029-11-10T11:00:00+08:00",
+      "dateText": "Sabtu, 10 November 2029",
+      "hijriText": "3 Rejab 1451H",
+      "timeText": "11:00 AM – 4:00 PM",
+      "venueName": "Carcosa Seri Negara, Perdana",
+      "venueAddress": "Taman Tasik Perdana, 50480 Kuala Lumpur",
+      "googleMapsUrl": "https://maps.google.com/?q=Carcosa%20Seri%20Negara%2C%20Perdana",
+      "wazeUrl": "https://waze.com/ul?q=Carcosa%20Seri%20Negara%2C%20Perdana",
+      "schedule": [
+        {
+          "time": "10:00 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:00 PM",
+          "title": "Jamuan & Resepsi",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:15 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Ukiran Gading Diraja"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Haris & Aisya"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Dato’ Razak bin Omar (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Haris (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Haris & Aisya",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "haris-aisya-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Haris & Aisya! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 82
+  },
+  {
+    "id": "WD083",
+    "slug": "rayyan-camille",
+    "name": "Istana Kayangan Biru",
+    "category": "Romantik",
+    "description": "Sampul lipatan pepenjuru biru lembut berukir timbulan menara istana & awan filigree dengan siluet istana diraja.",
+    "coverImagePath": "/covers/wd083.svg",
+    "previewImagePath": "/covers/wd083.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd083-castle-blue",
+      "openingStyle": "tactile-crossfold-emboss",
+      "sealMotif": "royal-crown",
+      "venueArt": "fairytale-castle",
+      "frameStyle": "asymmetric-gold-arch",
+      "fabricTexture": "cotton",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Playfair Display', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Montserrat', sans-serif"
+      },
+      "palette": {
+        "bg": "#FCFBF9",
+        "surface": "#FFFFFF",
+        "coverTop": "#DCE7F0",
+        "coverBottom": "#CEDEEB",
+        "coverFlap": "#E4EEF6",
+        "text": "#253447",
+        "muted": "#61748A",
+        "accent": "#253447",
+        "accentLight": "#C2A368",
+        "border": "rgba(194, 163, 104, 0.42)",
+        "sealBg": "#C2A368",
+        "sealRing": "#EBE0C6",
+        "sealText": "#253447",
+        "debossBase": "#DCE7F0",
+        "debossShadow": "rgba(37, 52, 71, 0.16)",
+        "debossHighlight": "rgba(255, 255, 255, 0.9)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "rayyan-camille",
+      "templateId": "WD083",
+      "themeName": "Istana Kayangan Biru",
+      "themeStyle": "WD083 • Fairytale Castle & Powder Blue Relief",
+      "themeAccent": "#253447",
+      "badge": "WD083",
+      "eventTitle": "Majlis Resepsi",
+      "groomShort": "Rayyan",
+      "brideShort": "Camille",
+      "groomFull": "Rayyan Zulkarnain bin Tan Sri Azmi",
+      "brideFull": "Puteri Camille Adriana binti Megat Faris",
+      "hosts": "Tan Sri Azmi & Puan Sri Marlina",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2029-11-17T19:00:00+08:00",
+      "dateText": "Sabtu, 17 November 2029",
+      "hijriText": "10 Rejab 1451H",
+      "timeText": "7:00 PM – 11:00 PM",
+      "venueName": "The Chateau Palace, Bukit Tinggi",
+      "venueAddress": "KM 48 Persimpangan Bertingkat, 28750 Pahang",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Chateau%20Palace%2C%20Bukit%20Tinggi",
+      "wazeUrl": "https://waze.com/ul?q=The%20Chateau%20Palace%2C%20Bukit%20Tinggi",
+      "schedule": [
+        {
+          "time": "6:30 PM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "8:00 PM",
+          "title": "Jamuan Diraja",
+          "icon": "banquet"
+        },
+        {
+          "time": "9:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Istana Kayangan Biru"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Rayyan & Camille"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Tan Sri Azmi (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Rayyan (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Rayyan & Camille",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "rayyan-camille-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Rayyan & Camille! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 83
+  },
+  {
+    "id": "WD084",
+    "slug": "wan-izzat-farah",
+    "name": "Songket Zamrud Terengganu",
+    "category": "Tradisional",
+    "description": "Pintu lipat dua zamrud diraja berukir tenunan Pucuk Rebung & Bunga Tanjung dengan loket mohor Kerongsang emas 24k.",
+    "coverImagePath": "/covers/wd084.svg",
+    "previewImagePath": "/covers/wd084.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd084-songket-emerald",
+      "openingStyle": "tactile-deboss-bifold",
+      "sealMotif": "kerongsang-medallion",
+      "venueArt": "malay-palace-pavilion",
+      "frameStyle": "songket-arch",
+      "fabricTexture": "silk",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#FBF8F1",
+        "surface": "#FFFDF8",
+        "coverTop": "#0E3B2E",
+        "coverBottom": "#092B21",
+        "coverFlap": "#134939",
+        "coverText": "#FBF8F1",
+        "coverMuted": "#E6CB7C",
+        "text": "#0E3B2E",
+        "muted": "#587066",
+        "accent": "#0E3B2E",
+        "accentLight": "#D4AF37",
+        "border": "rgba(212, 175, 55, 0.48)",
+        "sealBg": "#D4AF37",
+        "sealRing": "#F5E2A0",
+        "sealText": "#0A291F",
+        "debossBase": "#0E3B2E",
+        "debossShadow": "rgba(0, 0, 0, 0.34)",
+        "debossHighlight": "rgba(212, 175, 55, 0.32)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "wan-izzat-farah",
+      "templateId": "WD084",
+      "themeName": "Songket Zamrud Terengganu",
+      "themeStyle": "WD084 • Emerald Tenun & Gold Kerongsang",
+      "themeAccent": "#0E3B2E",
+      "badge": "WD084",
+      "eventTitle": "Istiadat Persandingan",
+      "groomShort": "Wan Izzat",
+      "brideShort": "Farah",
+      "groomFull": "Wan Izzat Hakim bin Wan Sulaiman",
+      "brideFull": "Farah Natasya binti Tengku Azhar",
+      "hosts": "Wan Sulaiman & Che Puan Rohana",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2029-11-24T11:30:00+08:00",
+      "dateText": "Sabtu, 24 November 2029",
+      "hijriText": "17 Rejab 1451H",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "Balai Seri Songket, Kuala Terengganu",
+      "venueAddress": "Jalan Sultan Zainal Abidin, 20000 Terengganu",
+      "googleMapsUrl": "https://maps.google.com/?q=Balai%20Seri%20Songket%2C%20Kuala%20Terengganu",
+      "wazeUrl": "https://waze.com/ul?q=Balai%20Seri%20Songket%2C%20Kuala%20Terengganu",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan & Persandingan",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Songket Zamrud Terengganu"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Wan Izzat & Farah"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Wan Sulaiman (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Wan Izzat (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Wan Izzat & Farah",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "wan-izzat-farah-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Wan Izzat & Farah! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 84
+  },
+  {
+    "id": "WD085",
+    "slug": "tariq-qistina",
+    "name": "Kubah Cordoba",
+    "category": "Islamik",
+    "description": "Sampul poket suede terakota dengan mohor bintang Girih Islamik, gerbang ladam berkembar Andalusia & kaligrafi Bismillah.",
+    "coverImagePath": "/covers/wd085.svg",
+    "previewImagePath": "/covers/wd085.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd085-cordoba-arch",
+      "openingStyle": "tactile-velvet-pocket",
+      "sealMotif": "girih-star",
+      "venueArt": "cordoba-dome",
+      "frameStyle": "moorish-double-arch",
+      "fabricTexture": "suede",
+      "showBismillah": true,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Amiri', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Libre Baskerville', Georgia, serif"
+      },
+      "palette": {
+        "bg": "#F6F0E6",
+        "surface": "#FCF9F2",
+        "coverTop": "#B55D43",
+        "coverBottom": "#8F4530",
+        "coverFlap": "#C3694E",
+        "coverText": "#F6F0E6",
+        "coverMuted": "#F1D9A8",
+        "text": "#2F3E34",
+        "muted": "#7B5F52",
+        "accent": "#B55D43",
+        "accentLight": "#C49A45",
+        "border": "rgba(196, 154, 69, 0.45)",
+        "sealBg": "#C49A45",
+        "sealRing": "#EBD39C",
+        "sealText": "#2F3E34",
+        "clusterPrimary": "#C49A45",
+        "clusterSecondary": "#F2E5D2",
+        "clusterLeaf": "#2F3E34"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "tariq-qistina",
+      "templateId": "WD085",
+      "themeName": "Kubah Cordoba",
+      "themeStyle": "WD085 • Andalusian Moorish Arch & Terracotta",
+      "themeAccent": "#B55D43",
+      "badge": "WD085",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Tariq",
+      "brideShort": "Qistina",
+      "groomFull": "Muhammad Tariq Ziyad bin Haji Idris",
+      "brideFull": "Qistina Balqis binti Ustaz Rahman",
+      "hosts": "Haji Idris bin Kassim & Hajah Mariam",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2029-12-01T11:30:00+08:00",
+      "dateText": "Sabtu, 1 Disember 2029",
+      "hijriText": "24 Rejab 1451H",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "Astaka Morocco, Taman Botani",
+      "venueAddress": "Presint 1, 62000 Wilayah Persekutuan Putrajaya",
+      "googleMapsUrl": "https://maps.google.com/?q=Astaka%20Morocco%2C%20Taman%20Botani",
+      "wazeUrl": "https://waze.com/ul?q=Astaka%20Morocco%2C%20Taman%20Botani",
+      "schedule": [
+        {
+          "time": "10:00 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:00 PM",
+          "title": "Jamuan & Doa Selamat",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:00 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Kubah Cordoba"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Tariq & Qistina"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Haji Idris bin Kassim (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Tariq (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Tariq & Qistina",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "tariq-qistina-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Tariq & Qistina! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 85
+  },
+  {
+    "id": "WD086",
+    "slug": "derrick-meiling",
+    "name": "Sutera Nyonya Melaka",
+    "category": "Tradisional",
+    "description": "Sampul lipatan pepenjuru hijau seladon berukir timbulan bunga peoni & ekor feniks Peranakan dengan ikon aturcara porselin.",
+    "coverImagePath": "/covers/wd086.svg",
+    "previewImagePath": "/covers/wd086.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd086-nyonya-celadon",
+      "openingStyle": "tactile-crossfold-emboss",
+      "sealMotif": "phoenix-peony",
+      "venueArt": "melaka-courtyard-arch",
+      "frameStyle": "porcelain-filigree",
+      "fabricTexture": "silk",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "porcelain",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Satisfy', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#FDFBF7",
+        "surface": "#FFFFFF",
+        "coverTop": "#DFECE9",
+        "coverBottom": "#CFE2DE",
+        "coverFlap": "#E8F2F0",
+        "text": "#243C3A",
+        "muted": "#627B78",
+        "accent": "#D4747E",
+        "accentLight": "#C59B56",
+        "border": "rgba(197, 155, 86, 0.42)",
+        "sealBg": "#D4747E",
+        "sealRing": "#EED2A5",
+        "sealText": "#FDFBF7",
+        "debossBase": "#DFECE9",
+        "debossShadow": "rgba(36, 60, 58, 0.16)",
+        "debossHighlight": "rgba(255, 255, 255, 0.92)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "derrick-meiling",
+      "templateId": "WD086",
+      "themeName": "Sutera Nyonya Melaka",
+      "themeStyle": "WD086 • Peranakan Celadon & Phoenix Relief",
+      "themeAccent": "#D4747E",
+      "badge": "WD086",
+      "eventTitle": "Majlis Resepsi",
+      "groomShort": "Derrick",
+      "brideShort": "Mei Ling",
+      "groomFull": "Derrick Tan Wei Sheng",
+      "brideFull": "Clarissa Mei Ling Lim",
+      "hosts": "Mr. & Mrs. Tan Boon Huat & Mr. & Mrs. Lim Kah Seng",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2029-12-08T18:30:00+08:00",
+      "dateText": "Sabtu, 8 Disember 2029",
+      "hijriText": "",
+      "timeText": "6:30 PM – 10:30 PM",
+      "venueName": "The Majestic Malacca, Melaka",
+      "venueAddress": "188 Jalan Bunga Raya, 75100 Melaka",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Majestic%20Malacca%2C%20Melaka",
+      "wazeUrl": "https://waze.com/ul?q=The%20Majestic%20Malacca%2C%20Melaka",
+      "schedule": [
+        {
+          "time": "5:30 PM",
+          "title": "Upacara Teh",
+          "icon": "teacup"
+        },
+        {
+          "time": "7:30 PM",
+          "title": "Jamuan Peranakan",
+          "icon": "banquet"
+        },
+        {
+          "time": "9:00 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Sutera Nyonya Melaka"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Derrick & Mei Ling"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Mr. (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Derrick (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Derrick & Mei Ling",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "derrick-meiling-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Derrick & Mei Ling! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 86
+  },
+  {
+    "id": "WD087",
+    "slug": "idris-nadia",
+    "name": "Malam Cakerawala",
+    "category": "Mewah",
+    "description": "Sampul poket baldu biru malam diapit ranting eukaliptus emas & bintang, dimeterai cop lilin bulan sabit dan kompas.",
+    "coverImagePath": "/covers/wd087.svg",
+    "previewImagePath": "/covers/wd087.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd087-midnight-astrolabe",
+      "openingStyle": "tactile-velvet-pocket",
+      "sealMotif": "crescent-compass",
+      "venueArt": "celestial-observatory",
+      "frameStyle": "celestial-arch",
+      "fabricTexture": "velvet",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Montserrat', sans-serif"
+      },
+      "palette": {
+        "bg": "#F7F2E6",
+        "surface": "#FBF8F0",
+        "coverTop": "#0D162C",
+        "coverBottom": "#070D1C",
+        "coverFlap": "#13203E",
+        "coverText": "#F7F2E6",
+        "coverMuted": "#DFB962",
+        "text": "#0D162C",
+        "muted": "#57627A",
+        "accent": "#0D162C",
+        "accentLight": "#DFB962",
+        "border": "rgba(223, 185, 98, 0.46)",
+        "sealBg": "#DFB962",
+        "sealRing": "#F7E7B8",
+        "sealText": "#0D162C",
+        "clusterPrimary": "#DFB962",
+        "clusterSecondary": "#F7F2E6",
+        "clusterLeaf": "#25395E"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "idris-nadia",
+      "templateId": "WD087",
+      "themeName": "Malam Cakerawala",
+      "themeStyle": "WD087 • Midnight Navy Velvet & Astrolabe Seal",
+      "themeAccent": "#0D162C",
+      "badge": "WD087",
+      "eventTitle": "Majlis Resepsi Malam",
+      "groomShort": "Idris",
+      "brideShort": "Nadia",
+      "groomFull": "Muhammad Idris Iskandar bin Roslan",
+      "brideFull": "Nadia Arissa binti Dato’ Kamal",
+      "hosts": "Encik Roslan & Puan Faridah",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2029-12-15T19:30:00+08:00",
+      "dateText": "Sabtu, 15 Disember 2029",
+      "hijriText": "9 Syaaban 1451H",
+      "timeText": "7:30 PM – 11:00 PM",
+      "venueName": "Sky Glass Observatory, KL",
+      "venueAddress": "Menara Kuala Lumpur, 50250 Kuala Lumpur",
+      "googleMapsUrl": "https://maps.google.com/?q=Sky%20Glass%20Observatory%2C%20KL",
+      "wazeUrl": "https://waze.com/ul?q=Sky%20Glass%20Observatory%2C%20KL",
+      "schedule": [
+        {
+          "time": "6:30 PM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "8:00 PM",
+          "title": "Makan Malam Gala",
+          "icon": "banquet"
+        },
+        {
+          "time": "9:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Malam Cakerawala"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Idris & Nadia"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Encik Roslan (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Idris (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Idris & Nadia",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "idris-nadia-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Idris & Nadia! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 87
+  },
+  {
+    "id": "WD088",
+    "slug": "azim-hannah",
+    "name": "Château de Loire",
+    "category": "Alam",
+    "description": "Pintu lipat dua hijau sage berukir timbulan dahan zaitun & mohor kalungan gangsa bersama ilustrasi gerbang batu Perancis.",
+    "coverImagePath": "/covers/wd088.svg",
+    "previewImagePath": "/covers/wd088.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd088-loire-olive",
+      "openingStyle": "tactile-deboss-bifold",
+      "sealMotif": "olive-wreath",
+      "venueArt": "french-chateau",
+      "frameStyle": "asymmetric-botanical-arch",
+      "fabricTexture": "cotton",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Alex Brush', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#F8F5EE",
+        "surface": "#FDFBF7",
+        "coverTop": "#DFE5DC",
+        "coverBottom": "#D2DBD0",
+        "coverFlap": "#E6ECE3",
+        "text": "#2D3F32",
+        "muted": "#617266",
+        "accent": "#2D3F32",
+        "accentLight": "#C2A162",
+        "border": "rgba(194, 161, 98, 0.4)",
+        "sealBg": "#C2A162",
+        "sealRing": "#E8D6AF",
+        "sealText": "#233327",
+        "debossBase": "#DFE5DC",
+        "debossShadow": "rgba(45, 63, 50, 0.16)",
+        "debossHighlight": "rgba(255, 255, 255, 0.88)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "azim-hannah",
+      "templateId": "WD088",
+      "themeName": "Château de Loire",
+      "themeStyle": "WD088 • Sage Olive Estate & Architectural Etching",
+      "themeAccent": "#2D3F32",
+      "badge": "WD088",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Azim",
+      "brideShort": "Hannah",
+      "groomFull": "Azim Danial bin Ir. Shamsudin",
+      "brideFull": "Hannah Zulaikha binti Dr. Hafiz",
+      "hosts": "Ir. Shamsudin & Puan Noor Azlina",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2029-12-22T11:30:00+08:00",
+      "dateText": "Sabtu, 22 Disember 2029",
+      "hijriText": "16 Syaaban 1451H",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "Villa Loire Glasshouse, Seputeh",
+      "venueAddress": "17 Lorong Syed Putra Kiri, 50460 Kuala Lumpur",
+      "googleMapsUrl": "https://maps.google.com/?q=Villa%20Loire%20Glasshouse%2C%20Seputeh",
+      "wazeUrl": "https://waze.com/ul?q=Villa%20Loire%20Glasshouse%2C%20Seputeh",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan Taman",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Château de Loire"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Azim & Hannah"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Ir. Shamsudin (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Azim (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Azim & Hannah",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "azim-hannah-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Azim & Hannah! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 88
+  },
+  {
+    "id": "WD089",
+    "slug": "luqman-sofia",
+    "name": "Poskad Riviera",
+    "category": "Alam",
+    "description": "Sampul poket linen biru kobalt dengan mohor jubin Mediterranean dan jambangan lemon serta bunga kertas pesisir pantai.",
+    "coverImagePath": "/covers/wd089.svg",
+    "previewImagePath": "/covers/wd089.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd089-amalfi-riviera",
+      "openingStyle": "tactile-velvet-pocket",
+      "sealMotif": "majolica-tile",
+      "venueArt": "amalfi-coastal-arch",
+      "frameStyle": "riviera-arch",
+      "fabricTexture": "linen",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Playfair Display', Georgia, serif",
+        "script": "'Alex Brush', cursive",
+        "body": "'Montserrat', sans-serif"
+      },
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#FCFDFD",
+        "coverTop": "#1B4980",
+        "coverBottom": "#133763",
+        "coverFlap": "#225696",
+        "coverText": "#FFFFFF",
+        "coverMuted": "#F3D487",
+        "text": "#1B4980",
+        "muted": "#4E6648",
+        "accent": "#1B4980",
+        "accentLight": "#DDA83F",
+        "border": "rgba(27, 73, 128, 0.3)",
+        "sealBg": "#DDA83F",
+        "sealRing": "#F7E0A3",
+        "sealText": "#133763",
+        "clusterPrimary": "#DDA83F",
+        "clusterSecondary": "#D95D82",
+        "clusterLeaf": "#4E6648"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "luqman-sofia",
+      "templateId": "WD089",
+      "themeName": "Poskad Riviera",
+      "themeStyle": "WD089 • Amalfi Cobalt & Citrus Majolica",
+      "themeAccent": "#1B4980",
+      "badge": "WD089",
+      "eventTitle": "Majlis Resepsi",
+      "groomShort": "Luqman",
+      "brideShort": "Sofia",
+      "groomFull": "Luqman Hakimi bin Zainuddin",
+      "brideFull": "Sofia Elena binti Datuk Johan",
+      "hosts": "Encik Zainuddin & Puan Sharifah",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-01-05T16:30:00+08:00",
+      "dateText": "Sabtu, 5 Januari 2030",
+      "hijriText": "",
+      "timeText": "4:30 PM – 9:30 PM",
+      "venueName": "The Datai Cove, Langkawi",
+      "venueAddress": "Jalan Teluk Datai, 07000 Langkawi, Kedah",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Datai%20Cove%2C%20Langkawi",
+      "wazeUrl": "https://waze.com/ul?q=The%20Datai%20Cove%2C%20Langkawi",
+      "schedule": [
+        {
+          "time": "4:00 PM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "6:00 PM",
+          "title": "Jamuan Pesisir",
+          "icon": "banquet"
+        },
+        {
+          "time": "7:45 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Poskad Riviera"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Luqman & Sofia"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Encik Zainuddin (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Luqman (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Luqman & Sofia",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "luqman-sofia-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Luqman & Sofia! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 89
+  },
+  {
+    "id": "WD090",
+    "slug": "farid-amira",
+    "name": "Kebun Teh Cameron",
+    "category": "Bunga",
+    "description": "Sampul lipatan pepenjuru merah jambu antik berukir ukiran Victoria & mohor kameo bujur bersama ilustrasi pintu taman teh.",
+    "coverImagePath": "/covers/wd090.svg",
+    "previewImagePath": "/covers/wd090.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd090-cameron-cameo",
+      "openingStyle": "tactile-crossfold-emboss",
+      "sealMotif": "oval-cameo",
+      "venueArt": "garden-gate-teacup",
+      "frameStyle": "cameo-arch",
+      "fabricTexture": "cotton",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Playfair Display', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#FCF9F5",
+        "surface": "#FFFFFF",
+        "coverTop": "#F3E2E4",
+        "coverBottom": "#E9D3D6",
+        "coverFlap": "#F7EAEC",
+        "text": "#7D3C47",
+        "muted": "#8D666D",
+        "accent": "#7D3C47",
+        "accentLight": "#C69F59",
+        "border": "rgba(198, 159, 89, 0.38)",
+        "sealBg": "#C69F59",
+        "sealRing": "#F2E0BD",
+        "sealText": "#5F2831",
+        "debossBase": "#F3E2E4",
+        "debossShadow": "rgba(125, 60, 71, 0.16)",
+        "debossHighlight": "rgba(255, 255, 255, 0.92)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "farid-amira",
+      "templateId": "WD090",
+      "themeName": "Kebun Teh Cameron",
+      "themeStyle": "WD090 • Dusty Rose & English Porcelain Cameo",
+      "themeAccent": "#7D3C47",
+      "badge": "WD090",
+      "eventTitle": "Majlis Jamuan Teh",
+      "groomShort": "Farid",
+      "brideShort": "Amira",
+      "groomFull": "Ahmad Farid Naufal bin Hassan",
+      "brideFull": "Amira Yasmin binti Dato’ Rosli",
+      "hosts": "Encik Hassan & Puan Hajah Halimah",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-01-12T14:30:00+08:00",
+      "dateText": "Sabtu, 12 Januari 2030",
+      "hijriText": "",
+      "timeText": "2:30 PM – 6:30 PM",
+      "venueName": "The Lakehouse, Cameron Highlands",
+      "venueAddress": "30th Mile Ringlet, 39200 Cameron Highlands, Pahang",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Lakehouse%2C%20Cameron%20Highlands",
+      "wazeUrl": "https://waze.com/ul?q=The%20Lakehouse%2C%20Cameron%20Highlands",
+      "schedule": [
+        {
+          "time": "1:30 PM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "3:00 PM",
+          "title": "Jamuan Teh Inggeris",
+          "icon": "teacup"
+        },
+        {
+          "time": "4:45 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Kebun Teh Cameron"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Farid & Amira"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Encik Hassan (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Farid (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Farid & Amira",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "farid-amira-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Farid & Amira! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 90
+  },
+  {
+    "id": "WD091",
+    "slug": "kenji-hana",
+    "name": "Seni Kintsugi Kyoto",
+    "category": "Moden",
+    "description": "Pintu washi lipat dua berukir ombak Seigaiha & urat emas Kintsugi yang bertemu pada mohor lilin burung jenjang.",
+    "coverImagePath": "/covers/wd091.svg",
+    "previewImagePath": "/covers/wd091.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd091-kintsugi-kyoto",
+      "openingStyle": "tactile-deboss-bifold",
+      "sealMotif": "origami-crane",
+      "venueArt": "kyoto-pavilion",
+      "frameStyle": "kintsugi-frame",
+      "fabricTexture": "washi",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Alex Brush', cursive",
+        "body": "'Montserrat', sans-serif"
+      },
+      "palette": {
+        "bg": "#F5F1E8",
+        "surface": "#FAF7F0",
+        "coverTop": "#EFEAE0",
+        "coverBottom": "#E6DFD1",
+        "coverFlap": "#F5F1E8",
+        "text": "#22211F",
+        "muted": "#6E675D",
+        "accent": "#B3392B",
+        "accentLight": "#CFA349",
+        "border": "rgba(207, 163, 73, 0.45)",
+        "sealBg": "#B3392B",
+        "sealRing": "#CFA349",
+        "sealText": "#F5F1E8",
+        "debossBase": "#EFEAE0",
+        "debossShadow": "rgba(34, 33, 31, 0.16)",
+        "debossHighlight": "rgba(255, 255, 255, 0.88)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "kenji-hana",
+      "templateId": "WD091",
+      "themeName": "Seni Kintsugi Kyoto",
+      "themeStyle": "WD091 • Sumi Charcoal & Gold-Veined Washi",
+      "themeAccent": "#B3392B",
+      "badge": "WD091",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Kenji",
+      "brideShort": "Hana",
+      "groomFull": "Adam Kenji Takahashi",
+      "brideFull": "Hana Insyirah binti Azlan",
+      "hosts": "Keluarga Takahashi & Keluarga Azlan",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-01-19T11:30:00+08:00",
+      "dateText": "Sabtu, 19 Januari 2030",
+      "hijriText": "",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "Japanese Tea Garden, Bukit Tinggi",
+      "venueAddress": "Colmar Tropicale, 28750 Bentong, Pahang",
+      "googleMapsUrl": "https://maps.google.com/?q=Japanese%20Tea%20Garden%2C%20Bukit%20Tinggi",
+      "wazeUrl": "https://waze.com/ul?q=Japanese%20Tea%20Garden%2C%20Bukit%20Tinggi",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan & Resepsi",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Seni Kintsugi Kyoto"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Kenji & Hana"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Keluarga Takahashi (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Kenji (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Kenji & Hana",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "kenji-hana-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Kenji & Hana! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 91
+  },
+  {
+    "id": "WD092",
+    "slug": "armand-sophia",
+    "name": "Gatsby Art Deco",
+    "category": "Mewah",
+    "description": "Sampul poket oniks hitam matte bergaris emas Art Deco bertingkat dengan mohor berlian geometri dan simetri 1920-an.",
+    "coverImagePath": "/covers/wd092.svg",
+    "previewImagePath": "/covers/wd092.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd092-gatsby-deco",
+      "openingStyle": "tactile-velvet-pocket",
+      "sealMotif": "deco-diamond",
+      "venueArt": "art-deco-ballroom",
+      "frameStyle": "deco-stepped",
+      "fabricTexture": "matte-onyx",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Playfair Display', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Montserrat', sans-serif"
+      },
+      "palette": {
+        "bg": "#F9F5EC",
+        "surface": "#FFFDF8",
+        "coverTop": "#161616",
+        "coverBottom": "#0D0D0D",
+        "coverFlap": "#212121",
+        "coverText": "#F9F5EC",
+        "coverMuted": "#D1AC5C",
+        "text": "#161616",
+        "muted": "#665F52",
+        "accent": "#161616",
+        "accentLight": "#D1AC5C",
+        "border": "rgba(209, 172, 92, 0.5)",
+        "sealBg": "#D1AC5C",
+        "sealRing": "#F4DFAA",
+        "sealText": "#161616",
+        "clusterPrimary": "#D1AC5C",
+        "clusterSecondary": "#F9F5EC",
+        "clusterLeaf": "#34312A"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "armand-sophia",
+      "templateId": "WD092",
+      "themeName": "Gatsby Art Deco",
+      "themeStyle": "WD092 • Onyx, Champagne & Geometric Sunburst",
+      "themeAccent": "#161616",
+      "badge": "WD092",
+      "eventTitle": "Grand Evening Gala",
+      "groomShort": "Armand",
+      "brideShort": "Sophia",
+      "groomFull": "Armand Mikhail bin Tan Sri Farid",
+      "brideFull": "Sophia Liyana binti Dato’ Razali",
+      "hosts": "Tan Sri Farid & Puan Sri Zaleha",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-01-26T19:30:00+08:00",
+      "dateText": "Sabtu, 26 Januari 2030",
+      "hijriText": "",
+      "timeText": "7:30 PM – 11:30 PM",
+      "venueName": "The Majestic Ballroom, KL",
+      "venueAddress": "5 Jalan Sultan Hishamuddin, 50000 Kuala Lumpur",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Majestic%20Ballroom%2C%20KL",
+      "wazeUrl": "https://waze.com/ul?q=The%20Majestic%20Ballroom%2C%20KL",
+      "schedule": [
+        {
+          "time": "6:45 PM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "8:00 PM",
+          "title": "Gala Resepsi",
+          "icon": "banquet"
+        },
+        {
+          "time": "9:45 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Gatsby Art Deco"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Armand & Sophia"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Tan Sri Farid (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Armand (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Armand & Sophia",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "armand-sophia-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Armand & Sophia! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 92
+  },
+  {
+    "id": "WD093",
+    "slug": "haikal-nadia",
+    "name": "Pantai Santorini",
+    "category": "Alam",
+    "description": "Pintu putih kapur berukir timbulan gerbang Yunani dengan mohor ombak biru nilam-emas dan sentuhan bunga kertas magenta.",
+    "coverImagePath": "/covers/wd093.svg",
+    "previewImagePath": "/covers/wd093.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd093-santorini-dome",
+      "openingStyle": "tactile-deboss-bifold",
+      "sealMotif": "aegean-wave",
+      "venueArt": "santorini-blue-dome",
+      "frameStyle": "asymmetric-gold-arch",
+      "fabricTexture": "plaster",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Playfair Display', Georgia, serif",
+        "script": "'Alex Brush', cursive",
+        "body": "'Montserrat', sans-serif"
+      },
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#FCFBF9",
+        "coverTop": "#FFFFFF",
+        "coverBottom": "#F5F2EC",
+        "coverFlap": "#FFFFFF",
+        "text": "#1D3C63",
+        "muted": "#69788B",
+        "accent": "#2563A6",
+        "accentLight": "#B83B66",
+        "border": "rgba(37, 99, 166, 0.3)",
+        "sealBg": "#2563A6",
+        "sealRing": "#D9B872",
+        "sealText": "#FFFFFF",
+        "debossBase": "#FAF8F5",
+        "debossShadow": "rgba(37, 99, 166, 0.14)",
+        "debossHighlight": "rgba(255, 255, 255, 0.96)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "haikal-nadia",
+      "templateId": "WD093",
+      "themeName": "Pantai Santorini",
+      "themeStyle": "WD093 • Whitewashed Dome & Bougainvillea",
+      "themeAccent": "#2563A6",
+      "badge": "WD093",
+      "eventTitle": "Majlis Resepsi",
+      "groomShort": "Haikal",
+      "brideShort": "Nadia",
+      "groomFull": "Haikal Iman bin Mohd Nasir",
+      "brideFull": "Nadia Batrisya binti Ismail",
+      "hosts": "Encik Mohd Nasir & Puan Kartini",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-02-02T17:00:00+08:00",
+      "dateText": "Sabtu, 2 Februari 2030",
+      "hijriText": "",
+      "timeText": "5:00 PM – 10:00 PM",
+      "venueName": "Santorini Cliff Pavilion, Penang",
+      "venueAddress": "Batu Ferringhi, 11100 Pulau Pinang",
+      "googleMapsUrl": "https://maps.google.com/?q=Santorini%20Cliff%20Pavilion%2C%20Penang",
+      "wazeUrl": "https://waze.com/ul?q=Santorini%20Cliff%20Pavilion%2C%20Penang",
+      "schedule": [
+        {
+          "time": "4:30 PM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "6:30 PM",
+          "title": "Jamuan Senja",
+          "icon": "banquet"
+        },
+        {
+          "time": "8:15 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Pantai Santorini"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Haikal & Nadia"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Encik Mohd Nasir (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Haikal (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Haikal & Nadia",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "haikal-nadia-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Haikal & Nadia! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 93
+  },
+  {
+    "id": "WD094",
+    "slug": "danish-marissa",
+    "name": "Taman Orkid Perak",
+    "category": "Bunga",
+    "description": "Sampul lipatan pepenjuru kelabu merpati berukir timbulan orkid Phalaenopsis terjuntai & mohor lilin perak platinum.",
+    "coverImagePath": "/covers/wd094.svg",
+    "previewImagePath": "/covers/wd094.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd094-orchid-platinum",
+      "openingStyle": "tactile-crossfold-emboss",
+      "sealMotif": "orchid-blossom",
+      "venueArt": "glass-orchid-house",
+      "frameStyle": "asymmetric-botanical-arch",
+      "fabricTexture": "cotton",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Montserrat', sans-serif"
+      },
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#FBFBFD",
+        "coverTop": "#E8EAED",
+        "coverBottom": "#DCE0E5",
+        "coverFlap": "#EEF0F2",
+        "text": "#1F2429",
+        "muted": "#6C757E",
+        "accent": "#1F2429",
+        "accentLight": "#8A949E",
+        "border": "rgba(138, 148, 158, 0.42)",
+        "sealBg": "#8A949E",
+        "sealRing": "#D9DFE6",
+        "sealText": "#FFFFFF",
+        "debossBase": "#E8EAED",
+        "debossShadow": "rgba(31, 36, 41, 0.16)",
+        "debossHighlight": "rgba(255, 255, 255, 0.94)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "danish-marissa",
+      "templateId": "WD094",
+      "themeName": "Taman Orkid Perak",
+      "themeStyle": "WD094 • Dove Grey & Platinum Foil Relief",
+      "themeAccent": "#1F2429",
+      "badge": "WD094",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Danish",
+      "brideShort": "Marissa",
+      "groomFull": "Danish Aiman bin Datuk Zulkifli",
+      "brideFull": "Marissa Qalesya binti Dr. Hamid",
+      "hosts": "Datuk Zulkifli & Datin Noraini",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-02-09T11:30:00+08:00",
+      "dateText": "Sabtu, 9 Februari 2030",
+      "hijriText": "",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "The Orchid Glasshouse, Putrajaya",
+      "venueAddress": "Taman Botani, Presint 1, 62000 Putrajaya",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Orchid%20Glasshouse%2C%20Putrajaya",
+      "wazeUrl": "https://waze.com/ul?q=The%20Orchid%20Glasshouse%2C%20Putrajaya",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan & Resepsi",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Taman Orkid Perak"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Danish & Marissa"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Datuk Zulkifli (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Danish (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Danish & Marissa",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "danish-marissa-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Danish & Marissa! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 94
+  },
+  {
+    "id": "WD095",
+    "slug": "khalid-layla-s",
+    "name": "Senja di Gurun",
+    "category": "Alam",
+    "description": "Sampul poket tembaga terakota diapit rumput pampas & daun palma kering bersama cop lilin sinaran mentari tembaga.",
+    "coverImagePath": "/covers/wd095.svg",
+    "previewImagePath": "/covers/wd095.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd095-desert-copper",
+      "openingStyle": "tactile-velvet-pocket",
+      "sealMotif": "desert-sunburst",
+      "venueArt": "desert-arch-pavilion",
+      "frameStyle": "asymmetric-gold-arch",
+      "fabricTexture": "suede",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Alex Brush', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#F4E8DA",
+        "surface": "#FBF5EC",
+        "coverTop": "#B86442",
+        "coverBottom": "#934C30",
+        "coverFlap": "#C77250",
+        "coverText": "#F4E8DA",
+        "coverMuted": "#F1D4A2",
+        "text": "#2C1E18",
+        "muted": "#7E5E4E",
+        "accent": "#B86442",
+        "accentLight": "#D8B26E",
+        "border": "rgba(184, 100, 66, 0.36)",
+        "sealBg": "#C87849",
+        "sealRing": "#F0D3A0",
+        "sealText": "#2C1E18",
+        "clusterPrimary": "#D8B26E",
+        "clusterSecondary": "#F4E8DA",
+        "clusterLeaf": "#8B5C42"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "khalid-layla-s",
+      "templateId": "WD095",
+      "themeName": "Senja di Gurun",
+      "themeStyle": "WD095 • Warm Sand, Copper & Desert Arch",
+      "themeAccent": "#B86442",
+      "badge": "WD095",
+      "eventTitle": "Majlis Resepsi",
+      "groomShort": "Khalid",
+      "brideShort": "Layla",
+      "groomFull": "Khalid Al-Faruq bin Nasir",
+      "brideFull": "Layla Zahra binti Hashim",
+      "hosts": "Encik Nasir & Puan Hajah Khadijah",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-02-16T17:30:00+08:00",
+      "dateText": "Sabtu, 16 Februari 2030",
+      "hijriText": "",
+      "timeText": "5:30 PM – 10:30 PM",
+      "venueName": "The Sandstone Courtyard, Sepang",
+      "venueAddress": "Bagan Lalang, 43950 Sungai Pelek, Selangor",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Sandstone%20Courtyard%2C%20Sepang",
+      "wazeUrl": "https://waze.com/ul?q=The%20Sandstone%20Courtyard%2C%20Sepang",
+      "schedule": [
+        {
+          "time": "5:00 PM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "7:00 PM",
+          "title": "Jamuan Senja",
+          "icon": "banquet"
+        },
+        {
+          "time": "8:45 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Senja di Gurun"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Khalid & Layla"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Encik Nasir (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Khalid (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Khalid & Layla",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "khalid-layla-s-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Khalid & Layla! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 95
+  },
+  {
+    "id": "WD096",
+    "slug": "nadim-safiya",
+    "name": "Hutan Rimba Zamrud",
+    "category": "Alam",
+    "description": "Pintu lipat dua hijau rimba pain berukir timbulan pakis & eukaliptus dengan mohor emas berukir rusa dan daun pakis.",
+    "coverImagePath": "/covers/wd096.svg",
+    "previewImagePath": "/covers/wd096.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd096-forest-fern",
+      "openingStyle": "tactile-deboss-bifold",
+      "sealMotif": "stag-fern",
+      "venueArt": "forest-lodge-arch",
+      "frameStyle": "asymmetric-botanical-arch",
+      "fabricTexture": "velvet",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Alex Brush', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#F6F4EE",
+        "surface": "#FCFBF7",
+        "coverTop": "#193024",
+        "coverBottom": "#112219",
+        "coverFlap": "#213D2E",
+        "coverText": "#F6F4EE",
+        "coverMuted": "#DEC280",
+        "text": "#193024",
+        "muted": "#5D7062",
+        "accent": "#193024",
+        "accentLight": "#C7A254",
+        "border": "rgba(199, 162, 84, 0.42)",
+        "sealBg": "#C7A254",
+        "sealRing": "#EFE0B3",
+        "sealText": "#14261C",
+        "debossBase": "#193024",
+        "debossShadow": "rgba(0, 0, 0, 0.35)",
+        "debossHighlight": "rgba(107, 135, 112, 0.35)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "nadim-safiya",
+      "templateId": "WD096",
+      "themeName": "Hutan Rimba Zamrud",
+      "themeStyle": "WD096 • Deep Forest Velvet & Fern Emboss",
+      "themeAccent": "#193024",
+      "badge": "WD096",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Nadim",
+      "brideShort": "Safiya",
+      "groomFull": "Nadim Syakir bin Dato’ Ibrahim",
+      "brideFull": "Safiya Medina binti Razak",
+      "hosts": "Dato’ Ibrahim & Datin Aminah",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-02-23T11:30:00+08:00",
+      "dateText": "Sabtu, 23 Februari 2030",
+      "hijriText": "",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "Enderong Pine Lodge, Janda Baik",
+      "venueAddress": "Tanarimba, Kampung Janda Baik, 28750 Pahang",
+      "googleMapsUrl": "https://maps.google.com/?q=Enderong%20Pine%20Lodge%2C%20Janda%20Baik",
+      "wazeUrl": "https://waze.com/ul?q=Enderong%20Pine%20Lodge%2C%20Janda%20Baik",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan Rimba",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Hutan Rimba Zamrud"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Nadim & Safiya"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Dato’ Ibrahim (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Nadim (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Nadim & Safiya",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "nadim-safiya-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Nadim & Safiya! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 96
+  },
+  {
+    "id": "WD097",
+    "slug": "hafiz-zulaikha",
+    "name": "Surat Cinta Klasik",
+    "category": "Klasik",
+    "description": "Sampul lipatan pepenjuru kertas kapas antik berukir cop pos vintaj, tepi kertas koyak deckled & mohor monogram merah tua.",
+    "coverImagePath": "/covers/wd097.svg",
+    "previewImagePath": "/covers/wd097.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd097-heirloom-letter",
+      "openingStyle": "tactile-crossfold-emboss",
+      "sealMotif": "crimson-monogram",
+      "venueArt": "heritage-manor-stamp",
+      "frameStyle": "deckled-heirloom",
+      "fabricTexture": "cotton",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Libre Baskerville', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Libre Baskerville', Georgia, serif"
+      },
+      "palette": {
+        "bg": "#F3ECE0",
+        "surface": "#FBF7EE",
+        "coverTop": "#EBE1D0",
+        "coverBottom": "#DFD2BC",
+        "coverFlap": "#F2E9DA",
+        "text": "#3E2F28",
+        "muted": "#7B675A",
+        "accent": "#8C1D24",
+        "accentLight": "#BE9752",
+        "border": "rgba(140, 29, 36, 0.3)",
+        "sealBg": "#8C1D24",
+        "sealRing": "#D5878C",
+        "sealText": "#FAF3E8",
+        "debossBase": "#EBE1D0",
+        "debossShadow": "rgba(62, 47, 40, 0.17)",
+        "debossHighlight": "rgba(255, 255, 255, 0.85)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "hafiz-zulaikha",
+      "templateId": "WD097",
+      "themeName": "Surat Cinta Klasik",
+      "themeStyle": "WD097 • Heirloom Sepia & Postage Stamp",
+      "themeAccent": "#8C1D24",
+      "badge": "WD097",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Hafiz",
+      "brideShort": "Zulaikha",
+      "groomFull": "Ahmad Hafizuddin bin Haji Rahim",
+      "brideFull": "Siti Zulaikha binti Mohd Nor",
+      "hosts": "Tuan Haji Rahim & Puan Hajah Zainab",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-03-02T11:30:00+08:00",
+      "dateText": "Sabtu, 2 Mac 2030",
+      "hijriText": "",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "Rumah Tangsi Heritage Hall, KL",
+      "venueAddress": "10 Jalan Tangsi, Tasik Perdana, 50480 Kuala Lumpur",
+      "googleMapsUrl": "https://maps.google.com/?q=Rumah%20Tangsi%20Heritage%20Hall%2C%20KL",
+      "wazeUrl": "https://waze.com/ul?q=Rumah%20Tangsi%20Heritage%20Hall%2C%20KL",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan Klasik",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:15 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Surat Cinta Klasik"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Hafiz & Zulaikha"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Tuan Haji Rahim (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Hafiz (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Hafiz & Zulaikha",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "hafiz-zulaikha-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Hafiz & Zulaikha! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 97
+  },
+  {
+    "id": "WD098",
+    "slug": "farhan-jasmin",
+    "name": "Istana Taj Mahal",
+    "category": "Islamik",
+    "description": "Sampul poket baldu biru merak diapit susunan bunga melur & mawar dengan mohor emas gerbang Mehrab Mughal.",
+    "coverImagePath": "/covers/wd098.svg",
+    "previewImagePath": "/covers/wd098.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd098-taj-mahal",
+      "openingStyle": "tactile-velvet-pocket",
+      "sealMotif": "mughal-mehrab",
+      "venueArt": "taj-mahal-dome",
+      "frameStyle": "moorish-double-arch",
+      "fabricTexture": "velvet",
+      "showBismillah": true,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Amiri', Georgia, serif",
+        "script": "'Great Vibes', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#FAF8F4",
+        "surface": "#FFFFFF",
+        "coverTop": "#164E52",
+        "coverBottom": "#0E373A",
+        "coverFlap": "#1D5E63",
+        "coverText": "#FAF8F4",
+        "coverMuted": "#EBD198",
+        "text": "#164E52",
+        "muted": "#5D7778",
+        "accent": "#164E52",
+        "accentLight": "#C9A050",
+        "border": "rgba(201, 160, 80, 0.45)",
+        "sealBg": "#C9A050",
+        "sealRing": "#F3DFB1",
+        "sealText": "#0E373A",
+        "clusterPrimary": "#D98A94",
+        "clusterSecondary": "#FAF8F4",
+        "clusterLeaf": "#266B6F"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "farhan-jasmin",
+      "templateId": "WD098",
+      "themeName": "Istana Taj Mahal",
+      "themeStyle": "WD098 • Marble Ivory, Peacock Teal & Jasmine",
+      "themeAccent": "#164E52",
+      "badge": "WD098",
+      "eventTitle": "Walimatulurus",
+      "groomShort": "Farhan",
+      "brideShort": "Jasmin",
+      "groomFull": "Farhan Mukhriz bin Datuk Azhar",
+      "brideFull": "Jasmin Amani binti Syed Hamid",
+      "hosts": "Datuk Azhar & Datin Sharifah Nora",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-03-09T12:00:00+08:00",
+      "dateText": "Sabtu, 9 Mac 2030",
+      "hijriText": "",
+      "timeText": "12:00 PM – 4:30 PM",
+      "venueName": "Dewan Seri Marmar, Putrajaya",
+      "venueAddress": "Persiaran Perdana, Presint 3, 62100 Putrajaya",
+      "googleMapsUrl": "https://maps.google.com/?q=Dewan%20Seri%20Marmar%2C%20Putrajaya",
+      "wazeUrl": "https://waze.com/ul?q=Dewan%20Seri%20Marmar%2C%20Putrajaya",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan & Resepsi",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:45 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Istana Taj Mahal"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Farhan & Jasmin"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Datuk Azhar (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Farhan (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Farhan & Jasmin",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "farhan-jasmin-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Farhan & Jasmin! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 98
+  },
+  {
+    "id": "WD099",
+    "slug": "syafiq-alyssa",
+    "name": "Musim Luruh Maple",
+    "category": "Bunga",
+    "description": "Pintu lipat dua kertas perkamen hangat berukir timbulan daun ginkgo & maple dengan cop lilin botani tembaga amber.",
+    "coverImagePath": "/covers/wd099.svg",
+    "previewImagePath": "/covers/wd099.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd099-autumn-ginkgo",
+      "openingStyle": "tactile-deboss-bifold",
+      "sealMotif": "ginkgo-maple",
+      "venueArt": "autumn-garden-bridge",
+      "frameStyle": "asymmetric-botanical-arch",
+      "fabricTexture": "cotton",
+      "showBismillah": false,
+      "hasRedThread": false,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "script": "'Alex Brush', cursive",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "palette": {
+        "bg": "#F7F0E4",
+        "surface": "#FCF8F1",
+        "coverTop": "#F0E4D2",
+        "coverBottom": "#E6D5BE",
+        "coverFlap": "#F7F0E4",
+        "text": "#2D211B",
+        "muted": "#7B5F50",
+        "accent": "#6E242B",
+        "accentLight": "#C8833A",
+        "border": "rgba(200, 131, 58, 0.42)",
+        "sealBg": "#C8833A",
+        "sealRing": "#EFCD9C",
+        "sealText": "#2D211B",
+        "debossBase": "#F0E4D2",
+        "debossShadow": "rgba(110, 36, 43, 0.16)",
+        "debossHighlight": "rgba(255, 255, 255, 0.88)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "syafiq-alyssa",
+      "templateId": "WD099",
+      "themeName": "Musim Luruh Maple",
+      "themeStyle": "WD099 • Amber Ochre, Merlot & Ginkgo Relief",
+      "themeAccent": "#6E242B",
+      "badge": "WD099",
+      "eventTitle": "Majlis Resepsi",
+      "groomShort": "Syafiq",
+      "brideShort": "Alyssa",
+      "groomFull": "Syafiq Iman bin Dato’ Mazlan",
+      "brideFull": "Alyssa Damia binti Ir. Faizal",
+      "hosts": "Dato’ Mazlan & Datin Suhaila",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-03-16T11:30:00+08:00",
+      "dateText": "Sabtu, 16 Mac 2030",
+      "hijriText": "",
+      "timeText": "11:30 AM – 4:00 PM",
+      "venueName": "The Autumn Pavilion, Bukit Fraser",
+      "venueAddress": "Jalan Lady Guillemard, 49000 Bukit Fraser, Pahang",
+      "googleMapsUrl": "https://maps.google.com/?q=The%20Autumn%20Pavilion%2C%20Bukit%20Fraser",
+      "wazeUrl": "https://waze.com/ul?q=The%20Autumn%20Pavilion%2C%20Bukit%20Fraser",
+      "schedule": [
+        {
+          "time": "10:30 AM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "12:30 PM",
+          "title": "Jamuan & Resepsi",
+          "icon": "banquet"
+        },
+        {
+          "time": "2:30 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Musim Luruh Maple"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Syafiq & Alyssa"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Dato’ Mazlan (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Syafiq (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Syafiq & Alyssa",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "syafiq-alyssa-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Syafiq & Alyssa! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 99
+  },
+  {
+    "id": "WD100",
+    "slug": "mikail-sara",
+    "name": "Minimalis Galeri Putih",
+    "category": "Moden",
+    "description": "Sampul lipatan pepenjuru putih galeri berukir timbulan geometri arca dengan mohor merah tua terikat benang sutera merah.",
+    "coverImagePath": "/covers/wd100.svg",
+    "previewImagePath": "/covers/wd100.svg",
+    "designConfig": {
+      "layout": "tactile-editorial",
+      "motif": "wd100-white-gallery",
+      "openingStyle": "tactile-crossfold-emboss",
+      "sealMotif": "red-thread-seal",
+      "venueArt": "minimalist-gallery-atrium",
+      "frameStyle": "sculptural-gallery",
+      "fabricTexture": "cotton",
+      "showBismillah": false,
+      "hasRedThread": true,
+      "itineraryStyle": "editorial",
+      "fonts": {
+        "display": "'Playfair Display', Georgia, serif",
+        "script": "'Cormorant Garamond', Georgia, serif",
+        "body": "'Montserrat', sans-serif"
+      },
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "coverTop": "#FFFFFF",
+        "coverBottom": "#F0EEE9",
+        "coverFlap": "#FAF9F6",
+        "text": "#111111",
+        "muted": "#66645E",
+        "accent": "#B91C1C",
+        "accentLight": "#111111",
+        "border": "rgba(17, 17, 17, 0.16)",
+        "sealBg": "#B91C1C",
+        "sealRing": "#EF9A9A",
+        "sealText": "#FFFFFF",
+        "debossBase": "#F7F6F2",
+        "debossShadow": "rgba(17, 17, 17, 0.13)",
+        "debossHighlight": "rgba(255, 255, 255, 0.98)"
+      }
+    },
+    "animationConfig": {
+      "motion": "tactile-relief",
+      "particle": "gold-dust",
+      "swayAmplitude": 1.4,
+      "duration": 6.4,
+      "parallax": true
+    },
+    "demoData": {
+      "slug": "mikail-sara",
+      "templateId": "WD100",
+      "themeName": "Minimalis Galeri Putih",
+      "themeStyle": "WD100 • Sculptural White-on-White & Red Thread",
+      "themeAccent": "#B91C1C",
+      "badge": "WD100",
+      "eventTitle": "The Wedding Of",
+      "groomShort": "Mikail",
+      "brideShort": "Sara",
+      "groomFull": "Adam Mikail bin Shamsul",
+      "brideFull": "Sara Iman binti Prof. Ridzuan",
+      "hosts": "Encik Shamsul & Puan Dr. Aida",
+      "greeting": "Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik sekeluarga ke majlis perkahwinan anakanda kami yang dikasihi.",
+      "isoDate": "2030-03-23T16:00:00+08:00",
+      "dateText": "Sabtu, 23 Mac 2030",
+      "hijriText": "",
+      "timeText": "4:00 PM – 9:00 PM",
+      "venueName": "ILHAM Gallery Atrium, KL",
+      "venueAddress": "No. 8 Jalan Binjai, 50450 Kuala Lumpur",
+      "googleMapsUrl": "https://maps.google.com/?q=ILHAM%20Gallery%20Atrium%2C%20KL",
+      "wazeUrl": "https://waze.com/ul?q=ILHAM%20Gallery%20Atrium%2C%20KL",
+      "schedule": [
+        {
+          "time": "3:30 PM",
+          "title": "Akad Nikah",
+          "icon": "rings"
+        },
+        {
+          "time": "5:30 PM",
+          "title": "Jamuan Galeri",
+          "icon": "banquet"
+        },
+        {
+          "time": "7:15 PM",
+          "title": "Sesi Bergambar",
+          "icon": "camera"
+        }
+      ],
+      "galleryCaptions": [
+        {
+          "title": "Pertunangan",
+          "subtitle": "2028"
+        },
+        {
+          "title": "Pra-Perkahwinan",
+          "subtitle": "Minimalis Galeri Putih"
+        },
+        {
+          "title": "Kenangan Abadi",
+          "subtitle": "Mikail & Sara"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Encik Shamsul (Wakil)",
+          "phone": "+601164142959"
+        },
+        {
+          "name": "Mikail (Pengantin)",
+          "phone": "+601164142959"
+        }
+      ],
+      "giftBank": {
+        "bank": "Maybank Islamic",
+        "accountName": "Mikail & Sara",
+        "accountNumber": "1640 8821 9904"
+      },
+      "musicTitle": "Satu Shaf Dibelakangku",
+      "initialWishes": [
+        {
+          "id": "mikail-sara-w1",
+          "name": "Keluarga & Sahabat",
+          "attendance": "Hadir",
+          "guests": 2,
+          "message": "Tahniah Mikail & Sara! Semoga ikatan perkahwinan berkekalan hingga ke Jannah.",
+          "createdAt": "Baru sahaja"
+        }
+      ]
+    },
+    "status": "active",
+    "sortOrder": 100
   }
 ]

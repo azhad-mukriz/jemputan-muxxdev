@@ -4,6 +4,8 @@ import { EXTRA_ORNAMENTS } from './ThemeOrnaments.jsx';
 import DynamicTemplateOrnament from './DynamicTemplateOrnament.jsx';
 import BoutiqueOrnaments, { BOUTIQUE_IDS } from './BoutiqueOrnaments.jsx';
 import BoutiqueStationery61To80, { BOUTIQUE_61_80_MOTIFS } from './BoutiqueStationery61To80.jsx';
+import TactileStationeryBackdrop from './TactileStationeryArt.jsx';
+import { TACTILE_81_100_IDS, TACTILE_81_100_MOTIFS } from '../data/tactileTemplates81To100.js';
 
 const FLOATING_ITEMS = [
   { id: 'f1', left: '7%', size: 16, delay: 0, dur: 10.5, drift: 22, rot: 45 },
@@ -1289,6 +1291,19 @@ export default function CardOrnament({
         softColor={softColor}
         isOpen={isOpen}
         isDarkSurface={isDarkSurface}
+      />
+    );
+  }
+
+  if (
+    TACTILE_81_100_IDS.has(templateId) ||
+    designConfig?.layout === 'tactile-editorial' ||
+    (designConfig?.motif && TACTILE_81_100_MOTIFS.has(designConfig.motif))
+  ) {
+    return (
+      <TactileStationeryBackdrop
+        palette={palette}
+        designConfig={designConfig}
       />
     );
   }

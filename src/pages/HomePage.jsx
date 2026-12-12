@@ -192,7 +192,10 @@ export default function HomePage() {
 
       const merged = new Map(baseItems.map((i) => [i.templateId, i]));
       for (const dbItem of dbItems) merged.set(dbItem.templateId, dbItem);
-      setCollections(Array.from(merged.values()));
+      const sorted = Array.from(merged.values()).sort((a, b) =>
+        String(a.templateId).localeCompare(String(b.templateId), undefined, { numeric: true })
+      );
+      setCollections(sorted);
     });
     return () => {
       active = false;

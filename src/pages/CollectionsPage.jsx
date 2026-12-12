@@ -88,7 +88,10 @@ export default function CollectionsPage() {
       for (const dbItem of dbItems) {
         mergedMap.set(dbItem.templateId, dbItem);
       }
-      setCollections(Array.from(mergedMap.values()));
+      const sorted = Array.from(mergedMap.values()).sort((a, b) =>
+        String(a.templateId).localeCompare(String(b.templateId), undefined, { numeric: true })
+      );
+      setCollections(sorted);
     });
     return () => {
       active = false;

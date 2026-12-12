@@ -2,11 +2,22 @@ import {
   EXTRA_CARD_TEMPLATES,
   EXTRA_THEMES,
   EXTRA_WEDDINGS,
-  TEMPLATE_GROUPS,
+  TEMPLATE_GROUPS as BASE_TEMPLATE_GROUPS,
   TEMPLATE_GROUP_ORDER,
 } from './extraTemplates.js';
+import {
+  TACTILE_CARD_TEMPLATES,
+  TACTILE_TEMPLATE_GROUPS,
+  TACTILE_THEMES,
+  TACTILE_WEDDINGS,
+} from './tactileTemplates81To100.js';
 
-export { TEMPLATE_GROUPS, TEMPLATE_GROUP_ORDER };
+export const TEMPLATE_GROUPS = {
+  ...BASE_TEMPLATE_GROUPS,
+  ...TACTILE_TEMPLATE_GROUPS,
+};
+
+export { TEMPLATE_GROUP_ORDER };
 
 export const PACKAGES = [
   {
@@ -16,7 +27,7 @@ export const PACKAGES = [
     tag: 'Complete & Simple',
     description: 'Essential digital wedding invitation unlocking all boutique templates.',
     features: [
-      'Access to all boutique templates (WD001 – WD051)',
+      'Access to all boutique templates (WD001 – WD100)',
       'Real-time RSVP Form & Guest Wishes',
       'Family Contact Directory (Call & WhatsApp)',
       'Smart Venue Navigation (Google Maps & Waze)',
@@ -217,6 +228,7 @@ export const CARD_TEMPLATES = {
     },
   },
   ...EXTRA_CARD_TEMPLATES,
+  ...TACTILE_CARD_TEMPLATES,
 };
 
 export const TEMPLATE_LIST = Object.values(CARD_TEMPLATES);
@@ -309,6 +321,7 @@ export const THEMES = [
     badge: 'WD006',
   },
   ...EXTRA_THEMES,
+  ...TACTILE_THEMES,
 ];
 
 export const FAQS = [
@@ -656,4 +669,5 @@ export const WEDDINGS = {
     ],
   },
   ...EXTRA_WEDDINGS,
+  ...TACTILE_WEDDINGS,
 };

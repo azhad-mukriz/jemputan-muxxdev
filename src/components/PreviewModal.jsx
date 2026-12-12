@@ -20,6 +20,8 @@ import EnvelopeCover from './EnvelopeCover.jsx';
 import MusicPlayer from './MusicPlayer.jsx';
 import Cinematic3DScene from './Cinematic3DScene.jsx';
 import InvitationView from './InvitationView.jsx';
+import TactileInvitationView from './TactileInvitationView.jsx';
+import { isTactileTemplate } from '../data/tactileTemplates81To100.js';
 import useCardProtection from '../hooks/useCardProtection.js';
 
 const WHATSAPP_NUMBER = '601164142959';
@@ -171,7 +173,9 @@ export default function PreviewModal({
         });
       }
     }
-    return Array.from(map.values());
+    return Array.from(map.values()).sort((a, b) =>
+      String(a.id).localeCompare(String(b.id), undefined, { numeric: true })
+    );
   }, [liveCollections]);
 
   const template = useMemo(() => {
@@ -444,11 +448,35 @@ export default function PreviewModal({
                 ref={scrollRef}
                 onScroll={handleCardScroll}
                 className={`pm-scroll-body ${envelopeOpen ? 'is-scrollable' : ''} ${
-                  template.designConfig?.scene3dImage ? 'is-3d-card' : ''
+                  template.designConfig?.scene3dImage || isTactileTemplate(template)
+                    ? 'is-3d-card'
+                    : ''
                 }`}
               >
-                {/* 3D Cinematic Staircase & Pedestal Walkthrough + Dedicated Editorial InvitationView */}
-                {template.designConfig?.scene3dImage ? (
+                {/* Tactile Stationery Editorial View (WD081 - WD100) */}
+                {isTactileTemplate(template) ? (
+                  <TactileInvitationView
+                    template={template}
+                    wedding={wedding}
+                    wishes={localWishes}
+                    scrollViewport={scrollViewport}
+                    isOpen={envelopeOpen}
+                    compact
+                    onSubmitRsvp={({ name, attendance, guests, message }) => {
+                      setLocalWishes((prev) => [
+                        {
+                          id: `preview-${Date.now()}`,
+                          name,
+                          attendance,
+                          guests,
+                          message,
+                          createdAt: 'Baru sahaja',
+                        },
+                        ...prev,
+                      ]);
+                    }}
+                  />
+                ) : template.designConfig?.scene3dImage ? (
                   <>
                     <Cinematic3DScene
                       sceneImage={template.designConfig.scene3dImage}

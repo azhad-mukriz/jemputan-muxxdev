@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import CardOrnament, { BismillahCalligraphy } from './CardOrnament.jsx';
+import TactileEnvelopeCover, { TACTILE_OPENING_STYLES } from './TactileEnvelopeCover.jsx';
 
 const BOUTIQUE_SPRING = {
   type: 'spring',
@@ -36,6 +37,19 @@ export default function EnvelopeCover({
 
   const groomInitial = (wedding?.groomShort || 'A').charAt(0).toUpperCase();
   const brideInitial = (wedding?.brideShort || 'N').charAt(0).toUpperCase();
+
+  // Tactile Luxury Stationery Opening Rituals (WD081 - WD100: Style A Pocket, Style B Deboss Bi-Fold, Style C Cross-Fold)
+  if (TACTILE_OPENING_STYLES.has(openingStyle)) {
+    return (
+      <TactileEnvelopeCover
+        template={template}
+        wedding={wedding}
+        isOpen={isOpen}
+        onOpen={onOpen}
+        showTemplateBadge={showTemplateBadge}
+      />
+    );
+  }
 
   // Tactile 3D Diagonal Scalloped-Lace Envelope with 3D Pearl Clasp (WD052 - WD056)
   if (openingStyle === 'lace-3d') {

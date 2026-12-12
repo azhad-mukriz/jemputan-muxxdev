@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F5F2EC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="seal" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#D9B872"/>
+      <stop offset="60%" stop-color="#2563A6"/>
+      <stop offset="100%" stop-color="#2563A6"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  <!-- Dual-offset Blind-Deboss Relief Arch & Botanical Curves -->
+  <g transform="translate(1.8, 2)" stroke="rgba(37, 99, 166, 0.14)" fill="none" stroke-width="2">
+    <path d="M 28 604 L 28 168 C 28 84, 332 84, 332 168 L 332 604"/>
+    <path d="M 22 40 C 78 86, 104 148, 152 206 M 338 40 C 282 86, 256 148, 208 206"/>
+    <path d="M 22 600 C 78 554, 104 492, 152 434 M 338 600 C 282 554, 256 492, 208 434"/>
+  </g>
+  <g transform="translate(-1.2, -1.2)" stroke="rgba(255, 255, 255, 0.96)" fill="none" stroke-width="2">
+    <path d="M 28 604 L 28 168 C 28 84, 332 84, 332 168 L 332 604"/>
+    <path d="M 22 40 C 78 86, 104 148, 152 206 M 338 40 C 282 86, 256 148, 208 206"/>
+    <path d="M 22 600 C 78 554, 104 492, 152 434 M 338 600 C 282 554, 256 492, 208 434"/>
+  </g>
+  
+  <!-- Center Bi-Fold Seam -->
+  <line x1="179.5" y1="0" x2="179.5" y2="640" stroke="rgba(37, 99, 166, 0.14)" stroke-width="1.2"/>
+  <line x1="181" y1="0" x2="181" y2="640" stroke="rgba(255, 255, 255, 0.96)" stroke-width="0.9"/>
+  <text x="180" y="204" text-anchor="middle" fill="#69788B" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="3.2" font-weight="600">MAJLIS RESEPSI</text>
+  <text x="180" y="254" text-anchor="middle" fill="#1D3C63" font-family="'Great Vibes', Georgia, serif" font-size="38">Haikal &amp; Nadia</text>
+  <!-- Center Engraved Wax Seal -->
+  <circle cx="180" cy="328" r="32" fill="url(#seal)" stroke="#D9B872" stroke-width="1.8"/>
+  <circle cx="180" cy="328" r="24" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.65"/>
+  <text x="180" y="334" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700">H&amp;N</text>
+  <text x="180" y="408" text-anchor="middle" fill="#69788B" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="1.8">SABTU, 2 FEBRUARI 2030</text>
+  <text x="180" y="440" text-anchor="middle" fill="#1D3C63" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="3" font-weight="700">CLICK TO OPEN</text>
+  <text x="180" y="576" text-anchor="middle" fill="#69788B" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2">PANTAI SANTORINI</text>
+</svg>

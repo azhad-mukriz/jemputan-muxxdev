@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <radialGradient id="seal" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#D9DFE6"/>
+      <stop offset="60%" stop-color="#8A949E"/>
+      <stop offset="100%" stop-color="#8A949E"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="#DCE0E5"/>
+  <polygon points="0,0 180,320 0,640" fill="#E8EAED"/>
+  <polygon points="360,0 180,320 360,640" fill="#E8EAED"/>
+  <polygon points="0,0 360,0 180,326" fill="#EEF0F2"/>
+  <!-- Dual-offset Blind-Deboss Relief Pattern -->
+  <g transform="translate(1.8, 2)" stroke="rgba(31, 36, 41, 0.16)" fill="none" stroke-width="1.8">
+    <ellipse cx="180" cy="320" rx="134" ry="222"/>
+    <path d="M 96 146 L 114 90 L 132 146 M 162 146 L 180 76 L 198 146 M 228 146 L 246 90 L 264 146"/>
+    <path d="M 96 494 L 114 550 L 132 494 M 162 494 L 180 564 L 198 494 M 228 494 L 246 550 L 264 494"/>
+  </g>
+  <g transform="translate(-1.2, -1.2)" stroke="rgba(255, 255, 255, 0.94)" fill="none" stroke-width="1.8">
+    <ellipse cx="180" cy="320" rx="134" ry="222"/>
+    <path d="M 96 146 L 114 90 L 132 146 M 162 146 L 180 76 L 198 146 M 228 146 L 246 90 L 264 146"/>
+    <path d="M 96 494 L 114 550 L 132 494 M 162 494 L 180 564 L 198 494 M 228 494 L 246 550 L 264 494"/>
+  </g>
+  <!-- Cross-Fold Diagonal Seams -->
+  <line x1="0" y1="0" x2="360" y2="640" stroke="rgba(31, 36, 41, 0.16)" stroke-width="1.5"/>
+  <line x1="360" y1="0" x2="0" y2="640" stroke="rgba(31, 36, 41, 0.16)" stroke-width="1.5"/>
+  <line x1="1.2" y1="0" x2="361" y2="640" stroke="rgba(255, 255, 255, 0.94)" stroke-width="0.9"/>
+  <line x1="358.8" y1="0" x2="-1" y2="640" stroke="rgba(255, 255, 255, 0.94)" stroke-width="0.9"/>
+  
+  <text x="180" y="206" text-anchor="middle" fill="#6C757E" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="3.2" font-weight="600">WALIMATULURUS</text>
+  <text x="180" y="254" text-anchor="middle" fill="#1F2429" font-family="'Great Vibes', Georgia, serif" font-size="36">Danish &amp; Marissa</text>
+  <!-- Center Cross-Fold Wax Stamp -->
+  <circle cx="180" cy="326" r="32" fill="url(#seal)" stroke="#D9DFE6" stroke-width="1.8"/>
+  <circle cx="180" cy="326" r="24" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.65"/>
+  <text x="180" y="332" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700">D&amp;M</text>
+  <text x="180" y="408" text-anchor="middle" fill="#6C757E" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="1.8">SABTU, 9 FEBRUARI 2030</text>
+  <text x="180" y="440" text-anchor="middle" fill="#1F2429" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="3" font-weight="700">CLICK TO OPEN</text>
+  <text x="180" y="576" text-anchor="middle" fill="#6C757E" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2">TAMAN ORKID PERAK</text>
+</svg>
