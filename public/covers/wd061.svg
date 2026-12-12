@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6b1d2f"/>
+      <stop offset="100%" stop-color="#521423"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  
+        <rect x="26" y="26" width="308" height="588" fill="none" stroke="#b88b4a" stroke-width="1.6"/>
+        <rect x="34" y="34" width="292" height="572" fill="none" stroke="#b88b4a" stroke-width="0.7" opacity="0.75"/>
+        <line x1="56" y1="26" x2="56" y2="614" stroke="#b88b4a" stroke-width="1" opacity="0.45"/>
+        <path d="M 294 26 L 294 128 L 282 114 L 270 128 L 270 26 Z" fill="#b88b4a" opacity="0.88"/>
+        <text x="180" y="92" text-anchor="middle" fill="#b88b4a" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="3.5">EX LIBRIS · EDITION I</text>
+      
+  <text x="180" y="206" text-anchor="middle" fill="#b88b4a" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3.6" font-weight="600">WALIMATULURUS</text>
+  <text x="180" y="274" text-anchor="middle" fill="#f6f1e7" font-family="'Great Vibes', 'Playfair Display', Georgia, serif" font-size="46">Idham</text>
+  <text x="180" y="314" text-anchor="middle" fill="#b88b4a" font-family="Georgia, serif" font-size="22" font-style="italic">&amp;</text>
+  <text x="180" y="366" text-anchor="middle" fill="#f6f1e7" font-family="'Great Vibes', 'Playfair Display', Georgia, serif" font-size="46">Nadia</text>
+  <line x1="126" y1="396" x2="234" y2="396" stroke="#b88b4a" stroke-width="0.9" opacity="0.72"/>
+  <text x="180" y="428" text-anchor="middle" fill="#f6f1e7" font-family="'Playfair Display', Georgia, serif" font-size="13.5" letter-spacing="1.2" font-weight="600">SABTU, 7 APRIL 2029</text>
+  <text x="180" y="452" text-anchor="middle" fill="#e3cca4" font-family="'Montserrat', sans-serif" font-size="9.5" letter-spacing="1">The Majestic Library Hall, KL</text>
+  <circle cx="180" cy="508" r="22" fill="#b88b4a" stroke="#edd5a6" stroke-width="1.4"/>
+  <text x="180" y="513" text-anchor="middle" fill="#2a211c" font-family="Georgia, serif" font-size="12" font-weight="700">I&amp;N</text>
+  <text x="180" y="582" text-anchor="middle" fill="#e3cca4" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2.2">PERPUSTAKAAN CINTA</text>
+</svg>

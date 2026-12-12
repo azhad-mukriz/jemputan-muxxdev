@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a4b4e"/>
+      <stop offset="100%" stop-color="#133a3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  
+        <path d="M 28 608 L 28 214 C 28 168, 66 150, 56 116 C 50 86, 118 54, 180 24 C 242 54, 310 86, 304 116 C 294 150, 332 168, 332 214 L 332 608 Z" fill="none" stroke="#c9a253" stroke-width="1.6"/>
+        <path d="M 38 598 L 38 218 C 38 176, 74 158, 66 124 C 60 96, 122 66, 180 36 C 238 66, 300 96, 294 124 C 286 158, 322 176, 322 218 L 322 598 Z" fill="none" stroke="#c06c4c" stroke-width="0.9" opacity="0.8"/>
+        <g transform="translate(180 315)" opacity="0.14" stroke="#c9a253" fill="none" stroke-width="1.1">
+          <rect x="-76" y="-76" width="152" height="152"/><rect x="-76" y="-76" width="152" height="152" transform="rotate(45)"/>
+        </g>
+        <text x="180" y="138" text-anchor="middle" fill="#c9a253" font-family="Amiri, Georgia, serif" font-size="18">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</text>
+      
+  <text x="180" y="206" text-anchor="middle" fill="#c9a253" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3.6" font-weight="600">WALIMATULURUS</text>
+  <text x="180" y="274" text-anchor="middle" fill="#fbf9f5" font-family="'Great Vibes', 'Amiri', Georgia, serif" font-size="46">Tariq</text>
+  <text x="180" y="314" text-anchor="middle" fill="#c9a253" font-family="Georgia, serif" font-size="22" font-style="italic">&amp;</text>
+  <text x="180" y="366" text-anchor="middle" fill="#fbf9f5" font-family="'Great Vibes', 'Amiri', Georgia, serif" font-size="46">Amira</text>
+  <line x1="126" y1="396" x2="234" y2="396" stroke="#c9a253" stroke-width="0.9" opacity="0.72"/>
+  <text x="180" y="428" text-anchor="middle" fill="#fbf9f5" font-family="'Amiri', Georgia, serif" font-size="13.5" letter-spacing="1.2" font-weight="600">AHAD, 15 APRIL 2029</text>
+  <text x="180" y="452" text-anchor="middle" fill="#e5cc99" font-family="'Montserrat', sans-serif" font-size="9.5" letter-spacing="1">Astaka Morocco, Putrajaya</text>
+  <circle cx="180" cy="508" r="22" fill="#c9a253" stroke="#f2ddb0" stroke-width="1.4"/>
+  <text x="180" y="513" text-anchor="middle" fill="#133a3d" font-family="Georgia, serif" font-size="12" font-weight="700">T&amp;A</text>
+  <text x="180" y="582" text-anchor="middle" fill="#e5cc99" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2.2">ISTANA ALHAMBRA</text>
+</svg>

@@ -6149,3 +6149,90 @@ a {
 .pm-scroll-body.is-3d-card {
   padding: 0;
 }
+
+/* ==========================================================================
+   Boutique Stationery Opening Rituals (WD061 - WD080)
+   ========================================================================== */
+
+.env-style-book-cover,
+.env-style-porcelain-locket {
+  perspective: 1300px;
+}
+
+.env-book-swing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-shadow: inset 12px 0 28px rgba(0, 0, 0, 0.2), 14px 0 36px rgba(0, 0, 0, 0.25);
+  will-change: transform, opacity;
+}
+
+.env-curtain-panel {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(0, 0, 0, 0.08) 14px,
+    rgba(255, 255, 255, 0.05) 28px
+  );
+}
+
+.env-iris-dial {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.env-belly-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  height: 24%;
+  z-index: 3;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  will-change: transform, opacity;
+}
+
+.env-origami-quad {
+  position: absolute;
+  width: 50.5%;
+  height: 50.5%;
+  z-index: 2;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  will-change: transform, opacity;
+}
+
+.env-origami-tl { top: 0; left: 0; }
+.env-origami-tr { top: 0; right: 0; }
+.env-origami-bl { bottom: 0; left: 0; }
+.env-origami-br { bottom: 0; right: 0; }
+
+.env-trifold-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 34%;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.env-trifold-top { top: 0; }
+.env-trifold-mid { top: 33%; }
+.env-trifold-bot { bottom: 0; }
+
+.env-diag-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+.env-diag-tl {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  box-shadow: 4px 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+.env-diag-br {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}

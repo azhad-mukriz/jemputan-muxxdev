@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f3ea"/>
+      <stop offset="100%" stop-color="#f2eadd"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  
+        <rect x="24" y="24" width="312" height="592" rx="18" fill="none" stroke="#c29b52" stroke-width="1.2"/>
+        <path d="M 40 36 Q 60 52 80 36 Q 100 52 120 36 Q 140 52 160 36 Q 180 52 200 36 Q 220 52 240 36 Q 260 52 280 36 Q 300 52 320 36" fill="none" stroke="#c29b52" stroke-width="1.1"/>
+        <path d="M 40 604 Q 60 588 80 604 Q 100 588 120 604 Q 140 588 160 604 Q 180 588 200 604 Q 220 588 240 604 Q 260 588 280 604 Q 300 588 320 604" fill="none" stroke="#c29b52" stroke-width="1.1"/>
+      
+  <text x="180" y="206" text-anchor="middle" fill="#c29b52" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3.6" font-weight="600">WALIMATULURUS</text>
+  <text x="180" y="274" text-anchor="middle" fill="#262320" font-family="'Great Vibes', 'Cormorant Garamond', Georgia, serif" font-size="46">Hakimi</text>
+  <text x="180" y="314" text-anchor="middle" fill="#c29b52" font-family="Georgia, serif" font-size="22" font-style="italic">&amp;</text>
+  <text x="180" y="366" text-anchor="middle" fill="#262320" font-family="'Great Vibes', 'Cormorant Garamond', Georgia, serif" font-size="46">Safiya</text>
+  <line x1="126" y1="396" x2="234" y2="396" stroke="#c29b52" stroke-width="0.9" opacity="0.72"/>
+  <text x="180" y="428" text-anchor="middle" fill="#262320" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" letter-spacing="1.2" font-weight="600">SABTU, 2 JUN 2029</text>
+  <text x="180" y="452" text-anchor="middle" fill="#8c7d70" font-family="'Montserrat', sans-serif" font-size="9.5" letter-spacing="1">Dewan Seri Melayu, Kuala Lumpur</text>
+  <circle cx="180" cy="508" r="22" fill="#c29b52" stroke="#f2e2bc" stroke-width="1.4"/>
+  <text x="180" y="513" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="12" font-weight="700">H&amp;S</text>
+  <text x="180" y="582" text-anchor="middle" fill="#8c7d70" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2.2">SULAMAN KERAWANG</text>
+</svg>

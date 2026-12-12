@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8ebec"/>
+      <stop offset="100%" stop-color="#dce1e3"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  
+        <rect x="22" y="22" width="316" height="596" rx="14" fill="none" stroke="#7d868c" stroke-width="1.4"/>
+        <rect x="32" y="32" width="296" height="576" rx="10" fill="none" stroke="#7d868c" stroke-width="0.7" stroke-dasharray="5 3"/>
+        <path d="M 96 102 Q 138 72 180 102 Q 222 72 264 102" fill="none" stroke="#7d868c" stroke-width="1.2"/>
+        <circle cx="180" cy="92" r="7" fill="#ffffff" stroke="#7d868c" stroke-width="1"/>
+      
+  <text x="180" y="206" text-anchor="middle" fill="#7d868c" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3.6" font-weight="600">MAJLIS PERSANDINGAN</text>
+  <text x="180" y="274" text-anchor="middle" fill="#24272a" font-family="'Great Vibes', 'Cormorant Garamond', Georgia, serif" font-size="46">Wan Arif</text>
+  <text x="180" y="314" text-anchor="middle" fill="#7d868c" font-family="Georgia, serif" font-size="22" font-style="italic">&amp;</text>
+  <text x="180" y="366" text-anchor="middle" fill="#24272a" font-family="'Great Vibes', 'Cormorant Garamond', Georgia, serif" font-size="46">Puteri</text>
+  <line x1="126" y1="396" x2="234" y2="396" stroke="#7d868c" stroke-width="0.9" opacity="0.72"/>
+  <text x="180" y="428" text-anchor="middle" fill="#24272a" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" letter-spacing="1.2" font-weight="600">AHAD, 12 OGOS 2029</text>
+  <text x="180" y="452" text-anchor="middle" fill="#6a7278" font-family="'Montserrat', sans-serif" font-size="9.5" letter-spacing="1">Dewan Perdana Kelantan</text>
+  <circle cx="180" cy="508" r="22" fill="#7d868c" stroke="#cfd6da" stroke-width="1.4"/>
+  <text x="180" y="513" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="12" font-weight="700">W&amp;P</text>
+  <text x="180" y="582" text-anchor="middle" fill="#6a7278" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2.2">BUNGA MELUR &amp; PERAK</text>
+</svg>

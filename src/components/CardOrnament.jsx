@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { EXTRA_ORNAMENTS } from './ThemeOrnaments.jsx';
 import DynamicTemplateOrnament from './DynamicTemplateOrnament.jsx';
 import BoutiqueOrnaments, { BOUTIQUE_IDS } from './BoutiqueOrnaments.jsx';
+import BoutiqueStationery61To80, { BOUTIQUE_61_80_MOTIFS } from './BoutiqueStationery61To80.jsx';
 
 const FLOATING_ITEMS = [
   { id: 'f1', left: '7%', size: 16, delay: 0, dur: 10.5, drift: 22, rot: 45 },
@@ -1284,6 +1285,18 @@ export default function CardOrnament({
   if (ExtraOrnament) {
     return (
       <ExtraOrnament
+        color={color}
+        softColor={softColor}
+        isOpen={isOpen}
+        isDarkSurface={isDarkSurface}
+      />
+    );
+  }
+
+  if (designConfig?.motif && BOUTIQUE_61_80_MOTIFS.has(designConfig.motif)) {
+    return (
+      <BoutiqueStationery61To80
+        motif={designConfig.motif}
         color={color}
         softColor={softColor}
         isOpen={isOpen}

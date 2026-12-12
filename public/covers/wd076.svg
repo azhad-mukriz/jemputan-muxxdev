@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eceae4"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  
+        <rect x="24" y="24" width="312" height="592" fill="none" stroke="#121212" stroke-width="1"/>
+        <rect x="36" y="36" width="288" height="568" fill="none" stroke="#bfa065" stroke-width="0.85"/>
+        <line x1="24" y1="88" x2="336" y2="88" stroke="#121212" stroke-width="0.75"/>
+        <text x="180" y="64" text-anchor="middle" fill="#121212" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="4" font-weight="600">GALLERY EDITION · 76</text>
+      
+  <text x="180" y="206" text-anchor="middle" fill="#121212" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3.6" font-weight="600">THE WEDDING OF</text>
+  <text x="180" y="274" text-anchor="middle" fill="#121212" font-family="'Cormorant Garamond', 'Playfair Display', Georgia, serif" font-size="46">Adam</text>
+  <text x="180" y="314" text-anchor="middle" fill="#121212" font-family="Georgia, serif" font-size="22" font-style="italic">&amp;</text>
+  <text x="180" y="366" text-anchor="middle" fill="#121212" font-family="'Cormorant Garamond', 'Playfair Display', Georgia, serif" font-size="46">Sara</text>
+  <line x1="126" y1="396" x2="234" y2="396" stroke="#121212" stroke-width="0.9" opacity="0.72"/>
+  <text x="180" y="428" text-anchor="middle" fill="#121212" font-family="'Playfair Display', Georgia, serif" font-size="13.5" letter-spacing="1.2" font-weight="600">SABTU, 25 OGOS 2029</text>
+  <text x="180" y="452" text-anchor="middle" fill="#66645e" font-family="'Montserrat', sans-serif" font-size="9.5" letter-spacing="1">ILHAM Gallery Atrium, KL</text>
+  <circle cx="180" cy="508" r="22" fill="#121212" stroke="#bfa065" stroke-width="1.4"/>
+  <text x="180" y="513" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="12" font-weight="700">A&amp;S</text>
+  <text x="180" y="582" text-anchor="middle" fill="#66645e" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2.2">GALERI MODEN MINIMALIS</text>
+</svg>

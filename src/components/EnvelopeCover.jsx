@@ -188,23 +188,45 @@ export default function EnvelopeCover({
     openingStyle === 'bifold-palace' ||
     openingStyle === 'moorish-gate' ||
     openingStyle === 'lace-bifold' ||
-    openingStyle === 'velvet-astrolabe';
+    openingStyle === 'velvet-astrolabe' ||
+    openingStyle === 'courtyard-doors';
 
-  const isVellumLift = openingStyle === 'vellum-lift';
+  const isCurtainSweep = openingStyle === 'curtain-sweep';
+  const isBookSwing = openingStyle === 'book-cover' || openingStyle === 'porcelain-locket';
+  const isIrisAperture = openingStyle === 'iris-aperture';
+  const isBellyBand = openingStyle === 'belly-band';
+  const isPetalOrigami = openingStyle === 'petal-origami';
+  const isTrifold = openingStyle === 'trifold-card';
+  const isKerawangDiagonal = openingStyle === 'kerawang-diagonal';
+  const isVellumLift = openingStyle === 'vellum-lift' || openingStyle === 'vellum-jacket';
   const isEditorial = openingStyle === 'editorial-curtain';
   const isLetterUnfold = openingStyle === 'letter-unfold';
   const isRibbonUntie = openingStyle === 'ribbon-untie';
   const isZenFade = openingStyle === 'zen-fade';
 
+  const hasCustomRitual =
+    isHorizontalBifold ||
+    isCurtainSweep ||
+    isBookSwing ||
+    isIrisAperture ||
+    isBellyBand ||
+    isPetalOrigami ||
+    isTrifold ||
+    isKerawangDiagonal ||
+    isVellumLift ||
+    isZenFade;
+
   const showBismillah =
-    template?.id === 'WD003' || template?.designConfig?.layout === 'islamic-mihrab';
+    template?.id === 'WD003' ||
+    template?.designConfig?.layout === 'islamic-mihrab' ||
+    template?.designConfig?.motif === 'alhambra-zellige';
 
   return (
     <div
       className={`env-cover-root ${isOpen ? 'is-opened' : ''} env-style-${openingStyle}`}
       aria-hidden={isOpen}
     >
-      {/* 1. Horizontal Bi-Fold Palace / Moorish / Lace / Velvet Doors */}
+      {/* 1. Horizontal Bi-Fold Palace / Courtyard / Shutters / Castle / Silver / Delft Doors */}
       {isHorizontalBifold && (
         <>
           <motion.div
@@ -230,7 +252,165 @@ export default function EnvelopeCover({
         </>
       )}
 
-      {/* 2. Translucent Vellum Veil Lift (WD002) */}
+      {/* 1b. Plush Theatre Velvet / Tulle / Champagne Silk Curtain Sweep */}
+      {isCurtainSweep && (
+        <>
+          <motion.div
+            className="env-door env-door-left env-curtain-panel jk-paper-grain"
+            style={{
+              background: palette.coverTop || '#691423',
+              transformOrigin: 'left center',
+              borderRight: `1.5px solid ${palette.accentLight || '#d4af37'}`,
+            }}
+            initial={false}
+            animate={{ x: isOpen ? '-96%' : '0%', scaleX: isOpen ? 0.16 : 1 }}
+            transition={BOUTIQUE_SPRING}
+          />
+          <motion.div
+            className="env-door env-door-right env-curtain-panel jk-paper-grain"
+            style={{
+              background: palette.coverBottom || palette.coverTop || '#4b0d18',
+              transformOrigin: 'right center',
+              borderLeft: `1.5px solid ${palette.accentLight || '#d4af37'}`,
+            }}
+            initial={false}
+            animate={{ x: isOpen ? '96%' : '0%', scaleX: isOpen ? 0.16 : 1 }}
+            transition={BOUTIQUE_SPRING}
+          />
+        </>
+      )}
+
+      {/* 1c. Hardcover Bookplate / Porcelain Locket Hinged Swing Open */}
+      {isBookSwing && (
+        <motion.div
+          className="env-book-swing jk-paper-grain"
+          style={{
+            background: palette.coverTop || '#6b1d2f',
+            borderLeft: `6px solid ${palette.accentLight || '#b88b4a'}`,
+            transformOrigin: 'left center',
+          }}
+          initial={false}
+          animate={{ rotateY: isOpen ? -108 : 0, opacity: isOpen ? 0 : 1 }}
+          transition={BOUTIQUE_SPRING}
+        />
+      )}
+
+      {/* 1d. Celestial Iris-Shutter Aperture Dial (WD064) */}
+      {isIrisAperture && (
+        <motion.div
+          className="env-iris-dial jk-paper-grain"
+          style={{
+            background: `radial-gradient(circle at center, ${palette.coverBottom || '#0a1527'} 0%, ${
+              palette.coverTop || '#0f1e36'
+            } 100%)`,
+          }}
+          initial={false}
+          animate={{ scale: isOpen ? 2.15 : 1, rotate: isOpen ? 72 : 0, opacity: isOpen ? 0 : 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        />
+      )}
+
+      {/* 1e. Sliding Majolica Belly Band (WD066) */}
+      {isBellyBand && (
+        <>
+          <motion.div
+            className="env-zen-sheet jk-paper-grain"
+            style={{ background: palette.coverTop || '#1e56a0' }}
+            initial={false}
+            animate={{ opacity: isOpen ? 0 : 1 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <motion.div
+            className="env-belly-band"
+            style={{
+              background: palette.coverBottom || '#16427d',
+              borderTop: `2px solid ${palette.accentLight || '#e5b84b'}`,
+              borderBottom: `2px solid ${palette.accentLight || '#e5b84b'}`,
+            }}
+            initial={false}
+            animate={{ y: isOpen ? '260%' : '0%', opacity: isOpen ? 0 : 0.95 }}
+            transition={BOUTIQUE_SPRING}
+          />
+        </>
+      )}
+
+      {/* 1f. Blooming 4-Corner Origami Lotus Petals (WD072) */}
+      {isPetalOrigami && (
+        <>
+          {[
+            { cls: 'env-origami-tl', x: '-106%', y: '-106%', rot: -22 },
+            { cls: 'env-origami-tr', x: '106%', y: '-106%', rot: 22 },
+            { cls: 'env-origami-bl', x: '-106%', y: '106%', rot: 22 },
+            { cls: 'env-origami-br', x: '106%', y: '106%', rot: -22 },
+          ].map((p) => (
+            <motion.div
+              key={p.cls}
+              className={`env-origami-quad ${p.cls} jk-paper-grain`}
+              style={{
+                background: palette.coverTop || '#e2ece7',
+                borderColor: palette.border || 'rgba(196,158,90,0.36)',
+              }}
+              initial={false}
+              animate={{
+                x: isOpen ? p.x : '0%',
+                y: isOpen ? p.y : '0%',
+                rotate: isOpen ? p.rot : 0,
+                opacity: isOpen ? 0 : 1,
+              }}
+              transition={BOUTIQUE_SPRING}
+            />
+          ))}
+        </>
+      )}
+
+      {/* 1g. Crisp Architectural Tri-Fold Panels (WD076) */}
+      {isTrifold && (
+        <>
+          <motion.div
+            className="env-trifold-panel env-trifold-top jk-paper-grain"
+            style={{ background: palette.coverTop || '#ffffff', borderBottom: `1px solid ${palette.border}` }}
+            initial={false}
+            animate={{ y: isOpen ? '-108%' : '0%' }}
+            transition={EDITORIAL_EASE}
+          />
+          <motion.div
+            className="env-trifold-panel env-trifold-mid jk-paper-grain"
+            style={{ background: palette.coverBottom || '#eceae4' }}
+            initial={false}
+            animate={{ scaleY: isOpen ? 0 : 1, opacity: isOpen ? 0 : 1 }}
+            transition={EDITORIAL_EASE}
+          />
+          <motion.div
+            className="env-trifold-panel env-trifold-bot jk-paper-grain"
+            style={{ background: palette.coverTop || '#ffffff', borderTop: `1px solid ${palette.border}` }}
+            initial={false}
+            animate={{ y: isOpen ? '108%' : '0%' }}
+            transition={EDITORIAL_EASE}
+          />
+        </>
+      )}
+
+      {/* 1h. Diagonal Silk Kerawang Handkerchief Fold (WD067) */}
+      {isKerawangDiagonal && (
+        <>
+          <motion.div
+            className="env-diag-panel env-diag-tl jk-paper-grain"
+            style={{ background: palette.coverTop || '#f8f3ea' }}
+            initial={false}
+            animate={{ x: isOpen ? '-106%' : '0%', y: isOpen ? '-106%' : '0%' }}
+            transition={BOUTIQUE_SPRING}
+          />
+          <motion.div
+            className="env-diag-panel env-diag-br jk-paper-grain"
+            style={{ background: palette.coverBottom || '#f2eadd' }}
+            initial={false}
+            animate={{ x: isOpen ? '106%' : '0%', y: isOpen ? '106%' : '0%' }}
+            transition={BOUTIQUE_SPRING}
+          />
+        </>
+      )}
+
+      {/* 2. Translucent Vellum Veil / Copper Vellum Jacket Lift (WD002, WD077) */}
       {isVellumLift && (
         <motion.div
           className="env-vellum-sheet"
@@ -255,8 +435,8 @@ export default function EnvelopeCover({
         />
       )}
 
-      {/* 4. Default / Editorial / Letter Unfold / Ribbon Untie Vertical Split */}
-      {!isHorizontalBifold && !isVellumLift && !isZenFade && (
+      {/* 4. Default / Editorial / Horizon Split / Letter Unfold / Ribbon Untie Vertical Split */}
+      {!hasCustomRitual && (
         <>
           <motion.div
             className="env-half env-half-top jk-paper-grain"

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e56a0"/>
+      <stop offset="100%" stop-color="#16427d"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  
+        <rect x="22" y="22" width="316" height="596" fill="none" stroke="#e5b84b" stroke-width="1.4"/>
+        <rect x="34" y="34" width="292" height="572" fill="none" stroke="#e5b84b" stroke-width="0.8" stroke-dasharray="6 4"/>
+        <g transform="translate(88 84)"><ellipse rx="14" ry="10" fill="#e5b84b" opacity="0.9"/><ellipse cx="18" cy="-8" rx="10" ry="4" transform="rotate(-24 18 -8)" fill="#88a878"/></g>
+        <g transform="translate(272 84)"><ellipse rx="14" ry="10" fill="#e5b84b" opacity="0.9"/><ellipse cx="-18" cy="-8" rx="10" ry="4" transform="rotate(24 -18 -8)" fill="#88a878"/></g>
+        <g transform="translate(180 554)"><ellipse rx="15" ry="10.5" fill="#e5b84b" opacity="0.92"/></g>
+      
+  <text x="180" y="206" text-anchor="middle" fill="#e5b84b" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3.6" font-weight="600">COASTAL CELEBRATION</text>
+  <text x="180" y="274" text-anchor="middle" fill="#fffdf9" font-family="'Great Vibes', 'Playfair Display', Georgia, serif" font-size="46">Zarif</text>
+  <text x="180" y="314" text-anchor="middle" fill="#e5b84b" font-family="Georgia, serif" font-size="22" font-style="italic">&amp;</text>
+  <text x="180" y="366" text-anchor="middle" fill="#fffdf9" font-family="'Great Vibes', 'Playfair Display', Georgia, serif" font-size="46">Sofia</text>
+  <line x1="126" y1="396" x2="234" y2="396" stroke="#e5b84b" stroke-width="0.9" opacity="0.72"/>
+  <text x="180" y="428" text-anchor="middle" fill="#fffdf9" font-family="'Playfair Display', Georgia, serif" font-size="13.5" letter-spacing="1.2" font-weight="600">SABTU, 19 MEI 2029</text>
+  <text x="180" y="452" text-anchor="middle" fill="#e5b84b" font-family="'Montserrat', sans-serif" font-size="9.5" letter-spacing="1">The Datai Cove, Langkawi</text>
+  <circle cx="180" cy="508" r="22" fill="#1e56a0" stroke="#e5b84b" stroke-width="1.4"/>
+  <text x="180" y="513" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="12" font-weight="700">Z&amp;S</text>
+  <text x="180" y="582" text-anchor="middle" fill="#e5b84b" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2.2">PELABUHAN AMALFI</text>
+</svg>

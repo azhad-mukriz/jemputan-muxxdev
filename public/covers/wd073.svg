@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9d9ea"/>
+      <stop offset="100%" stop-color="#b8cce2"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  
+        <rect x="20" y="20" width="320" height="600" rx="10" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.9"/>
+        <ellipse cx="180" cy="316" rx="128" ry="204" fill="#ffffff" fill-opacity="0.86" stroke="#1d3557" stroke-width="1.2"/>
+        <ellipse cx="180" cy="316" rx="120" ry="196" fill="none" stroke="#1d3557" stroke-width="0.6" stroke-dasharray="3 3"/>
+      
+  <text x="180" y="206" text-anchor="middle" fill="#1d3557" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3.6" font-weight="600">AFTERNOON TEA RECEPTION</text>
+  <text x="180" y="274" text-anchor="middle" fill="#1d3557" font-family="'Great Vibes', 'Playfair Display', Georgia, serif" font-size="46">Danial</text>
+  <text x="180" y="314" text-anchor="middle" fill="#1d3557" font-family="Georgia, serif" font-size="22" font-style="italic">&amp;</text>
+  <text x="180" y="366" text-anchor="middle" fill="#1d3557" font-family="'Great Vibes', 'Playfair Display', Georgia, serif" font-size="46">Elisha</text>
+  <line x1="126" y1="396" x2="234" y2="396" stroke="#1d3557" stroke-width="0.9" opacity="0.72"/>
+  <text x="180" y="428" text-anchor="middle" fill="#1d3557" font-family="'Playfair Display', Georgia, serif" font-size="13.5" letter-spacing="1.2" font-weight="600">SABTU, 28 JULAI 2029</text>
+  <text x="180" y="452" text-anchor="middle" fill="#586e89" font-family="'Montserrat', sans-serif" font-size="9.5" letter-spacing="1">Carcosa Seri Negara, KL</text>
+  <circle cx="180" cy="508" r="22" fill="#ffffff" stroke="#1d3557" stroke-width="1.4"/>
+  <text x="180" y="513" text-anchor="middle" fill="#1d3557" font-family="Georgia, serif" font-size="12" font-weight="700">D&amp;E</text>
+  <text x="180" y="582" text-anchor="middle" fill="#586e89" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2.2">JAMUAN TEH DIRAJA</text>
+</svg>

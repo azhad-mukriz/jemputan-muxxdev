@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ede5d7"/>
+      <stop offset="100%" stop-color="#e5dac8"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  
+        <path d="M 22 30 L 48 26 L 82 32 L 118 26 L 156 31 L 194 26 L 234 32 L 274 26 L 314 31 L 338 28" fill="none" stroke="#55684e" stroke-width="1" opacity="0.45"/>
+        <path d="M 22 610 L 58 614 L 96 608 L 138 614 L 180 609 L 224 614 L 266 608 L 308 614 L 338 610" fill="none" stroke="#55684e" stroke-width="1" opacity="0.45"/>
+        <path d="M 118 118 Q 180 84 242 118" fill="none" stroke="#55684e" stroke-width="1.2"/>
+        <ellipse cx="146" cy="102" rx="12" ry="4.5" transform="rotate(-22 146 102)" fill="#55684e" opacity="0.5"/>
+        <ellipse cx="214" cy="102" rx="12" ry="4.5" transform="rotate(22 214 102)" fill="#55684e" opacity="0.5"/>
+      
+  <text x="180" y="206" text-anchor="middle" fill="#55684e" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3.6" font-weight="600">WALIMATULURUS</text>
+  <text x="180" y="274" text-anchor="middle" fill="#232320" font-family="'Alex Brush', 'Libre Baskerville', Georgia, serif" font-size="46">Nazrin</text>
+  <text x="180" y="314" text-anchor="middle" fill="#55684e" font-family="Georgia, serif" font-size="22" font-style="italic">&amp;</text>
+  <text x="180" y="366" text-anchor="middle" fill="#232320" font-family="'Alex Brush', 'Libre Baskerville', Georgia, serif" font-size="46">Diana</text>
+  <line x1="126" y1="396" x2="234" y2="396" stroke="#55684e" stroke-width="0.9" opacity="0.72"/>
+  <text x="180" y="428" text-anchor="middle" fill="#232320" font-family="'Libre Baskerville', Georgia, serif" font-size="13.5" letter-spacing="1.2" font-weight="600">SABTU, 23 JUN 2029</text>
+  <text x="180" y="452" text-anchor="middle" fill="#55684e" font-family="'Montserrat', sans-serif" font-size="9.5" letter-spacing="1">Villa Olive Grove, Janda Baik</text>
+  <circle cx="180" cy="508" r="22" fill="#55684e" stroke="#b8c7b0" stroke-width="1.4"/>
+  <text x="180" y="513" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="12" font-weight="700">N&amp;D</text>
+  <text x="180" y="582" text-anchor="middle" fill="#55684e" font-family="'Montserrat', sans-serif" font-size="8.5" letter-spacing="2.2">KEBUN ZAITUN &amp; LINEN</text>
+</svg>
