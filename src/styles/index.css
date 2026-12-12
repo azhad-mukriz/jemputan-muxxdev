@@ -5934,3 +5934,80 @@ a {
   color: #18181b;
   text-decoration: none;
 }
+
+/* ==========================================================================
+   Collections Burgundy Segmented Pagination Bar (9 Cards Per Page)
+   ========================================================================== */
+
+.jk-pagination-wrap {
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.jk-pagination {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid #e4e4e7;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.03);
+}
+
+.jk-page-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  border-right: 1px solid #e4e4e7;
+  background: #ffffff;
+  color: #3f3f46;
+  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.jk-page-btn:last-child {
+  border-right: none;
+}
+
+.jk-page-btn:hover:not(:disabled):not(.is-active) {
+  background: #fdf2f4;
+  color: #721c24;
+}
+
+.jk-page-btn.is-active {
+  background: #721c24;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.jk-page-btn:disabled {
+  color: #c4c4cc;
+  background: #fafafa;
+  cursor: not-allowed;
+}
+
+.jk-pagination-meta {
+  font-size: 0.76rem;
+  color: #71717a;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .jk-page-btn {
+    min-width: 34px;
+    height: 36px;
+    padding: 0 9px;
+    font-size: 0.8rem;
+  }
+}

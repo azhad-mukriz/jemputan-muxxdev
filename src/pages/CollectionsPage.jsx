@@ -31,9 +31,12 @@ function mapDbTemplateToCollection(tpl) {
   };
 }
 
+const ITEMS_PER_PAGE = 9;
+
 export default function CollectionsPage() {
   const [collections, setCollections] = useState(THEMES);
   const [selectedGroup, setSelectedGroup] = useState('Semua');
+  const [currentPage, setCurrentPage] = useState(1);
   const [previewTemplateId, setPreviewTemplateId] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -104,6 +107,35 @@ export default function CollectionsPage() {
       : collections.filter(
           (item) => (item.category || TEMPLATE_GROUPS[item.templateId]) === selectedGroup
         );
+
+  const totalPages = Math.max(1, Math.ceil(visibleCollections.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedCollections = visibleCollections.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  // Sliding window of up to 5 page numbers (matching << < 1 2 3 4 5 > >>)
+  const maxVisiblePages = 5;
+  let windowStart = Math.max(1, safePage - Math.floor(maxVisiblePages / 2));
+  let windowEnd = Math.min(totalPages, windowStart + maxVisiblePages - 1);
+  if (windowEnd - windowStart + 1 < maxVisiblePages) {
+    windowStart = Math.max(1, windowEnd - maxVisiblePages + 1);
+  }
+  const pageNumbers = [];
+  for (let p = windowStart; p <= windowEnd; p += 1) {
+    pageNumbers.push(p);
+  }
+
+  const handleGroupChange = (group) => {
+    setSelectedGroup(group);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page) => {
+    const next = Math.max(1, Math.min(totalPages, page));
+    if (next === safePage) return;
+    setCurrentPage(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div className="jk-page">
@@ -200,7 +232,7 @@ export default function CollectionsPage() {
                       role="tab"
                       aria-selected={selectedGroup === group}
                       className={`jk-filter-chip ${selectedGroup === group ? 'is-active' : ''}`}
-                      onClick={() => setSelectedGroup(group)}
+                      onClick={() => handleGroupChange(group)}
                     >
                       <span>{group}</span>
                       <small>{count}</small>
@@ -211,7 +243,7 @@ export default function CollectionsPage() {
             </div>
 
             <div className="jk-col-grid">
-              {visibleCollections.map((item) => (
+              {paginatedCollections.map((item) => (
                 <CollectionCard
                   key={item.templateId}
                   item={item}
@@ -219,6 +251,67 @@ export default function CollectionsPage() {
                 />
               ))}
             </div>
+
+            {totalPages > 1 && (
+              <nav className="jk-pagination-wrap" aria-label="Collection pagination">
+                <div className="jk-pagination" role="group">
+                  <button
+                    type="button"
+                    className="jk-page-btn"
+                    onClick={() => handlePageChange(1)}
+                    disabled={safePage === 1}
+                    aria-label="First page"
+                  >
+                    &laquo;
+                  </button>
+                  <button
+                    type="button"
+                    className="jk-page-btn"
+                    onClick={() => handlePageChange(safePage - 1)}
+                    disabled={safePage === 1}
+                    aria-label="Previous page"
+                  >
+                    &lsaquo;
+                  </button>
+
+                  {pageNumbers.map((num) => (
+                    <button
+                      key={num}
+                      type="button"
+                      className={`jk-page-btn ${safePage === num ? 'is-active' : ''}`}
+                      onClick={() => handlePageChange(num)}
+                      aria-current={safePage === num ? 'page' : undefined}
+                    >
+                      {num}
+                    </button>
+                  ))}
+
+                  <button
+                    type="button"
+                    className="jk-page-btn"
+                    onClick={() => handlePageChange(safePage + 1)}
+                    disabled={safePage === totalPages}
+                    aria-label="Next page"
+                  >
+                    &rsaquo;
+                  </button>
+                  <button
+                    type="button"
+                    className="jk-page-btn"
+                    onClick={() => handlePageChange(totalPages)}
+                    disabled={safePage === totalPages}
+                    aria-label="Last page"
+                  >
+                    &raquo;
+                  </button>
+                </div>
+                <p className="jk-pagination-meta">
+                  Showing {startIndex + 1}&ndash;
+                  {Math.min(startIndex + ITEMS_PER_PAGE, visibleCollections.length)} of{' '}
+                  {visibleCollections.length} designs
+                </p>
+              </nav>
+            )}
           </div>
         </section>
       </main>
