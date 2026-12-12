@@ -390,6 +390,7 @@ export default function PreviewModal({
                 wedding={wedding}
                 isOpen={envelopeOpen}
                 onOpen={() => setEnvelopeOpen(true)}
+                showTemplateBadge
               />
 
               {/* Scrollable Main Card Content */}

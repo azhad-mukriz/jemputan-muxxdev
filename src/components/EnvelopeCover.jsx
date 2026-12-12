@@ -19,7 +19,13 @@ const ZEN_EASE = {
   ease: [0.22, 1, 0.36, 1],
 };
 
-export default function EnvelopeCover({ template, wedding, isOpen, onOpen }) {
+export default function EnvelopeCover({
+  template,
+  wedding,
+  isOpen,
+  onOpen,
+  showTemplateBadge = false,
+}) {
   const palette = template?.palette || {};
   const openingStyle = template?.openingStyle || 'envelope-split';
   const fonts = template?.fonts || {};
@@ -236,12 +242,14 @@ export default function EnvelopeCover({ template, wedding, isOpen, onOpen }) {
             />
           )}
 
-          <span
-            className="env-template-chip"
-            style={{ color: coverMuted, borderColor: palette.border }}
-          >
-            {template?.id} &middot; {template?.name}
-          </span>
+          {showTemplateBadge && (
+            <span
+              className="env-template-chip"
+              style={{ color: coverMuted, borderColor: palette.border }}
+            >
+              {template?.id} &middot; {template?.name}
+            </span>
+          )}
 
           <p
             className="env-event-title"
