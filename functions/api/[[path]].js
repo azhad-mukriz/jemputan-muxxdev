@@ -30,8 +30,19 @@ function jsonResponse(data, status = 200) {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
     },
   });
+}
+
+function sanitizeText(value, maxLen = 200) {
+  return String(value || '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/[<>]/g, '')
+    .trim()
+    .slice(0, maxLen);
 }
 
 async function readJsonBody(request) {
@@ -332,7 +343,7 @@ export async function onRequest(context) {
       return jsonResponse({ templateIds, updatedAt: now });
     }
 
-    // Public: get single wedding by slug
+    // Public: get single wedding by slug (strip guest PII phone numbers from public wishes)
     const publicWeddingMatch = pathname.match(/^\/api\/weddings\/([a-zA-Z0-9-]+)$/);
     if (method === 'GET' && publicWeddingMatch) {
       const slug = normalizeSlug(publicWeddingMatch[1]);
@@ -340,7 +351,13 @@ export async function onRequest(context) {
       if (!wedding) {
         return jsonResponse({ error: 'Kad jemputan tidak dijumpai.' }, 404);
       }
-      return jsonResponse({ wedding });
+      const publicWedding = {
+        ...wedding,
+        wishes: Array.isArray(wedding.wishes)
+          ? wedding.wishes.map(({ phone: _redacted, ...rest }) => rest)
+          : [],
+      };
+      return jsonResponse({ wedding: publicWedding });
     }
 
     // Public: submit guest RSVP & wish
@@ -348,19 +365,19 @@ export async function onRequest(context) {
     if (method === 'POST' && publicWishMatch) {
       const slug = normalizeSlug(publicWishMatch[1]);
       const body = await readJsonBody(request);
-      const name = String(body.name || '').trim();
-      const phone = String(body.phone || '').trim().slice(0, 32);
+      const name = sanitizeText(body.name, 80);
+      const phone = sanitizeText(body.phone, 32);
       const attendance = body.attendance === 'Tidak Dapat Hadir' ? 'Tidak Dapat Hadir' : 'Hadir';
       const guests =
         attendance === 'Hadir' ? Math.max(1, Math.min(20, Number(body.guests || 1))) : 0;
-      const message = String(body.message || '').trim().slice(0, 600);
+      const message = sanitizeText(body.message, 600);
 
       if (!name) {
         return jsonResponse({ error: 'Sila masukkan nama anda.' }, 400);
       }
 
       const result = await addWish(env.DB, slug, {
-        name: name.slice(0, 80),
+        name,
         phone,
         attendance,
         guests,
@@ -370,7 +387,10 @@ export async function onRequest(context) {
       if (!result) {
         return jsonResponse({ error: 'Kad jemputan tidak dijumpai.' }, 404);
       }
-      return jsonResponse(result, 201);
+      const safeWish = result.wish
+        ? (({ phone: _redacted, ...rest }) => rest)(result.wish)
+        : result.wish;
+      return jsonResponse({ ...result, wish: safeWish }, 201);
     }
 
     // Admin: list all weddings with full details

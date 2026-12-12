@@ -106,6 +106,7 @@ export default function CollectionCard({ item, onPreview }) {
                 alt={`3D Scene ${item.templateId} ${item.themeName}`}
                 className="jk-phone-cover-img"
                 loading="lazy"
+                draggable={false}
               />
               <div className="jk-phone-3d-overlay">
                 <div className="jk-phone-3d-card" style={{ background: pal.surface || '#faf7f2' }}>
@@ -122,6 +123,7 @@ export default function CollectionCard({ item, onPreview }) {
                 alt={`Muka hadapan kad ${item.templateId} ${item.themeName}`}
                 className="jk-phone-cover-img"
                 loading="lazy"
+                draggable={false}
               />
             </div>
           ) : (
@@ -174,7 +176,7 @@ export default function CollectionCard({ item, onPreview }) {
             `Hai JomKahwin, saya berminat untuk menempah koleksi ${item.templateId} "${item.themeName}" di jomkahwin.muxxdev.com.`
           )}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="jk-pill-order"
         >
           ORDER NOW

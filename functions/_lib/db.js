@@ -140,14 +140,18 @@ export function sanitizeWeddingPayload(body, existing = null) {
     timeText: String(body.timeText || existing?.timeText || '11:30 Pagi – 4:00 Petang').trim(),
     venueName,
     venueAddress,
-    googleMapsUrl:
-      String(body.googleMapsUrl || '').trim() || `https://maps.google.com/?q=${query}`,
-    wazeUrl: String(body.wazeUrl || '').trim() || `https://waze.com/ul?q=${query}`,
+    googleMapsUrl: /^https?:\/\//i.test(String(body.googleMapsUrl || '').trim())
+      ? String(body.googleMapsUrl).trim().slice(0, 500)
+      : `https://maps.google.com/?q=${query}`,
+    wazeUrl: /^https?:\/\//i.test(String(body.wazeUrl || '').trim())
+      ? String(body.wazeUrl).trim().slice(0, 500)
+      : `https://waze.com/ul?q=${query}`,
     schedule,
     contacts,
     giftBank,
     musicUrl:
-      typeof body.musicUrl === 'string'
+      typeof body.musicUrl === 'string' &&
+      (body.musicUrl.trim() === '' || /^(https?:\/\/|\/audio\/|\/uploads\/)/i.test(body.musicUrl.trim()))
         ? body.musicUrl.trim().slice(0, 500)
         : existing?.musicUrl || '',
     musicTitle:

@@ -437,7 +437,7 @@ export default function HomePage() {
                             `Hi JomKahwin, I would like to order ${pkg.waPackageLabel} at jomkahwin.muxxdev.com.`
                           )}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className={
                             pkg.featured
                               ? 'pkg-cta-btn pkg-cta-solid'

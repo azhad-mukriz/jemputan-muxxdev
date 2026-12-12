@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Calendar,
@@ -81,6 +81,31 @@ function triggerCalendarDownload(wedding) {
   URL.revokeObjectURL(url);
 }
 
+function safeExternalUrl(url, fallback) {
+  const clean = String(url || '').trim();
+  if (/^https?:\/\//i.test(clean)) return clean;
+  return fallback;
+}
+
+function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => {});
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch {
+    // Ignore clipboard fallback errors
+  }
+  return Promise.resolve();
+}
+
 export default function InvitationView({
   wedding,
   palette = {},
@@ -97,6 +122,7 @@ export default function InvitationView({
   const [guestWish, setGuestWish] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copiedBank, setCopiedBank] = useState(false);
+  const submitLockRef = useRef(false);
 
   const accentGold = palette.accentLight || '#c4a265';
   const ink = '#18181b';
@@ -109,45 +135,54 @@ export default function InvitationView({
 
   if (!wedding) return null;
 
-  const mapsUrl =
-    wedding.googleMapsUrl ||
-    `https://maps.google.com/?q=${encodeURIComponent(wedding.venueName || 'Kuala Lumpur')}`;
-  const wazeUrl =
-    wedding.wazeUrl ||
-    `https://waze.com/ul?q=${encodeURIComponent(wedding.venueName || 'Kuala Lumpur')}`;
+  const mapsUrl = safeExternalUrl(
+    wedding.googleMapsUrl,
+    `https://maps.google.com/?q=${encodeURIComponent(wedding.venueName || 'Kuala Lumpur')}`
+  );
+  const wazeUrl = safeExternalUrl(
+    wedding.wazeUrl,
+    `https://waze.com/ul?q=${encodeURIComponent(wedding.venueName || 'Kuala Lumpur')}`
+  );
 
   const handleRsvp = async (e) => {
     e.preventDefault();
-    const cleanName = guestName.trim();
+    if (submitLockRef.current || submittingRsvp) return;
+    const cleanName = guestName.trim().slice(0, 80);
     if (!cleanName) return;
 
-    const sideLabel =
-      guestSide === 'groom'
-        ? `${wedding.groomShort}'s Side`
-        : `${wedding.brideShort}'s Side`;
-    const combinedMessage = guestWish.trim()
-      ? `[${sideLabel}] ${guestWish.trim()}`
-      : `[${sideLabel}] Warmest congratulations!`;
+    submitLockRef.current = true;
+    try {
+      const sideLabel =
+        guestSide === 'groom'
+          ? `${wedding.groomShort}'s Side`
+          : `${wedding.brideShort}'s Side`;
+      const safeWish = guestWish.trim().slice(0, 500);
+      const combinedMessage = safeWish
+        ? `[${sideLabel}] ${safeWish}`
+        : `[${sideLabel}] Warmest congratulations!`;
 
-    if (onSubmitRsvp) {
-      await onSubmitRsvp({
-        name: cleanName,
-        attendance: 'Hadir',
-        guests: guestCount,
-        side: sideLabel,
-        message: combinedMessage,
-      });
+      if (onSubmitRsvp) {
+        await onSubmitRsvp({
+          name: cleanName,
+          attendance: 'Hadir',
+          guests: guestCount,
+          side: sideLabel,
+          message: combinedMessage,
+        });
+      }
+      setSubmitted(true);
+      setGuestName('');
+      setGuestWish('');
+    } finally {
+      submitLockRef.current = false;
     }
-    setSubmitted(true);
-    setGuestName('');
-    setGuestWish('');
   };
 
   const handleCopyAccount = () => {
     if (!wedding.giftBank?.accountNumber) return;
-    navigator.clipboard?.writeText(wedding.giftBank.accountNumber).catch(() => {});
+    copyTextSafe(wedding.giftBank.accountNumber);
     setCopiedBank(true);
-    setTimeout(() => setCopiedBank(false), 2000);
+    setTimeout(() => setCopiedBank(false), 2200);
   };
 
   return (
@@ -269,11 +304,11 @@ export default function InvitationView({
         </motion.p>
 
         <motion.div variants={CHILD_VARIANTS} className="inv-ed-map-row">
-          <a href={mapsUrl} target="_blank" rel="noreferrer" className="inv-ed-outline-btn">
+          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="inv-ed-outline-btn">
             <MapPin size={14} strokeWidth={1.7} />
             <span>GOOGLE MAPS</span>
           </a>
-          <a href={wazeUrl} target="_blank" rel="noreferrer" className="inv-ed-outline-btn">
+          <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="inv-ed-outline-btn">
             <Navigation size={14} strokeWidth={1.7} />
             <span>WAZE</span>
           </a>
@@ -494,9 +529,14 @@ export default function InvitationView({
                   <code>{wedding.giftBank.accountNumber}</code>
                   <button type="button" className="inv-ed-copy-btn" onClick={handleCopyAccount}>
                     {copiedBank ? <Check size={13} /> : <Copy size={13} />}
-                    <span>{copiedBank ? 'Copied' : 'Copy'}</span>
+                    <span>{copiedBank ? 'Copied!' : 'Copy'}</span>
                   </button>
                 </div>
+                {copiedBank && (
+                  <span className="inv-ed-copy-toast" role="status">
+                    Account number copied to clipboard
+                  </span>
+                )}
               </div>
             )}
 

@@ -20,6 +20,7 @@ import EnvelopeCover from './EnvelopeCover.jsx';
 import MusicPlayer from './MusicPlayer.jsx';
 import Cinematic3DScene from './Cinematic3DScene.jsx';
 import InvitationView from './InvitationView.jsx';
+import useCardProtection from '../hooks/useCardProtection.js';
 
 const WHATSAPP_NUMBER = '601164142959';
 
@@ -46,7 +47,9 @@ const ITEM_VARIANTS = {
 };
 
 function getTimeLeft(isoDate) {
-  const diff = Math.max(0, new Date(isoDate).getTime() - Date.now());
+  const target = new Date(isoDate).getTime();
+  if (Number.isNaN(target)) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  const diff = Math.max(0, target - Date.now());
   return {
     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
     hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
@@ -138,6 +141,8 @@ export default function PreviewModal({
   const [localWishes, setLocalWishes] = useState([]);
 
   const scrollRef = useRef(null);
+  const rsvpLockRef = useRef(false);
+  const { devToolsDetected } = useCardProtection(isOpen);
   const { scrollYProgress } = useScroll({ container: scrollRef });
   const foilX = useTransform(scrollYProgress, [0, 1], ['-35%', '125%']);
   const foilOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.12, 0.26, 0.26, 0.14]);
@@ -251,21 +256,26 @@ export default function PreviewModal({
 
   const handleRsvpSubmit = (e) => {
     e.preventDefault();
-    const cleanName = rsvpName.trim();
+    if (rsvpLockRef.current) return;
+    const cleanName = rsvpName.trim().slice(0, 80);
     if (!cleanName) return;
 
+    rsvpLockRef.current = true;
     const newWish = {
       id: `preview-${Date.now()}`,
       name: cleanName,
       attendance: rsvpAttendance,
-      guests: rsvpAttendance === 'Hadir' ? Number(rsvpGuests || 1) : 0,
-      message: rsvpMessage.trim() || 'Selamat pengantin baru!',
+      guests: rsvpAttendance === 'Hadir' ? Math.max(1, Math.min(10, Number(rsvpGuests || 1))) : 0,
+      message: rsvpMessage.trim().slice(0, 500) || 'Selamat pengantin baru!',
       createdAt: 'Baru sahaja',
     };
     setLocalWishes((prev) => [newWish, ...prev]);
     setRsvpSubmitted(true);
     setRsvpName('');
     setRsvpMessage('');
+    setTimeout(() => {
+      rsvpLockRef.current = false;
+    }, 600);
   };
 
   const palette = template.palette;
@@ -354,7 +364,9 @@ export default function PreviewModal({
 
             {/* Interactive Mobile Card Viewport */}
             <div
-              className="pm-phone-viewport jk-paper-grain"
+              className={`pm-phone-viewport jk-paper-grain card-protected ${
+                devToolsDetected ? 'is-devtools-obscured' : ''
+              }`}
               style={{
                 backgroundColor: palette.bg,
                 color: palette.text,
@@ -369,6 +381,16 @@ export default function PreviewModal({
                 fontFamily: template.fonts?.body || undefined,
               }}
             >
+              {/* Protected Preview Veil when DevTools is Docked */}
+              {devToolsDetected && (
+                <div className="card-protected-veil" role="alert">
+                  <div className="card-protected-badge">
+                    <strong>Protected Preview</strong>
+                    <span>Please close browser developer tools to view this invitation.</span>
+                  </div>
+                </div>
+              )}
+
               {/* Tactile Metallic Foil Specular Highlight (shifts on scroll) */}
               <motion.div
                 className="pm-foil-sheen"
@@ -574,7 +596,7 @@ export default function PreviewModal({
                     <a
                       href={wedding.googleMapsUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="pm-btn-outline"
                     >
                       <MapPin size={14} /> Google Maps
@@ -582,7 +604,7 @@ export default function PreviewModal({
                     <a
                       href={wedding.wazeUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="pm-btn-outline"
                     >
                       <Navigation size={14} /> Waze
@@ -743,7 +765,7 @@ export default function PreviewModal({
                   <a
                     href={waOrderUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="pm-btn-solid"
                   >
                     Tempah Template {template.id} ({template.name})

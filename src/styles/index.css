@@ -6058,3 +6058,86 @@ a {
 .pm-next-btn:active {
   transform: scale(0.97);
 }
+
+/* ==========================================================================
+   Anti-Inspect Content Protection & Protected Preview Overlay
+   ========================================================================== */
+
+.card-protected {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.card-protected input,
+.card-protected textarea,
+.card-protected select {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.card-protected img,
+.card-protected svg {
+  -webkit-user-drag: none;
+}
+
+.card-protected.is-devtools-obscured > *:not(.card-protected-veil) {
+  filter: blur(18px) brightness(0.72);
+  pointer-events: none;
+  transition: filter 0.25s ease;
+}
+
+.card-protected-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(18, 14, 16, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.card-protected-veil-fixed {
+  position: fixed;
+}
+
+.card-protected-badge {
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid rgba(114, 28, 36, 0.25);
+  border-radius: 14px;
+  padding: 20px 24px;
+  max-width: 300px;
+  text-align: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-protected-badge strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  color: #721c24;
+  letter-spacing: 0.04em;
+}
+
+.card-protected-badge span {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #52525b;
+}
+
+.inv-ed-copy-toast {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #15803d;
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-top: 4px;
+}

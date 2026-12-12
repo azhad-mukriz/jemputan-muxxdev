@@ -119,6 +119,7 @@ export default function Cinematic3DScene({
           src={sceneImage}
           alt="3D Luxury Wedding Venue Entrance"
           className="c3d-scene-img"
+          draggable={false}
         />
       </motion.div>
 

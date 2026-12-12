@@ -19,6 +19,7 @@ import EnvelopeCover from '../components/EnvelopeCover.jsx';
 import MusicPlayer from '../components/MusicPlayer.jsx';
 import Cinematic3DScene from '../components/Cinematic3DScene.jsx';
 import InvitationView from '../components/InvitationView.jsx';
+import useCardProtection from '../hooks/useCardProtection.js';
 
 const CARD_SECTION_VARIANTS = {
   hidden: { opacity: 0, y: 24 },
@@ -133,6 +134,7 @@ function downloadAppleCalendar(wedding) {
 
 export default function WeddingCardPage() {
   const { slug } = useParams();
+  const { devToolsDetected } = useCardProtection(true);
   const [wedding, setWedding] = useState(null);
   const [dynamicTemplate, setDynamicTemplate] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -377,7 +379,15 @@ export default function WeddingCardPage() {
   const wishesWithText = wishes.filter((w) => String(w.message || '').trim().length > 0);
 
   return (
-    <div className="kk-viewport">
+    <div className={`kk-viewport card-protected ${devToolsDetected ? 'is-devtools-obscured' : ''}`}>
+      {devToolsDetected && (
+        <div className="card-protected-veil card-protected-veil-fixed" role="alert">
+          <div className="card-protected-badge">
+            <strong>Protected Preview</strong>
+            <span>Please close browser developer tools to view this invitation.</span>
+          </div>
+        </div>
+      )}
       <div
         className={`kk-card jk-paper-grain ${gateState !== 'open' ? 'kk-locked' : ''}`}
         style={{
@@ -438,7 +448,7 @@ export default function WeddingCardPage() {
               onSubmitRsvp={async ({ name, attendance, guests, message }) => {
                 setSubmitting(true);
                 try {
-                  const res = await fetch(`/api/weddings/${wedding.slug}/rsvp`, {
+                  const res = await fetch(`/api/weddings/${wedding.slug}/wishes`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name, attendance, guests, message }),
@@ -757,7 +767,7 @@ export default function WeddingCardPage() {
             <a
               href={googleCalendarUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="kk-sheet-icon-action"
             >
               <span className="kk-sheet-icon-box">
@@ -778,7 +788,7 @@ export default function WeddingCardPage() {
             <a
               href={wedding.googleMapsUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="kk-sheet-icon-action"
             >
               <span className="kk-sheet-icon-box">
@@ -790,7 +800,7 @@ export default function WeddingCardPage() {
             <a
               href={wedding.wazeUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="kk-sheet-icon-action"
             >
               <span className="kk-sheet-icon-box">
@@ -817,7 +827,7 @@ export default function WeddingCardPage() {
                     <a
                       href={c.waUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="kk-round-btn"
                       aria-label={`WhatsApp ${c.name}`}
                     >

@@ -152,8 +152,14 @@ export default function MusicPlayer({
       audio.loop = true;
       await audio.play();
       setIsPlaying(true);
-    } catch {
-      // If MP3 file doesn't exist yet or format fails, seamlessly fall back to romantic melody
+    } catch (err) {
+      // Mobile Safari/Chrome autoplay policy blocks play() without direct gesture:
+      // Keep the real MP3 ready for the user's tap instead of failing or switching to synth
+      if (err && err.name === 'NotAllowedError') {
+        setIsPlaying(false);
+        return;
+      }
+      // If MP3 file doesn't exist or format fails, seamlessly fall back to romantic melody
       await startFallback();
     }
   }, [startFallback]);
