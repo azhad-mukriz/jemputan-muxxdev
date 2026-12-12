@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import {
   Calendar,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   ExternalLink,
   MapPin,
@@ -229,6 +231,17 @@ export default function PreviewModal({
     }
   };
 
+  const currentIndex = Math.max(
+    0,
+    allTemplates.findIndex((t) => t.id === template.id)
+  );
+
+  const handleStepTemplate = (delta) => {
+    if (!allTemplates.length) return;
+    const nextIdx = (currentIndex + delta + allTemplates.length) % allTemplates.length;
+    handleSelectTemplate(allTemplates[nextIdx].id);
+  };
+
   const handleReplayEnvelope = () => {
     setEnvelopeOpen(false);
     if (scrollRef.current) {
@@ -284,22 +297,27 @@ export default function PreviewModal({
             transition={{ type: 'spring', stiffness: 180, damping: 24 }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Top Modal Toolbar */}
-            <div className="pm-toolbar">
-              <div className="pm-tpl-pills" role="tablist" aria-label="Pilih template">
-                {allTemplates.map((tpl) => (
-                  <button
-                    key={tpl.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={tpl.id === template.id}
-                    className={`pm-tpl-pill ${tpl.id === template.id ? 'is-active' : ''}`}
-                    onClick={() => handleSelectTemplate(tpl.id)}
-                  >
-                    <span>{tpl.id}</span>
-                    <small>{tpl.name}</small>
-                  </button>
-                ))}
+            {/* Compact Top Modal Toolbar (Next Button + Full Screen + Close) */}
+            <div className="pm-toolbar pm-toolbar-compact">
+              <div className="pm-nav-controls">
+                <button
+                  type="button"
+                  className="pm-icon-btn pm-prev-btn"
+                  onClick={() => handleStepTemplate(-1)}
+                  title="Previous design"
+                  aria-label="Previous design"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="pm-next-btn"
+                  onClick={() => handleStepTemplate(1)}
+                  title="Next design"
+                >
+                  <span>Next</span>
+                  <ChevronRight size={15} />
+                </button>
               </div>
 
               <div className="pm-toolbar-actions">

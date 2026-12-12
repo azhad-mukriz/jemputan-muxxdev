@@ -6011,3 +6011,50 @@ a {
     font-size: 0.8rem;
   }
 }
+
+/* Compact PreviewModal Toolbar (Prev / Next button instead of scrolling pill strip) */
+.pm-toolbar-compact {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px !important;
+  gap: 8px;
+}
+
+.pm-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pm-prev-btn {
+  padding: 7px 8px !important;
+}
+
+.pm-next-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: #721c24;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.pm-next-btn:hover {
+  background: #800020;
+}
+
+.pm-next-btn:active {
+  transform: scale(0.97);
+}
