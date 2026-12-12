@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Calendar,
@@ -560,6 +561,14 @@ export default function InvitationView({
           </section>
         </>
       )}
+      {/* Consistent Card Footer Credit */}
+      <div className="inv-ed-hairline" />
+      <footer className="kk-credit" style={{ paddingTop: 0 }}>
+        <div>Digital Wedding Invitation by</div>
+        <Link to="/" className="kk-credit-brand">
+          JOMKAHWIN.MUXXDEV.COM
+        </Link>
+      </footer>
     </div>
   );
 }

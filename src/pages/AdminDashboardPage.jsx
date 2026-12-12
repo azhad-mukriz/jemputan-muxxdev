@@ -23,6 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import { TEMPLATE_LIST } from '../data/weddings.js';
+import SiteFooter from '../components/SiteFooter.jsx';
 
 const TOKEN_STORAGE_KEY = 'jemputan_admin_token';
 const ORDER_META_STORAGE_KEY = 'jemputan_admin_order_meta';
@@ -1855,6 +1856,8 @@ export default function AdminDashboardPage() {
           )}
         </div>
       </main>
+
+      <SiteFooter />
 
       {/* MODAL 1: New Order Modal */}
       {orderModalOpen && (

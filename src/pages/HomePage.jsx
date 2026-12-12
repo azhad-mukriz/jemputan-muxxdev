@@ -17,6 +17,7 @@ import {
 import { FAQS, THEMES } from '../data/weddings.js';
 import CollectionCard from '../components/CollectionCard.jsx';
 import PreviewModal from '../components/PreviewModal.jsx';
+import SiteFooter from '../components/SiteFooter.jsx';
 
 const WHATSAPP_NUMBER = '601164142959';
 
@@ -555,20 +556,7 @@ export default function HomePage() {
       </main>
 
       {/* Editorial Footer */}
-      <footer className="jk-footer">
-        <div className="jk-container jk-footer-inner">
-          <div className="jk-footer-brand">
-            <span className="jk-logo-wordmark jk-logo-wordmark-sm">
-              <span className="jk-logo-jom">JOM</span>
-              <span className="jk-logo-kahwin">KAHWIN.</span>
-            </span>
-            <p className="jk-footer-copy">
-              &copy; {new Date().getFullYear()} <strong>jomkahwin.com</strong> &middot;
-              Celebrate Love, Digitally.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* Interactive Live Preview Modal with EnvelopeCover & Framer Motion SVG Templates */}
       <PreviewModal

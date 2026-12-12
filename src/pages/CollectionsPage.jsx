@@ -4,6 +4,7 @@ import { ArrowLeft, Menu, X } from 'lucide-react';
 import { TEMPLATE_GROUPS, TEMPLATE_GROUP_ORDER, THEMES } from '../data/weddings.js';
 import CollectionCard from '../components/CollectionCard.jsx';
 import PreviewModal from '../components/PreviewModal.jsx';
+import SiteFooter from '../components/SiteFooter.jsx';
 
 function mapDbTemplateToCollection(tpl) {
   const demo = tpl.demoData || {};
@@ -316,20 +317,7 @@ export default function CollectionsPage() {
         </section>
       </main>
 
-      <footer className="jk-footer">
-        <div className="jk-container jk-footer-inner">
-          <div className="jk-footer-brand">
-            <span className="jk-logo-wordmark jk-logo-wordmark-sm">
-              <span className="jk-logo-jom">JOM</span>
-              <span className="jk-logo-kahwin">KAHWIN.</span>
-            </span>
-            <p className="jk-footer-copy">
-              &copy; {new Date().getFullYear()} <strong>jomkahwin.muxxdev.com</strong> &middot;
-              Celebrate Love, Digitally.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <PreviewModal
         isOpen={Boolean(previewTemplateId)}
