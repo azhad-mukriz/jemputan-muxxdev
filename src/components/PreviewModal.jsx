@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import {
   Calendar,
   CheckCircle2,
@@ -134,6 +134,9 @@ export default function PreviewModal({
   const [localWishes, setLocalWishes] = useState([]);
 
   const scrollRef = useRef(null);
+  const { scrollYProgress } = useScroll({ container: scrollRef });
+  const foilX = useTransform(scrollYProgress, [0, 1], ['-35%', '125%']);
+  const foilOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.12, 0.26, 0.26, 0.14]);
 
   useEffect(() => {
     if (isOpen) {
@@ -340,8 +343,23 @@ export default function PreviewModal({
                 '--pm-surface': palette.surface,
                 '--pm-muted': palette.muted,
                 '--pm-border': palette.border,
+                '--pm-font-display': template.fonts?.display || "'Playfair Display', Georgia, serif",
+                '--pm-font-script': template.fonts?.script || "'Great Vibes', cursive",
+                '--pm-font-body': template.fonts?.body || "'Plus Jakarta Sans', sans-serif",
+                fontFamily: template.fonts?.body || undefined,
               }}
             >
+              {/* Tactile Metallic Foil Specular Highlight (shifts on scroll) */}
+              <motion.div
+                className="pm-foil-sheen"
+                aria-hidden="true"
+                style={{
+                  x: foilX,
+                  opacity: foilOpacity,
+                  background: `linear-gradient(115deg, transparent 20%, ${palette.accentLight || '#e6c873'}38 50%, transparent 80%)`,
+                }}
+              />
+
               {/* Animated SVG Ornament Backdrop (Fixed to Viewport) */}
               <div className="pm-ornament-fixed">
                 <CardOrnament
@@ -387,7 +405,7 @@ export default function PreviewModal({
                   initial="hidden"
                   animate={envelopeOpen ? 'visible' : 'hidden'}
                 >
-                  {(template.id === 'WD006' || template.designConfig?.layout === 'islamic-mihrab') && (
+                  {(template.id === 'WD003' || template.designConfig?.layout === 'islamic-mihrab') && (
                     <BismillahCalligraphy
                       color={palette.accent}
                       accent={palette.accentLight}

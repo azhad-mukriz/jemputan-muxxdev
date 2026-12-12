@@ -4797,3 +4797,112 @@ a {
     padding: 16px 16px 18px;
   }
 }
+
+/* ==========================================================================
+   Boutique Stationery Ornaments, Foil Physics & Tailored Envelope Rituals
+   ========================================================================== */
+
+.orn-grain-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orn-gold-mote {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(197, 160, 89, 0.7);
+}
+
+/* Horizontal Bi-Fold Palace / Moorish / Lace / Velvet Doors */
+.env-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 2;
+  will-change: transform;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.14);
+}
+
+.env-door-left {
+  left: 0;
+}
+
+.env-door-right {
+  right: 0;
+}
+
+/* Frosted Translucent Vellum Overlay (WD002) */
+.env-vellum-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  will-change: transform, opacity;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), inset 0 -18px 36px rgba(38, 56, 46, 0.06);
+}
+
+/* Tranquil Sumi Ink Washi Sheet (WD010) */
+.env-zen-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* Silk Rose-Gold Ribbons Untying Horizontally (WD009) */
+.env-silk-ribbon {
+  position: absolute;
+  top: 50%;
+  height: 14px;
+  width: 52%;
+  margin-top: -7px;
+  z-index: 3;
+  box-shadow: 0 3px 12px rgba(183, 110, 121, 0.28);
+  will-change: transform, opacity;
+}
+
+.env-silk-ribbon-left {
+  left: 0;
+}
+
+.env-silk-ribbon-right {
+  right: 0;
+}
+
+/* 3D Perspective for Vintage Letter Unfold (WD008) */
+.env-style-letter-unfold {
+  perspective: 1100px;
+}
+
+/* Tactile Embossed Stationery Frame + Scroll-Reactive Foil Specular Highlight */
+.pm-viewport {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), inset 0 0 36px rgba(0, 0, 0, 0.06);
+}
+
+.pm-foil-sheen {
+  position: absolute;
+  top: -20%;
+  left: -30%;
+  width: 65%;
+  height: 140%;
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: soft-light;
+  will-change: transform, opacity;
+}
+
+.pm-viewport .pm-script-name {
+  font-family: var(--pm-font-script, 'Great Vibes', cursive);
+}
+
+.pm-viewport .pm-kicker,
+.pm-viewport .pm-hosts {
+  font-family: var(--pm-font-display, 'Playfair Display', Georgia, serif);
+}

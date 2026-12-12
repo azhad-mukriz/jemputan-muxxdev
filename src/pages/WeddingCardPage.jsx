@@ -423,7 +423,7 @@ export default function WeddingCardPage() {
             initial="hidden"
             animate={envelopeOpened ? 'visible' : 'hidden'}
           >
-            {(template.id === 'WD006' || template.designConfig?.layout === 'islamic-mihrab') && (
+            {(template.id === 'WD003' || template.designConfig?.layout === 'islamic-mihrab') && (
               <BismillahCalligraphy color={accent} accent={palette.accentLight} />
             )}
 
