@@ -6141,3 +6141,11 @@ a {
   border-radius: 999px;
   margin-top: 4px;
 }
+
+.pm-backdrop {
+  z-index: 120;
+}
+
+.pm-scroll-body.is-3d-card {
+  padding: 0;
+}

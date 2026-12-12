@@ -64,14 +64,15 @@ export default function useCardProtection(enabled = true) {
 
     const checkDevTools = () => {
       if (typeof window === 'undefined') return;
-      // Only check docked DevTools delta on desktop viewports (avoid mobile browser chrome false positives)
-      if (window.innerWidth < 768) {
+      // Only check docked DevTools delta on wide desktop viewports with conservative thresholds
+      // to avoid false positives from Windows DPI scaling, bookmarks bars, or browser sidebars
+      if (window.innerWidth < 900 || window.outerWidth === 0 || window.outerHeight === 0) {
         setDevToolsDetected(false);
         return;
       }
       const widthGap = window.outerWidth - window.innerWidth;
       const heightGap = window.outerHeight - window.innerHeight;
-      const isOpen = widthGap > 180 || heightGap > 180;
+      const isOpen = widthGap > 340 || heightGap > 340;
       setDevToolsDetected(isOpen);
     };
 

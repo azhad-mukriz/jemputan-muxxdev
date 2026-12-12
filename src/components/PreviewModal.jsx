@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Calendar,
   CheckCircle2,
@@ -14,7 +14,7 @@ import {
   Send,
   X,
 } from 'lucide-react';
-import { TEMPLATE_LIST, WEDDINGS, getTemplateConfig } from '../data/weddings.js';
+import { CARD_TEMPLATES, TEMPLATE_LIST, WEDDINGS, getTemplateConfig } from '../data/weddings.js';
 import CardOrnament, { BismillahCalligraphy, CardDivider } from './CardOrnament.jsx';
 import EnvelopeCover from './EnvelopeCover.jsx';
 import MusicPlayer from './MusicPlayer.jsx';
@@ -142,10 +142,8 @@ export default function PreviewModal({
 
   const scrollRef = useRef(null);
   const rsvpLockRef = useRef(false);
+  const [foilProgress, setFoilProgress] = useState(0);
   const { devToolsDetected } = useCardProtection(isOpen);
-  const { scrollYProgress } = useScroll({ container: scrollRef });
-  const foilX = useTransform(scrollYProgress, [0, 1], ['-35%', '125%']);
-  const foilOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.12, 0.26, 0.26, 0.14]);
 
   useEffect(() => {
     if (isOpen) {
@@ -278,8 +276,14 @@ export default function PreviewModal({
     }, 600);
   };
 
-  const palette = template.palette;
+  const palette = template?.palette || CARD_TEMPLATES.WD001.palette;
   const scrollViewport = { once: true, amount: 0.16, root: scrollRef };
+
+  const handleCardScroll = (e) => {
+    const el = e.currentTarget;
+    const maxScroll = Math.max(1, el.scrollHeight - el.clientHeight);
+    setFoilProgress(Math.min(1, Math.max(0, el.scrollTop / maxScroll)));
+  };
 
   const waOrderUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hai JomKahwin, saya berminat untuk menempah template ${template.id} (${template.name}) di jomkahwin.muxxdev.com.`
@@ -392,12 +396,12 @@ export default function PreviewModal({
               )}
 
               {/* Tactile Metallic Foil Specular Highlight (shifts on scroll) */}
-              <motion.div
+              <div
                 className="pm-foil-sheen"
                 aria-hidden="true"
                 style={{
-                  x: foilX,
-                  opacity: foilOpacity,
+                  transform: `translateX(${(-35 + foilProgress * 160).toFixed(1)}%)`,
+                  opacity: foilProgress > 0.05 && foilProgress < 0.95 ? 0.24 : 0.12,
                   background: `linear-gradient(115deg, transparent 20%, ${palette.accentLight || '#e6c873'}38 50%, transparent 80%)`,
                 }}
               />
@@ -438,7 +442,10 @@ export default function PreviewModal({
               {/* Scrollable Main Card Content */}
               <div
                 ref={scrollRef}
-                className={`pm-scroll-body ${envelopeOpen ? 'is-scrollable' : ''}`}
+                onScroll={handleCardScroll}
+                className={`pm-scroll-body ${envelopeOpen ? 'is-scrollable' : ''} ${
+                  template.designConfig?.scene3dImage ? 'is-3d-card' : ''
+                }`}
               >
                 {/* 3D Cinematic Staircase & Pedestal Walkthrough + Dedicated Editorial InvitationView */}
                 {template.designConfig?.scene3dImage ? (
@@ -612,8 +619,8 @@ export default function PreviewModal({
                   </motion.div>
 
                   <motion.div variants={ITEM_VARIANTS} className="pm-schedule-list">
-                    {wedding.schedule.map((item) => (
-                      <div key={item.time} className="pm-sched-item">
+                    {(wedding.schedule || []).map((item, idx) => (
+                      <div key={`${item.time}-${idx}`} className="pm-sched-item">
                         <span className="pm-sched-time">{item.time}</span>
                         <span className="pm-sched-title">{item.title}</span>
                       </div>
